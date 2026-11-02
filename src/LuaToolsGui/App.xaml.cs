@@ -99,6 +99,22 @@ public partial class App : Application
     // never run it concurrently. A second caller drops out immediately.
     private readonly System.Threading.SemaphoreSlim _updateFlowGate = new(1, 1);
 
+    /// <summary>Move an upstream CloudRedirect install onto the fork (see
+    /// <see cref="UnlockerService.MigrateLegacyCloudRedirectAsync"/>). Silent, off the UI thread, and must
+    /// never block startup; a failure is retried next launch.</summary>
+    private async Task MigrateCloudRedirectAsync()
+    {
+        try
+        {
+            var unlocker = _host.Services.GetRequiredService<UnlockerService>();
+            await Task.Run(() => unlocker.MigrateLegacyCloudRedirectAsync());
+        }
+        catch
+        {
+            // Offline / GitHub unreachable / Steam path missing: nothing to do until next startup.
+        }
+    }
+
     /// <summary>
     /// Warn when Steam has overwritten launch options we'd applied, and offer to put them back.
     ///
@@ -366,6 +382,9 @@ public partial class App : Application
         // Steam regenerates appinfo.vdf from PICS, wiping launch edits. Check once at startup and
         // OFFER to re-apply, never silently, since applying closes Steam.
         _ = CheckLaunchOptionDriftAsync();
+
+        // Upstream CloudRedirect builds only update from upstream, which doesn't sync on current Steam.
+        _ = MigrateCloudRedirectAsync();
 
         // Home "recently added" + Add install banner "Reveal" → go to Manage and open that game's detail.
         Action<long> openInManage = appId =>
