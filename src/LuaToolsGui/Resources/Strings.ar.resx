@@ -116,6 +116,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>تلقائي</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>استخدم Cloudflare دائمًا</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>استخدم DNS النظام فقط</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>حول</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>جارٍ التحقق من التحديثات…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>التحديث جاهز</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>تم تنزيل الإصدار {0}. أعد التشغيل لإكمال التحديث، أو سيُثبَّت عند إغلاق LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>لا يمكن لهذا الإصدار تحديث نفسه. ثبّت LuaTools من lua.tools للحصول على التحديثات.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>أدوات الألعاب</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>اختر لعبة من اليسار لإدارة مستودعاتها وإنجازاتها وإحصاءاتها وخيارات تشغيلها ووقت اللعب.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>الإنجازات</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>الإحصاءات</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>وقت اللعب</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>اللعبة الأساسية</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>البحث في الإنجازات</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>لا توجد إنجازات تطابق بحثك.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>لم ينزّل Steam قائمة إنجازات هذه اللعبة بعد. افتح Steam ثم عُد، وسيجلبها LuaTools.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>جارٍ جلب قائمة الإنجازات من Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>تعذّر جلب قائمة الإنجازات من Steam ({0}). اضغط تحديث للمحاولة مرة أخرى.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>لم يُعثر على تسجيل دخول إلى Steam على هذا الكمبيوتر.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>لا تحتوي هذه اللعبة على إنجازات.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>لا تحتوي هذه اللعبة على إحصاءات قابلة للتعديل.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>فتح الكل</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>قفل الكل</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>يتطلب إعادة تشغيل Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>يجب أن يزامن CloudRedirect الإنجازات المقفلة</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>لا يقرأ Steam وقت اللعب إلا عند تشغيله</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>لا يقرأ Steam خيارات التشغيل إلا عند تشغيله</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>لا يمكن تغيير هذا إلا من خلال اللعبة نفسها.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>إنجاز مخفي</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>فُتح في {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>حُفظ عبر Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>حُفظ في ملفات Steam.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>لم يقبل Steam التغيير ({0}). يمكنك إغلاق Steam وكتابته في ملفاته بدلاً من ذلك.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>تعذّر الحفظ: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>ساعات اللعب</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>لم يسجّل Steam وقت لعب لهذه اللعبة بعد.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>موقع Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>تغيير…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>فتح</value></data>
@@ -450,8 +485,6 @@
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>الناشر</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>المستودعات</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>المستودعات</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>احتفظ بعدة نسخ من ملف lua الخاص باللعبة واختر أيها يستخدمه Steam.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>اختر لعبة من اليسار لعرض إعداداتها المسبقة.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>الإعداد المسبق النشط</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>نشط</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>افتراضي</value></data>
@@ -511,7 +544,6 @@
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>اسم الفرع الذي يقتصر عليه هذا الخيار — مثل beta أو default أو development. اتركه فارغًا لعرضه في كل الفروع.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>فقط عند امتلاك الـ DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>مسار التثبيت: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>تطبيق التغييرات يُغلق Steam ثم يعيد فتحه.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>استعادة الأصلي</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>يعيد خيارات التشغيل التي جاء بها Steam، قبل أن يغيّرها LuaTools.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>استعادة خيارات التشغيل الأصلية؟</value></data>

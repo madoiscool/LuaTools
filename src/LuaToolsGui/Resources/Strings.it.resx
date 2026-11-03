@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatico</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Usa sempre Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Usa solo il DNS di sistema</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>INFORMAZIONI</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Ricerca aggiornamenti…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Aggiornamento pronto</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>La versione {0} è stata scaricata. Riavvia per completare l'aggiornamento, oppure verrà installata alla chiusura di LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Questa build non può aggiornarsi da sola. Installa LuaTools da lua.tools per ricevere gli aggiornamenti.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Strumenti di gioco</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Scegli un gioco a sinistra per gestirne depot, obiettivi, statistiche, opzioni di avvio e tempo di gioco.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Obiettivi</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiche</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Tempo di gioco</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Gioco base</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Cerca obiettivi</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Nessun obiettivo corrisponde alla ricerca.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam non ha ancora scaricato l'elenco degli obiettivi di questo gioco. Apri Steam e torna qui: LuaTools lo recupererà.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Recupero dell'elenco degli obiettivi da Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Impossibile ottenere l'elenco degli obiettivi da Steam ({0}). Premi Aggiorna per riprovare.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Nessun accesso a Steam trovato su questo PC.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Questo gioco non ha obiettivi.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Questo gioco non ha statistiche da modificare.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Sblocca tutti</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Blocca tutti</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Richiede il riavvio di Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect deve sincronizzare gli obiettivi bloccati</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam legge il tempo di gioco solo all'avvio</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam legge le opzioni di avvio solo all'avvio</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Solo il gioco stesso può modificarlo.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Obiettivo nascosto</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Sbloccato il {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Salvato tramite Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Salvato nei file di Steam.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam non ha accettato la modifica ({0}). Puoi chiudere Steam e scriverla nei suoi file.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Impossibile salvare: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Ore di gioco</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam non ha ancora registrato tempo di gioco per questo gioco.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Percorso di Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Cambia…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Apri</value></data>
@@ -424,8 +459,6 @@ Questo elimina i file .lua da Steam\config\stplug-in.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Editore</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depot</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depot</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Conserva più versioni del lua di un gioco e scegli quale usa Steam.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Scegli un gioco a sinistra per vederne i preset.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Preset attivo</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>ATTIVA</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Predefinita</value></data>
@@ -485,7 +518,6 @@ Questo elimina i file .lua da Steam\config\stplug-in.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Nome del branch a cui questa opzione è limitata, ad esempio beta, default, development. Lascia vuoto per mostrarlo su ogni branch.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Solo se possiedi il DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Percorso di installazione: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Applicare le modifiche chiude e riapre Steam.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Ripristina originale</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Ripristina le opzioni di avvio fornite da Steam, prima che LuaTools le modificasse.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Ripristinare le opzioni di avvio originali?</value></data>

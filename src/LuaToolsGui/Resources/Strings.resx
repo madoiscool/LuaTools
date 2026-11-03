@@ -116,6 +116,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Always use Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Use system DNS only</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ABOUT</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Update ready</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Version {0} is downloaded. Restart to finish updating, or it installs when you close LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>This build can't update itself. Install LuaTools from lua.tools to get updates.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Game tools</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Pick a game on the left to manage its depots, achievements, stats, launch options and playtime.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Achievements</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Stats</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Playtime</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Base game</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Search achievements</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>No achievements match your search.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam hasn't downloaded this game's achievement list yet. Open Steam and come back, and LuaTools will fetch it.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Getting the achievement list from Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Couldn't get the achievement list from Steam ({0}). Press Refresh to try again.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>No Steam login was found on this PC.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>This game has no achievements.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>This game has no stats to edit.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Unlock all</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Lock all</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Requires a Steam restart ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect has to sync the locked achievements</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam only reads playtime when it starts</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam only reads launch options when it starts</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Only the game itself can change this.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Hidden achievement</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Unlocked {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Saved through Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Saved to Steam's files.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam didn't accept the change ({0}). You can close Steam and write it to its files instead.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Couldn't save: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Hours played</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam has no playtime recorded for this game yet.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam location</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Change…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Open</value></data>
@@ -471,8 +506,6 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
        (“Pending translation”) for the list to hand to the translation pass. -->
   <data name="Nav_Builds" xml:space="preserve"><value>Depots</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depots</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Keep multiple versions of a game's lua and switch which one Steam uses.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Pick a game on the left to see its presets.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Active preset</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>ACTIVE</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Default</value></data>
@@ -534,7 +567,6 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Branch name this option is limited to, e.g. beta, default, development. Leave blank to show it on every branch.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Only if DLC owned (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Install path: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Applying changes closes and reopens Steam.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Restore original</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Put back the launch options Steam shipped, before LuaTools changed them.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Restore original launch options?</value></data>

@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automaattinen</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Käytä aina Cloudflarea</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Käytä vain järjestelmän DNS:ää</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>TIETOJA</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Tarkistetaan päivityksiä…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Päivitys valmis</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Versio {0} on ladattu. Käynnistä uudelleen viimeistelläksesi päivityksen, tai se asennetaan, kun suljet LuaToolsin.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Tämä versio ei voi päivittää itseään. Asenna LuaTools osoitteesta lua.tools saadaksesi päivityksiä.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Pelityökalut</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Valitse peli vasemmalta hallitaksesi sen varastoja, saavutuksia, tilastoja, käynnistysvalintoja ja peliaikaa.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Saavutukset</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Tilastot</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Peliaika</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Peruspeli</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Hae saavutuksia</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Hakuasi vastaavia saavutuksia ei ole.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam ei ole vielä ladannut pelin saavutusluetteloa. Avaa Steam ja palaa, niin LuaTools hakee sen.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Haetaan saavutusluetteloa Steamista…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Saavutuslistaa ei saatu Steamista ({0}). Yritä uudelleen painamalla Päivitä.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Tältä tietokoneelta ei löytynyt Steam-kirjautumista.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Tässä pelissä ei ole saavutuksia.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Tässä pelissä ei ole muokattavia tilastoja.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Avaa kaikki</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Lukitse kaikki</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Vaatii Steamin uudelleenkäynnistyksen ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirectin täytyy synkronoida lukitut saavutukset</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam lukee peliajan vain käynnistyessään</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam lukee käynnistysvalinnat vain käynnistyessään</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Vain peli itse voi muuttaa tätä.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Piilotettu saavutus</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Avattu {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Tallennettu Steamin kautta.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Tallennettu Steamin tiedostoihin.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam ei hyväksynyt muutosta ({0}). Voit sulkea Steamin ja kirjoittaa sen tiedostoihin.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Tallennus epäonnistui: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Pelatut tunnit</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam ei ole vielä kirjannut peliaikaa tälle pelille.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steamin sijainti</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Muuta…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Avaa</value></data>
@@ -424,8 +459,6 @@ Tämä poistaa .lua-tiedostot kansiosta Steam\config\stplug-in.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Julkaisija</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Varastot</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Varastot</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Säilytä pelin lua-tiedostosta useita versioita ja valitse, mitä Steam käyttää.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Valitse peli vasemmalta nähdäksesi sen esiasetukset.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktiivinen esiasetus</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>AKTIIVINEN</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Oletus</value></data>
@@ -485,7 +518,6 @@ Tämä poistaa .lua-tiedostot kansiosta Steam\config\stplug-in.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Haaran nimi, johon tämä valinta on rajattu — esimerkiksi beta, default, development. Jätä tyhjäksi, jos haluat sen näkyvän kaikissa haaroissa.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Vain jos DLC omistetaan (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Asennuspolku: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Muutosten käyttöönotto sulkee Steamin ja avaa sen uudelleen.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Palauta alkuperäiset</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Palauttaa käynnistysvalinnat, jotka Steamissa olivat ennen kuin LuaTools muutti niitä.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Palautetaanko alkuperäiset käynnistysvalinnat?</value></data>

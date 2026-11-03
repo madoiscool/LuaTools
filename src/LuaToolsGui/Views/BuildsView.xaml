@@ -6,18 +6,13 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:LuaToolsGui.Resources"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:views="clr-namespace:LuaToolsGui.Views"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
     d:DataContext="{d:DesignInstance Type=vm:BuildsViewModel}"
     TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
     mc:Ignorable="d">
 
     <UserControl.Resources>
-        <!-- Results-per-page item display: shows the localized label while the bound value stays the
-             English key ("All"), which PagedListViewModel parses. Same as Manage. -->
-        <DataTemplate x:Key="FilterOptionTemplate">
-            <TextBlock Text="{Binding Converter={StaticResource FilterOptionDisplay}}" />
-        </DataTemplate>
-
         <!-- Borderless, hover-highlight button used as a clickable depot/DLC row (opens SteamDB). -->
         <Style x:Key="RowButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
@@ -189,36 +184,6 @@
           </Grid>
         </DataTemplate>
 
-        <!-- One game in the left-hand list: cover thumb, name, and what build it's running. -->
-        <DataTemplate x:Key="GameRowTemplate">
-            <Grid Margin="0,0,0,2" DataContextChanged="GameRow_DataContextChanged" Loaded="GameRow_Loaded">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Border
-                    Width="46"
-                    Height="22"
-                    Background="#11FFFFFF"
-                    ClipToBounds="True"
-                    CornerRadius="3">
-                    <Image Source="{Binding Cover}" Stretch="UniformToFill" />
-                </Border>
-                <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                    <TextBlock
-                        FontSize="12.5"
-                        Text="{Binding Name}"
-                        TextTrimming="CharacterEllipsis" />
-                    <TextBlock
-                        FontSize="10"
-                        Foreground="#8b96f0"
-                        Text="{Binding VariantBadge}"
-                        TextTrimming="CharacterEllipsis"
-                        Visibility="{Binding VariantBadge, Converter={StaticResource NullToCollapsed}}" />
-                </StackPanel>
-            </Grid>
-        </DataTemplate>
-
         <!-- One entry in the build switcher: label + "8 depots · 3 DLC · Pinned", active marker right. -->
         <DataTemplate x:Key="VariantRowTemplate">
             <Grid Margin="0,2">
@@ -254,6 +219,90 @@
                 </Border>
             </Grid>
         </DataTemplate>
+
+        <!-- Achievement / stat rows are edited in place, not selected: no selection highlight, no focus rectangle. -->
+        <Style x:Key="PlainRow" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <!-- Right margin keeps the scrollbar in its own lane instead of sitting on the
+                             switches and boxes (same 12px gutter as the depot lists). -->
+                        <ContentPresenter Margin="0,0,12,0" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#6b7280" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <!-- The tab switcher: a row of text with an accent underline on the selected one (WinUI's SelectorBar
+             look; WPF-UI has no such control). The header text styling lives on the template's presenter, not
+             on the TabItem: TabItem font/colour setters inherit into the tab's CONTENT too. -->
+        <Style x:Key="UnderlineTab" TargetType="TabItem">
+            <Setter Property="Margin" Value="0,0,18,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <!-- Replacing WPF-UI's style drops its colours, and the tab's content inherits from the TabItem:
+                 without this every page under a tab falls back to WPF's default black text. -->
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Grid Background="Transparent">
+                            <ContentPresenter
+                                x:Name="HeaderText"
+                                Margin="2,4,2,9"
+                                ContentSource="Header"
+                                TextElement.FontSize="13"
+                                TextElement.FontWeight="SemiBold"
+                                TextElement.Foreground="#9ca3af" />
+                            <Border
+                                x:Name="Bar"
+                                Height="2"
+                                VerticalAlignment="Bottom"
+                                Background="#a78bfa"
+                                CornerRadius="1"
+                                Visibility="Hidden" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HeaderText" Property="TextElement.Foreground" Value="#d1d5db" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="HeaderText" Property="TextElement.Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="UnderlineTabs" TargetType="TabControl">
+            <Setter Property="ItemContainerStyle" Value="{StaticResource UnderlineTab}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <DockPanel>
+                            <Border
+                                BorderBrush="#1FFFFFFF"
+                                BorderThickness="0,0,0,1"
+                                DockPanel.Dock="Top">
+                                <!-- WrapPanel, not TabPanel: TabPanel sizes each tab without its margin and
+                                     then applies the margin anyway, clipping 18px off every header. -->
+                                <WrapPanel IsItemsHost="True" />
+                            </Border>
+                            <ContentPresenter ContentSource="SelectedContent" />
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
     <Grid x:Name="Root" Margin="8,16,16,8">
@@ -268,17 +317,30 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
+            <!-- The open game is the page title; the page name only shows while nothing is picked.
+                 ActiveGame, not SelectedGame: paging nulls the list selection, and the header must keep
+                 showing the game whose tabs are open. -->
             <StackPanel>
                 <TextBlock
                     FontSize="22"
                     FontWeight="Bold"
-                    Text="{x:Static res:Strings.Builds_Title}" />
-                <TextBlock
+                    Text="{Binding ActiveGame.Name, FallbackValue={x:Static res:Strings.Nav_GameTools}}"
+                    TextTrimming="CharacterEllipsis" />
+                <StackPanel
                     Margin="0,2,0,0"
-                    FontSize="11.5"
-                    Foreground="#9ca3af"
-                    Text="{x:Static res:Strings.Builds_Subtitle}"
-                    TextWrapping="Wrap" />
+                    Orientation="Horizontal"
+                    Visibility="{Binding HasSelection, Converter={StaticResource BoolToVis}}">
+                    <TextBlock
+                        FontSize="11.5"
+                        Foreground="#9ca3af"
+                        Text="{Binding ActiveGame.AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
+                    <TextBlock
+                        Margin="6,0,0,0"
+                        FontSize="11.5"
+                        Foreground="#6b7280"
+                        Text="{Binding LatestBuildLabel, StringFormat='· {0}'}"
+                        Visibility="{Binding LatestBuildLabel, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
             </StackPanel>
             <!-- Save lives up here rather than in a banner over the depot list: it only appears mid-edit,
                  and anything that appears/disappears inside the page body shoves the whole list up and
@@ -291,32 +353,35 @@
                 Grid.Column="1"
                 VerticalAlignment="Top"
                 Orientation="Horizontal">
-                <ui:Button
-                    Appearance="Primary"
-                    Command="{Binding SaveInPlaceCommand}"
-                    Content="{Binding SaveInPlaceLabel}"
-                    Icon="{ui:SymbolIcon Save24}"
-                    Visibility="{Binding HasEditBase, Converter={StaticResource BoolToVis}}" />
-                <ui:Button
-                    Margin="8,0,0,0"
-                    Command="{Binding SaveAsPresetCommand}"
-                    Content="{x:Static res:Strings.Builds_Action_SaveAsNew}"
-                    Icon="{ui:SymbolIcon Bookmark24}"
-                    Visibility="{Binding HasEditBase, Converter={StaticResource BoolToVis}}" />
-                <!-- Enters select-depots mode on the table below rather than downloading straight
-                     away: a game usually has several depots and the user picks which ones. -->
-                <ui:Button
-                    Margin="8,0,0,0"
-                    Command="{Binding StartDepotDownloadCommand}"
-                    Content="{x:Static res:Strings.Builds_Action_Download}"
-                    Icon="{ui:SymbolIcon ArrowDownload24}"
-                    IsEnabled="{Binding HasSelection}"
-                    Visibility="{Binding IsBrowseMode, Converter={StaticResource BoolToVis}}" />
+                <!-- Save / Save as new / Download act on the Depots tab, so they only show on it. -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding IsDepotsTab, Converter={StaticResource BoolToVis}}">
+                    <ui:Button
+                        Margin="0,0,8,0"
+                        Appearance="Primary"
+                        Command="{Binding SaveInPlaceCommand}"
+                        Content="{Binding SaveInPlaceLabel}"
+                        Icon="{ui:SymbolIcon Save24}"
+                        Visibility="{Binding HasEditBase, Converter={StaticResource BoolToVis}}" />
+                    <ui:Button
+                        Margin="0,0,8,0"
+                        Command="{Binding SaveAsPresetCommand}"
+                        Content="{x:Static res:Strings.Builds_Action_SaveAsNew}"
+                        Icon="{ui:SymbolIcon Bookmark24}"
+                        Visibility="{Binding HasEditBase, Converter={StaticResource BoolToVis}}" />
+                    <!-- Enters select-depots mode on the table below rather than downloading straight
+                         away: a game usually has several depots and the user picks which ones. -->
+                    <ui:Button
+                        Margin="0,0,8,0"
+                        Command="{Binding StartDepotDownloadCommand}"
+                        Content="{x:Static res:Strings.Builds_Action_Download}"
+                        Icon="{ui:SymbolIcon ArrowDownload24}"
+                        IsEnabled="{Binding HasSelection}"
+                        Visibility="{Binding IsBrowseMode, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
                 <!-- Jump to this game on the Manage page (its detail flyout). The return trip for
                      Manage's "Manage Build". Disabled rather than hidden so the header doesn't reflow
                      when you select a game. -->
                 <ui:Button
-                    Margin="8,0,0,0"
                     Command="{Binding OpenInManageCommand}"
                     Content="{x:Static res:Strings.Nav_Manage}"
                     Icon="{ui:SymbolIcon Games24}"
@@ -335,97 +400,8 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- ── Left: game picker ────────────────────────────────── -->
-            <Border
-                Padding="10"
-                Background="#0DFFFFFF"
-                BorderBrush="#1FFFFFFF"
-                BorderThickness="1"
-                CornerRadius="8">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <ui:TextBox
-                        Icon="{ui:SymbolIcon Search24}"
-                        PlaceholderText="{x:Static res:Strings.Common_SearchPlaceholder}"
-                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-
-                    <TextBlock
-                        Grid.Row="1"
-                        Margin="4,16,4,0"
-                        VerticalAlignment="Top"
-                        FontSize="11.5"
-                        Foreground="#6b7280"
-                        Text="{Binding EmptyMessage}"
-                        TextWrapping="Wrap"
-                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
-
-                    <ListBox
-                        x:Name="GameList"
-                        Grid.Row="1"
-                        Margin="-4,8,-4,0"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        ItemTemplate="{StaticResource GameRowTemplate}"
-                        ItemsSource="{Binding Items}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                        SelectedItem="{Binding SelectedGame}">
-                        <ListBox.ItemContainerStyle>
-                            <Style BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
-                                <Setter Property="Padding" Value="6,5" />
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                            </Style>
-                        </ListBox.ItemContainerStyle>
-                    </ListBox>
-
-                    <!-- Pager. Deliberately minimal: prev / "Page x of y" / next. The base VM also exposes
-                         windowed PageNumbers (as Manage renders), but there's no room for them here, and
-                         the list is a picker, not a browsing grid. Always shown (even on a single page), so the results-per-page control stays reachable; the arrows just disable. -->
-                    <StackPanel Grid.Row="2" Margin="0,8,0,0">
-                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                            <ui:Button
-                                Padding="8,2"
-                                Command="{Binding PrevPageCommand}"
-                                Content="‹"
-                                FontSize="14"
-                                IsEnabled="{Binding CanGoPrev}" />
-                            <TextBlock
-                                MinWidth="90"
-                                Margin="6,0"
-                                VerticalAlignment="Center"
-                                FontSize="11.5"
-                                Foreground="#9ca3af"
-                                Text="{Binding PageLabel}"
-                                TextAlignment="Center" />
-                            <ui:Button
-                                Padding="8,2"
-                                Command="{Binding NextPageCommand}"
-                                Content="›"
-                                FontSize="14"
-                                IsEnabled="{Binding CanGoNext}" />
-                        </StackPanel>
-                        <StackPanel
-                            Margin="0,6,0,0"
-                            HorizontalAlignment="Center"
-                            Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,6,0"
-                                VerticalAlignment="Center"
-                                FontSize="11"
-                                Foreground="#6b7280"
-                                Text="{x:Static res:Strings.Manage_ResultsPerPage}" />
-                            <ComboBox
-                                MinWidth="66"
-                                ItemTemplate="{StaticResource FilterOptionTemplate}"
-                                ItemsSource="{Binding PageSizeOptions}"
-                                SelectedItem="{Binding SelectedPageSize}" />
-                        </StackPanel>
-                    </StackPanel>
-                </Grid>
-            </Border>
+            <!-- ── Left: game picker (shared with Game tools) ───────── -->
+            <views:GameListSidebar x:Name="Sidebar" />
 
             <!-- ── Right: the selected game's builds ────────────────── -->
             <Grid Grid.Column="1" Margin="14,0,0,0">
@@ -438,50 +414,32 @@
                         HorizontalAlignment="Center"
                         FontSize="42"
                         Foreground="#4b5563"
-                        Symbol="BranchFork24" />
+                        Symbol="Toolbox24" />
                     <TextBlock
                         Margin="0,10,0,0"
                         HorizontalAlignment="Center"
                         FontSize="13"
                         Foreground="#6b7280"
-                        Text="{x:Static res:Strings.Builds_NoSelection}"
+                        Text="{x:Static res:Strings.GameTools_PickGame}"
                         TextWrapping="Wrap" />
                 </StackPanel>
 
                 <Grid Visibility="{Binding HasSelection, Converter={StaticResource BoolToVis}}">
+                    <!-- The game's name and App ID are the page header above. -->
+                    <TabControl
+                        SelectedIndex="{Binding SelectedTab}"
+                        Style="{StaticResource UnderlineTabs}">
+                    <!-- ── Depots ── -->
+                    <TabItem Header="{x:Static res:Strings.Nav_Builds}">
+                    <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <!-- Title + latest-build line -->
-                    <!-- ActiveGame, not SelectedGame: paging nulls the list selection, and this panel must
-                         keep showing the game whose builds are open. -->
-                    <StackPanel Grid.Row="0" DataContext="{Binding ActiveGame}">
-                        <TextBlock
-                            FontSize="17"
-                            FontWeight="Bold"
-                            Text="{Binding Name}"
-                            TextTrimming="CharacterEllipsis" />
-                        <TextBlock
-                            Margin="0,2,0,0"
-                            FontSize="11.5"
-                            Foreground="#9ca3af"
-                            Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
-                    </StackPanel>
-                    <TextBlock
-                        Grid.Row="0"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Top"
-                        FontSize="11.5"
-                        Foreground="#6b7280"
-                        Text="{Binding LatestBuildLabel}"
-                        Visibility="{Binding LatestBuildLabel, Converter={StaticResource NullToCollapsed}}" />
-
                     <!-- Switcher + actions -->
                     <Border
-                        Grid.Row="1"
+                        Grid.Row="0"
                         Margin="0,12,0,0"
                         Padding="12"
                         Background="#0DFFFFFF"
@@ -582,7 +540,7 @@
                     </Border>
 
                     <!-- Editor (replaces the depot table while open) -->
-                    <Grid Grid.Row="2" Margin="0,12,0,0" Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}">
+                    <Grid Grid.Row="1" Margin="0,12,0,0" Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
@@ -629,7 +587,7 @@
                     <!-- Depot/DLC breakdown for the SELECTED variant (moved here from the Manage flyout).
                          The search box is OUTSIDE the ScrollViewer so it stays put on a long list. -->
                     <Grid
-                        Grid.Row="2"
+                        Grid.Row="1"
                         Margin="0,12,0,0"
                         Visibility="{Binding IsEditing, Converter={StaticResource InverseBoolToVis}}">
                         <Grid.RowDefinitions>
@@ -976,6 +934,285 @@
                         </StackPanel>
                     </Grid>
                     </Grid>
+                    </Grid>
+                    </TabItem>
+
+                    <!-- The other tabs edit the same game through Tools (GameToolsViewModel). -->
+                    <!-- ── Achievements ── -->
+                    <TabItem Header="{x:Static res:Strings.GameTools_Tab_Achievements}">
+                        <DockPanel Margin="0,12,0,0" DataContext="{Binding Tools}">
+                            <Grid DockPanel.Dock="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="#e8c07a"
+                                    Style="{StaticResource Hint}"
+                                    Text="{Binding StatsRestartNote}"
+                                    Visibility="{Binding StatsRestartNote, Converter={StaticResource NullToCollapsed}}" />
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal">
+                                    <ui:Button Command="{Binding UnlockAllCommand}" Content="{x:Static res:Strings.GameTools_UnlockAll}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Command="{Binding LockAllCommand}"
+                                        Content="{x:Static res:Strings.GameTools_LockAll}" />
+                                    <ui:Button Margin="8,0,0,0" Command="{Binding RevertStatsCommand}" Content="{x:Static res:Strings.Builds_Action_Cancel}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Appearance="Primary"
+                                        Command="{Binding SaveStatsCommand}"
+                                        Content="{x:Static res:Strings.Builds_Action_Save}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Search over every set at once, outside the list so it stays put while scrolling (as on Depots). -->
+                            <ui:TextBox
+                                Margin="0,12,0,0"
+                                DockPanel.Dock="Top"
+                                Icon="{ui:SymbolIcon Search24}"
+                                PlaceholderText="{x:Static res:Strings.GameTools_SearchAchievements}"
+                                Text="{Binding AchievementSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding HasAchievements, Converter={StaticResource BoolToVis}}" />
+
+                            <TextBlock
+                                Margin="0,24,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding AchievementsMessage}"
+                                Visibility="{Binding AchievementsMessage, Converter={StaticResource NullToCollapsed}}" />
+
+                            <TextBlock
+                                Margin="2,12,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{x:Static res:Strings.GameTools_NoAchievementMatch}"
+                                Visibility="{Binding HasNoAchievementMatches, Converter={StaticResource BoolToVis}}" />
+
+                            <ListBox
+                                Margin="0,12,0,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource PlainRow}"
+                                ItemsSource="{Binding Achievements}"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                VirtualizingPanel.ScrollUnit="Pixel">
+                                <!-- One section per achievement set (base game, then each DLC). Headers only
+                                     when the game has DLC sets; the group's Name is its AchievementSetViewModel. -->
+                                <!-- One foldable section per achievement set (base game, then each DLC), with the
+                                     Depots page's header: "▾ Title (done/total)", click to fold. The group's Name is
+                                     its AchievementSetViewModel. Headers only when the game has DLC sets. -->
+                                <ListBox.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.ContainerStyle>
+                                            <Style TargetType="GroupItem">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="GroupItem">
+                                                            <StackPanel>
+                                                                <Button
+                                                                    Margin="0,6,0,10"
+                                                                    Padding="0"
+                                                                    HorizontalAlignment="Left"
+                                                                    HorizontalContentAlignment="Left"
+                                                                    Background="Transparent"
+                                                                    BorderThickness="0"
+                                                                    Command="{Binding Name.ToggleCommand}"
+                                                                    Cursor="Hand"
+                                                                    Visibility="{Binding DataContext.ShowsSets, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVis}}">
+                                                                    <TextBlock
+                                                                        FontSize="13"
+                                                                        FontWeight="SemiBold"
+                                                                        Foreground="#d1d5db">
+                                                                        <Run Text="{Binding Name.ToggleLabel, Mode=OneWay}" />
+                                                                        <Run Foreground="#6b7280" Text="{Binding Name.Summary, StringFormat='({0})', Mode=OneWay}" />
+                                                                    </TextBlock>
+                                                                </Button>
+                                                                <ItemsPresenter Visibility="{Binding Name.IsExpanded, Converter={StaticResource BoolToVis}}" />
+                                                            </StackPanel>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </GroupStyle.ContainerStyle>
+                                    </GroupStyle>
+                                </ListBox.GroupStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Background="#14FFFFFF">
+                                                <Image Source="{Binding IconPath, Converter={StaticResource ImagePathToSource}}" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Margin="0,2,0,0" Style="{StaticResource Hint}" Text="{Binding Info.Description}" />
+                                                <StackPanel
+                                                    Margin="0,4,0,0"
+                                                    Orientation="Horizontal"
+                                                    Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVis}}">
+                                                    <ProgressBar
+                                                        Width="160"
+                                                        Height="4"
+                                                        VerticalAlignment="Center"
+                                                        Maximum="{Binding ProgressMax, Mode=OneWay}"
+                                                        Minimum="{Binding ProgressMin, Mode=OneWay}"
+                                                        Value="{Binding ProgressValue, Mode=OneWay}" />
+                                                    <TextBlock
+                                                        Margin="8,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Style="{StaticResource Hint}"
+                                                        Text="{Binding ProgressText}" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Margin="0,0,10,0"
+                                                        Foreground="#a78bfa"
+                                                        Style="{StaticResource Hint}"
+                                                        Text="{x:Static res:Strings.GameTools_Hidden}"
+                                                        Visibility="{Binding Info.Hidden, Converter={StaticResource BoolToVis}}" />
+                                                    <TextBlock
+                                                        Style="{StaticResource Hint}"
+                                                        Text="{Binding UnlockedText}"
+                                                        Visibility="{Binding UnlockedText, Converter={StaticResource NullToCollapsed}}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <ui:ToggleSwitch
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding Unlocked, Mode=TwoWay}"
+                                                IsEnabled="{Binding CanToggle}"
+                                                ToolTipService.ShowOnDisabled="True">
+                                                <ui:ToggleSwitch.Style>
+                                                    <Style TargetType="ui:ToggleSwitch" BasedOn="{StaticResource {x:Type ui:ToggleSwitch}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Info.Protected}" Value="True">
+                                                                <Setter Property="ToolTip" Value="{x:Static res:Strings.GameTools_Protected}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ui:ToggleSwitch.Style>
+                                            </ui:ToggleSwitch>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </TabItem>
+
+                    <!-- ── Stats ── -->
+                    <TabItem Header="{x:Static res:Strings.GameTools_Tab_Stats}">
+                        <DockPanel Margin="0,12,0,0" DataContext="{Binding Tools}">
+                            <Grid DockPanel.Dock="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="#e8c07a"
+                                    Style="{StaticResource Hint}"
+                                    Text="{Binding StatsRestartNote}"
+                                    Visibility="{Binding StatsRestartNote, Converter={StaticResource NullToCollapsed}}" />
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal">
+                                    <ui:Button Command="{Binding RevertStatsCommand}" Content="{x:Static res:Strings.Builds_Action_Cancel}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Appearance="Primary"
+                                        Command="{Binding SaveStatsCommand}"
+                                        Content="{x:Static res:Strings.Builds_Action_Save}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock
+                                Margin="0,24,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding StatsMessage}"
+                                Visibility="{Binding StatsMessage, Converter={StaticResource NullToCollapsed}}" />
+
+                            <ListBox
+                                Margin="0,12,0,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource PlainRow}"
+                                ItemsSource="{Binding Stats}"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.ScrollUnit="Pixel">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="180" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Style="{StaticResource Hint}" Text="{Binding Info.ApiName}" />
+                                            </StackPanel>
+                                            <ui:TextBox
+                                                Grid.Column="1"
+                                                IsReadOnly="{Binding IsReadOnly}"
+                                                Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
+                                                ToolTipService.ShowOnDisabled="True">
+                                                <ui:TextBox.Style>
+                                                    <Style TargetType="ui:TextBox" BasedOn="{StaticResource {x:Type ui:TextBox}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsValid}" Value="False">
+                                                                <Setter Property="BorderBrush" Value="#f87171" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
+                                                                <Setter Property="ToolTip" Value="{x:Static res:Strings.GameTools_Protected}" />
+                                                                <Setter Property="Opacity" Value="0.55" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ui:TextBox.Style>
+                                            </ui:TextBox>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </TabItem>
+
+                    <!-- ── Launch options: the same editor the Manage dialog uses ── -->
+                    <TabItem Header="{x:Static res:Strings.Launch_Title}">
+                        <views:LaunchOptionsEditor DataContext="{Binding Tools.Launch}" />
+                    </TabItem>
+
+                    <!-- ── Playtime ── -->
+                    <TabItem Header="{x:Static res:Strings.GameTools_Tab_Playtime}">
+                        <StackPanel Margin="0,16,0,0" HorizontalAlignment="Left" MinWidth="320" DataContext="{Binding Tools}">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="{x:Static res:Strings.GameTools_Playtime_Hours}" />
+                            <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                <ui:TextBox Width="160" Text="{Binding PlaytimeHours, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:Button
+                                    Margin="8,0,0,0"
+                                    Appearance="Primary"
+                                    Command="{Binding SavePlaytimeCommand}"
+                                    Content="{x:Static res:Strings.Builds_Action_Save}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding PlaytimeMessage}"
+                                Visibility="{Binding PlaytimeMessage, Converter={StaticResource NullToCollapsed}}" />
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                Foreground="#e8c07a"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding PlaytimeRestartNote}"
+                                Visibility="{Binding PlaytimeRestartNote, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                    </TabItem>
+                    </TabControl>
                 </Grid>
             </Grid>
         </Grid>

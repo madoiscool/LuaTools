@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>อัตโนมัติ</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>ใช้ Cloudflare เสมอ</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>ใช้ DNS ของระบบเท่านั้น</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>เกี่ยวกับ</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>กำลังตรวจหาอัปเดต…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>อัปเดตพร้อมแล้ว</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>ดาวน์โหลดเวอร์ชัน {0} แล้ว รีสตาร์ทเพื่ออัปเดตให้เสร็จ หรือระบบจะติดตั้งเมื่อคุณปิด LuaTools</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>บิลด์นี้อัปเดตตัวเองไม่ได้ ติดตั้ง LuaTools จาก lua.tools เพื่อรับอัปเดต</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>เครื่องมือเกม</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>เลือกเกมทางซ้ายเพื่อจัดการดีโป ความสำเร็จ สถิติ ตัวเลือกการเปิด และเวลาเล่น</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>ความสำเร็จ</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>สถิติ</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>เวลาเล่น</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>เกมหลัก</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>ค้นหาความสำเร็จ</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>ไม่มีความสำเร็จที่ตรงกับการค้นหา</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam ยังไม่ได้ดาวน์โหลดรายการความสำเร็จของเกมนี้ เปิด Steam แล้วกลับมา LuaTools จะดึงรายการให้</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>กำลังดึงรายการความสำเร็จจาก Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>ดึงรายการความสำเร็จจาก Steam ไม่ได้ ({0}) กดรีเฟรชเพื่อลองอีกครั้ง</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>ไม่พบการเข้าสู่ระบบ Steam บนพีซีเครื่องนี้</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>เกมนี้ไม่มีความสำเร็จ</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>เกมนี้ไม่มีสถิติให้แก้ไข</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>ปลดล็อกทั้งหมด</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>ล็อกทั้งหมด</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>ต้องรีสตาร์ท Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect ต้องซิงค์ความสำเร็จที่ล็อกไว้</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam อ่านเวลาเล่นเฉพาะตอนเริ่มทำงาน</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam อ่านตัวเลือกการเปิดเกมเฉพาะตอนเริ่มทำงาน</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>เฉพาะตัวเกมเท่านั้นที่เปลี่ยนค่านี้ได้</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>ความสำเร็จที่ซ่อนอยู่</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>ปลดล็อกเมื่อ {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>บันทึกผ่าน Steam แล้ว</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>บันทึกลงไฟล์ของ Steam แล้ว</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam ไม่ยอมรับการเปลี่ยนแปลง ({0}) คุณสามารถปิด Steam แล้วเขียนลงไฟล์แทนได้</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>บันทึกไม่สำเร็จ: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>ชั่วโมงที่เล่น</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam ยังไม่ได้บันทึกเวลาเล่นของเกมนี้</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>ตำแหน่ง Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>เปลี่ยน…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>เปิด</value></data>
@@ -424,8 +459,6 @@
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>ผู้จัดจำหน่าย</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>ดีโป</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>ดีโป</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>เก็บไฟล์ lua ของเกมไว้ได้หลายเวอร์ชัน แล้วเลือกว่าจะให้ Steam ใช้อันไหน</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>เลือกเกมทางด้านซ้ายเพื่อดูพรีเซ็ตของเกมนั้น</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>พรีเซ็ตที่ใช้อยู่</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>ใช้อยู่</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>ค่าเริ่มต้น</value></data>
@@ -485,7 +518,6 @@
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>ชื่อสาขาที่จำกัดตัวเลือกนี้ไว้ — เช่น beta, default, development เว้นว่างไว้เพื่อให้แสดงในทุกสาขา</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>เฉพาะเมื่อเป็นเจ้าของ DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>เส้นทางติดตั้ง: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>การใช้การเปลี่ยนแปลงจะปิดแล้วเปิด Steam ใหม่</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>คืนค่าเดิม</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>คืนค่าตัวเลือกการเปิดเกมที่มากับ Steam ก่อนที่ LuaTools จะเปลี่ยน</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>คืนค่าตัวเลือกการเปิดเกมเดิมหรือไม่?</value></data>

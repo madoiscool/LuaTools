@@ -22,6 +22,7 @@ public partial class SettingsViewModel : ObservableObject
     private readonly AuthService _auth;
     private readonly SteamService _steam;
     private readonly HubcapService _hubcap;
+    private readonly UpdateService _updates;
 
     [ObservableProperty] private string? _displayName;
     [ObservableProperty] private string? _email;
@@ -243,13 +244,57 @@ public partial class SettingsViewModel : ObservableObject
     /// App provides the toast + restart action.</summary>
     public Action? RequestRestartPrompt { get; set; }
 
+    /// <summary>Show the "update ready. Restart now?" toast. Same shape as <see cref="RequestRestartPrompt"/>:
+    /// App owns the toast and the Velopack restart.</summary>
+    public Action? RequestUpdateRestartPrompt { get; set; }
+
+    // ── About / updates ──────────────────────────────────────────────
+
+    /// <summary>The running version. Velopack's when installed; the assembly's for dev builds, which have
+    /// no Velopack version but should still show something.</summary>
+    public string AppVersion => string.Format(Resources.Strings.Settings_Version,
+        _updates.CurrentVersion
+        ?? (typeof(SettingsViewModel).Assembly
+                .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+                .FirstOrDefault() as System.Reflection.AssemblyInformationalVersionAttribute)
+            ?.InformationalVersion.Split('+')[0] // drop the "+<git sha>" suffix
+        ?? "?");
+
+    [ObservableProperty][NotifyCanExecuteChangedFor(nameof(CheckForUpdatesCommand))]
+    private bool _isCheckingForUpdates;
+
+    [ObservableProperty] private string? _updateStatus;
+
+    [RelayCommand(CanExecute = nameof(CanCheckForUpdates))]
+    private async Task CheckForUpdatesAsync()
+    {
+        IsCheckingForUpdates = true;
+        UpdateStatus = Resources.Strings.Settings_Update_Checking;
+        try
+        {
+            var result = await _updates.CheckAndStageAsync();
+            UpdateStatus = result switch
+            {
+                UpdateCheckResult.Ready => string.Format(Resources.Strings.Settings_Update_Ready, _updates.StagedVersion),
+                UpdateCheckResult.UpToDate => Resources.Strings.Plugin_Toast_UpToDate,
+                UpdateCheckResult.NotInstalled => Resources.Strings.Settings_Update_DevBuild,
+                _ => Resources.Strings.Err_UpdateServerUnreachable,
+            };
+            if (result == UpdateCheckResult.Ready) RequestUpdateRestartPrompt?.Invoke();
+        }
+        finally { IsCheckingForUpdates = false; }
+    }
+
+    private bool CanCheckForUpdates() => !IsCheckingForUpdates;
+
     public SettingsViewModel(SettingsService settings, AuthService auth, SteamService steam,
-        HubcapService hubcap)
+        HubcapService hubcap, UpdateService updates)
     {
         _settings = settings;
         _auth = auth;
         _steam = steam;
         _hubcap = hubcap;
+        _updates = updates;
         _auth.AuthStateChanged += RefreshAccount;
         RefreshAccount();
         RefreshSteam();

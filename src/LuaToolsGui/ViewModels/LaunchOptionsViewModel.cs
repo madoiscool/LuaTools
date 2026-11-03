@@ -104,11 +104,11 @@ public partial class LaunchOptionsViewModel : ObservableObject
     [ObservableProperty] private string? _installPath;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanSave))]
+    [NotifyPropertyChangedFor(nameof(CanSave), nameof(RestartNote))]
     private bool _isLoading = true;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanSave))]
+    [NotifyPropertyChangedFor(nameof(CanSave), nameof(RestartNote))]
     private string? _error;
 
     [ObservableProperty]
@@ -122,7 +122,7 @@ public partial class LaunchOptionsViewModel : ObservableObject
 
     /// <summary>True when the entry list no longer matches <see cref="_baseline"/>.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanSave))]
+    [NotifyPropertyChangedFor(nameof(CanSave), nameof(RestartNote))]
     private bool _isDirty;
 
     /// <summary>Set by the view so the dialog can close itself.</summary>
@@ -186,6 +186,7 @@ public partial class LaunchOptionsViewModel : ObservableObject
 
             _state = state;
             OnPropertyChanged(nameof(CanSave));
+            OnPropertyChanged(nameof(RestartNote));
             InstallPath = state.InstallDir;
             IsModded = state.IsModded;
 
@@ -270,6 +271,11 @@ public partial class LaunchOptionsViewModel : ObservableObject
     /// <summary>Save is only offered when there's an actual change to write. Applying closes Steam, so
     /// a no-op save is worse than useless.</summary>
     public bool CanSave => _state is not null && Error is null && IsDirty;
+
+    /// <summary>Shown only when Save is clickable and applying will close and reopen Steam.</summary>
+    public string? RestartNote => CanSave && SteamService.IsSteamRunning()
+        ? string.Format(Resources.Strings.GameTools_RestartRequired, Resources.Strings.GameTools_RestartReason_Launch)
+        : null;
 
     /// <summary>Stage the edit, then offer to write it into appinfo (which closes Steam).</summary>
     [RelayCommand]

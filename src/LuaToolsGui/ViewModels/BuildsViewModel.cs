@@ -171,7 +171,7 @@ public partial class VariantRowViewModel : ObservableObject
 /// hashing the live file, which is why nothing here tracks an "active" flag of its own.
 /// </para>
 /// </summary>
-public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
+public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>, IGameListHost
 {
     private readonly SteamService _steam;
     private readonly LuaVault _vault;
@@ -181,6 +181,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     private readonly SteamDepotInfo _depotInfo;
     private readonly ToastService _toast;
     private readonly SettingsService _settings;
+    private readonly LuaGameList _gameList;
 
     private List<LuaTileViewModel> _allGames = [];
 
@@ -194,8 +195,10 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     public BuildsViewModel(SteamService steam, LuaVault vault, SteamAppListCache appList,
         SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo, ToastService toast,
         SettingsService settings, DepotDownloaderService depotTool, DownloadQueue queue,
-        ManifestJobFactory jobs)
+        ManifestJobFactory jobs, LuaGameList gameList, GameToolsViewModel tools)
     {
+        _gameList = gameList;
+        Tools = tools;
         _depotTool = depotTool;
         _queue = queue;
         _jobs = jobs;
@@ -262,8 +265,18 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         ActiveGame = value;
     }
 
+    /// <summary>The page's other tabs: achievements, stats, launch options, playtime. Same game as Depots.</summary>
+    public GameToolsViewModel Tools { get; }
+
+    /// <summary>Which tab is showing. Kept across game switches, so you can flip through games on one tab.</summary>
+    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsDepotsTab))] private int _selectedTab;
+
+    /// <summary>The header's Save / Save as new / Download act on the Depots tab only.</summary>
+    public bool IsDepotsTab => SelectedTab == 0;
+
     partial void OnActiveGameChanged(LuaTileViewModel? value)
     {
+        Tools.ActiveGame = value;
         CancelEdit();
         IsRenaming = false;
         // A filter carried over from the previous game would show the new one's table as empty or
@@ -307,43 +320,10 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
                 return;
             }
 
-            await _appList.EnsureLoadedAsync();
-
-            var games = await Task.Run(() =>
-            {
-                // A game is listed while there is something here to act on:
-                //   1. installed: a live <appid>.lua Steam reads
-                //   2. loose: <appid>_<buildid>.lua sitting in stplug-in, inert until applied
-                //
-                // Deliberately NOT a third "every app with vault variants" source. Every install captures
-                // a Default variant (LuaInstaller.CaptureInstalled -> SyncDefaultFromLive), so every game
-                // has a vault entry — and deleting its lua from Manage doesn't touch the vault. Including
-                // vaulted apps therefore kept deleted games on this page forever, offering a Default that
-                // mirrored a file Steam no longer had.
-                //
-                // Nothing is deleted to achieve this: the variants stay on disk untouched and the game
-                // reappears with them intact once its lua is added back. Hidden, not discarded.
-                var installed = LuaInstaller.EnumerateInstalled(dir).ToDictionary(f => f.AppId, f => f.Path);
-                var appIds = new HashSet<long>(installed.Keys);
-                foreach (var (appId, _, _) in _vault.EnumerateLooseBuildLuas()) appIds.Add(appId);
-
-                return appIds
-                    .Select(appId =>
-                    {
-                        string path = installed.TryGetValue(appId, out var p) ? p : Path.Combine(dir, $"{appId}.lua");
-                        string? name = _appList.GetName(appId) ?? _appInfo.GetCached(appId)?.Name;
-                        var added = File.Exists(path) ? File.GetLastWriteTime(path) : DateTime.MinValue;
-                        return new LuaTileViewModel(appId, path, added,
-                            name ?? string.Format(Resources.Strings.Common_AppFallback, appId), name is null);
-                    })
-                    .OrderBy(t => t.Name, StringComparer.OrdinalIgnoreCase)
-                    .ToList();
-            });
-
-            _allGames = games;
+            _allGames = await _gameList.LoadAsync(dir);
             EmptyMessage = Resources.Strings.Manage_Empty_NoLuas;
             ApplyGameFilter();
-            await RefreshBadgesAsync();
+            await _gameList.RefreshBadgesAsync(_allGames);
 
             // Keep the current selection across a refresh; otherwise select nothing (the page shows a
             // "pick a game" prompt) so we never guess at a game the user didn't ask for.
@@ -359,38 +339,13 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         }
     }
 
-    /// <summary>Filtering only. Badges are computed by <see cref="RefreshBadgesAsync"/>, not here. This
+    /// <summary>Filtering only. Badges are computed by <see cref="LuaGameList.RefreshBadgesAsync"/>, not here. This
     /// runs on every search keystroke, and badging hashes files off disk. Search spans the WHOLE library,
     /// not just the visible page; the base re-slices and resets to page 1.</summary>
     private void ApplyGameFilter()
     {
         string q = SearchText.Trim();
         SetFiltered(string.IsNullOrEmpty(q) ? _allGames : _allGames.Where(g => g.Matches(q)).ToList());
-    }
-
-    /// <summary>Recompute every game's "currently running" badge off the UI thread (one file hash + index
-    /// read per vaulted game. Fine once per load, far too slow per keystroke).</summary>
-    private async Task RefreshBadgesAsync()
-    {
-        var games = _allGames.ToList();
-        var badges = await Task.Run(() => games.ToDictionary(g => g.AppId, g => BadgeFor(g.AppId)));
-        foreach (var g in games)
-            if (badges.TryGetValue(g.AppId, out string? badge)) g.VariantBadge = badge;
-    }
-
-    /// <summary>
-    /// The label shown next to a game in the list: what it's currently running. A game with nothing
-    /// captured yet is untracked, not mislabelled, so it gets no badge; the same goes for a live hash the
-    /// vault hasn't seen, which only happens before this game's first
-    /// <see cref="LuaVault.SyncDefaultFromLive"/> and resolves to "Default" the moment it runs.
-    /// </summary>
-    private string? BadgeFor(long appId)
-    {
-        if (!_vault.HasVariants(appId)) return null;      // nothing captured for this game yet
-        string? activeHash = _vault.GetActiveHash(appId);
-        if (activeHash is null) return null;              // no live lua (a stored build that isn't applied)
-
-        return _vault.GetVariants(appId).FirstOrDefault(v => v.Hash == activeHash)?.DisplayLabel;
     }
 
     /// <summary>Select a game by appid (the Manage flyout's "Manage Build" deep-link). Rescans if the
@@ -420,6 +375,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
         ActiveGame = game;                                             // drives the right-hand panel
         SelectedGame = Items.FirstOrDefault(g => g.AppId == appId);    // highlights the row
+        SelectedTab = 0;                                               // "Manage Build" means the Depots tab
     }
 
     /// <summary>Called by the view as a game row scrolls into view. Resolves its cover (cached after).</summary>
@@ -438,12 +394,17 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     /// Reload the page. Drops the selected game's cached depot info first. That's a session-long memory
     /// cache, so without this Refresh rebuilt the list and re-read the vault but still showed the "latest
     /// build on Steam" figures fetched the first time the game was opened. Only the selected game's data
-    /// is on screen, so there's nothing to gain from clearing the rest.
+    /// is on screen, so there's nothing to gain from clearing the rest. The rescan also re-reads the other tabs
+    /// (see <see cref="GameToolsViewModel.ActiveGame"/>); unsaved edits there are dropped, as when reopening.
     /// </summary>
     [RelayCommand]
     private Task Refresh()
     {
-        if (ActiveGame is { } game) _depotInfo.Invalidate(game.AppId);
+        if (ActiveGame is { } game)
+        {
+            _depotInfo.Invalidate(game.AppId);
+            Tools.AllowSchemaRefetch(game.AppId);
+        }
         return LoadAsync();
     }
 
@@ -549,7 +510,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
 
         SelectedVariant = Variants.FirstOrDefault(v => v.IsActive) ?? Variants.FirstOrDefault();
 
-        string? badge = BadgeFor(game.AppId);
+        string? badge = _gameList.BadgeFor(game.AppId);
         foreach (var g in _allGames.Where(g => g.AppId == game.AppId)) g.VariantBadge = badge;
 
         // Computed from the vault, so they only change when it does.

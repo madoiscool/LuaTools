@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Otomatik</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Her zaman Cloudflare kullan</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Yalnızca sistem DNS'ini kullan</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>HAKKINDA</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Güncelleme hazır</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>{0} sürümü indirildi. Güncellemeyi tamamlamak için yeniden başlatın ya da LuaTools'u kapattığınızda yüklenecek.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Bu derleme kendini güncelleyemez. Güncelleme almak için LuaTools'u lua.tools üzerinden yükleyin.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Oyun araçları</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Depolarını, başarımlarını, istatistiklerini, başlatma seçeneklerini ve oynama süresini yönetmek için soldan bir oyun seçin.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Başarımlar</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>İstatistikler</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Oynama süresi</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Ana oyun</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Başarım ara</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Aramanızla eşleşen başarım yok.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam bu oyunun başarım listesini henüz indirmedi. Steam'i açıp geri gelin, LuaTools listeyi alacak.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Başarım listesi Steam'den alınıyor…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Başarım listesi Steam'den alınamadı ({0}). Tekrar denemek için Yenile'ye basın.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Bu bilgisayarda Steam oturumu bulunamadı.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Bu oyunun başarımı yok.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Bu oyunun düzenlenecek istatistiği yok.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Hepsinin kilidini aç</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Hepsini kilitle</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Steam'in yeniden başlatılması gerekiyor ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect'in kilitlenen başarımları eşitlemesi gerekiyor</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam oynama süresini yalnızca açılışta okur</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam başlatma seçeneklerini yalnızca açılışta okur</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Bunu yalnızca oyunun kendisi değiştirebilir.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Gizli başarım</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>{0} tarihinde açıldı</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Steam üzerinden kaydedildi.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Steam dosyalarına kaydedildi.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam değişikliği kabul etmedi ({0}). Steam'i kapatıp dosyalarına yazabilirsiniz.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Kaydedilemedi: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Oynanan saat</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam bu oyun için henüz oynama süresi kaydetmedi.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam konumu</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Değiştir…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Aç</value></data>
@@ -424,8 +459,6 @@ Bu, .lua dosyalarını Steam\config\stplug-in konumundan siler.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Yayıncı</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depolar</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depolar</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Bir oyunun lua dosyasının birden çok sürümünü saklayın ve Steam'in hangisini kullanacağını seçin.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Ön ayarlarını görmek için soldan bir oyun seçin.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Etkin ön ayar</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>ETKİN</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Varsayılan</value></data>
@@ -485,7 +518,6 @@ Bu, .lua dosyalarını Steam\config\stplug-in konumundan siler.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Bu seçeneğin sınırlı olduğu dalın adı — örneğin beta, default, development. Her dalda göstermek için boş bırakın.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Yalnızca DLC sahipliğinde (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Kurulum yolu: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Değişiklikleri uygulamak Steam'i kapatıp yeniden açar.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Özgün hâline döndür</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>LuaTools değiştirmeden önce Steam'in getirdiği başlatma seçeneklerini geri koyar.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Özgün başlatma seçenekleri geri yüklensin mi?</value></data>

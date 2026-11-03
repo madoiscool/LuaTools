@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Tự động</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Luôn dùng Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Chỉ dùng DNS hệ thống</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>GIỚI THIỆU</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Đang kiểm tra cập nhật…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Bản cập nhật đã sẵn sàng</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Đã tải xuống phiên bản {0}. Khởi động lại để hoàn tất cập nhật, hoặc bản này sẽ được cài khi bạn đóng LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Bản dựng này không tự cập nhật được. Hãy cài LuaTools từ lua.tools để nhận bản cập nhật.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Công cụ trò chơi</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Chọn một trò chơi bên trái để quản lý depot, thành tựu, thống kê, tùy chọn khởi chạy và thời gian chơi.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Thành tựu</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Số liệu</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Thời gian chơi</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Trò chơi gốc</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Tìm thành tựu</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Không có thành tựu nào khớp với tìm kiếm.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam chưa tải danh sách thành tựu của trò chơi này. Hãy mở Steam rồi quay lại, LuaTools sẽ lấy nó.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Đang lấy danh sách thành tựu từ Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Không lấy được danh sách thành tựu từ Steam ({0}). Nhấn Làm mới để thử lại.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Không tìm thấy đăng nhập Steam trên máy này.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Trò chơi này không có thành tựu.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Trò chơi này không có số liệu để chỉnh.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Mở khóa tất cả</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Khóa tất cả</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Cần khởi động lại Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect cần đồng bộ các thành tựu đã khóa</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam chỉ đọc thời gian chơi khi khởi động</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam chỉ đọc tùy chọn khởi chạy khi khởi động</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Chỉ chính trò chơi mới thay đổi được mục này.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Thành tựu ẩn</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Mở khóa lúc {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Đã lưu qua Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Đã lưu vào tệp của Steam.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam không chấp nhận thay đổi ({0}). Bạn có thể đóng Steam và ghi vào tệp của nó.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Không lưu được: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Số giờ đã chơi</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam chưa ghi nhận thời gian chơi cho trò chơi này.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Vị trí Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Thay đổi…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Mở</value></data>
@@ -424,8 +459,6 @@ Thao tác này xóa các tệp .lua khỏi Steam\config\stplug-in.</value></data
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Nhà phát hành</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depot</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depot</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Giữ nhiều phiên bản tệp lua của một trò chơi và chọn phiên bản Steam sử dụng.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Chọn một trò chơi ở bên trái để xem các cài đặt sẵn của nó.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Cài đặt sẵn đang dùng</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>ĐANG DÙNG</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Mặc định</value></data>
@@ -485,7 +518,6 @@ Thao tác này xóa các tệp .lua khỏi Steam\config\stplug-in.</value></data
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Tên nhánh mà tùy chọn này bị giới hạn — ví dụ beta, default, development. Để trống để hiển thị trên mọi nhánh.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Chỉ khi sở hữu DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Đường dẫn cài đặt: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Áp dụng thay đổi sẽ đóng và mở lại Steam.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Khôi phục bản gốc</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Đưa lại các tùy chọn khởi chạy mà Steam có sẵn, trước khi LuaTools thay đổi chúng.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Khôi phục các tùy chọn khởi chạy gốc?</value></data>

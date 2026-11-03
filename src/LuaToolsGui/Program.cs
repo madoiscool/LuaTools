@@ -17,6 +17,15 @@ public static class Program
         // then no-ops on a normal launch.
         VelopackApp.Build().Run();
 
+        // Headless stats helper (Game tools page): bound to one game through Steam's API, so it must be its
+        // own process. Leave before the UI culture, protocol registration and single-instance mutex below —
+        // it is not a second LuaTools window and must never be treated as one.
+        if (args is ["--stats-helper", var helperApp] && long.TryParse(helperApp, out long helperAppId))
+        {
+            Environment.ExitCode = Services.GameData.StatsHelper.Run(helperAppId);
+            return;
+        }
+
         // Set the UI culture before any WPF element is created, so x:Static resource lookups (which
         // resolve once at parse time) pick up the right language from the first frame.
         ApplyUiCulture();

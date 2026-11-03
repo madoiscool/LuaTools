@@ -31,6 +31,7 @@ public partial class App : Application
                 services.AddSingleton<ToastService>();
                 services.AddSingleton<SteamDepotInfo>();
                 services.AddSingleton<LuaVault>();
+                services.AddSingleton<LuaGameList>();
                 services.AddSingleton<Services.AppInfo.LaunchModStore>();
                 services.AddSingleton<Services.AppInfo.LaunchOptionsService>();
                 services.AddSingleton<LuaInstaller>();
@@ -45,6 +46,10 @@ public partial class App : Application
                 services.AddSingleton<DepotDownloaderService>();
                 services.AddSingleton<DepotCacheMigrationService>();
                 services.AddSingleton<AppliedFixIndexService>();
+                services.AddSingleton<Services.GameData.StatsHelperClient>();
+                services.AddSingleton<Services.GameData.GameStatsService>();
+                services.AddSingleton<Services.GameData.PlaytimeService>();
+                services.AddSingleton<Services.GameData.AchievementIconCache>();
                 services.AddSingleton<UnlockerService>();
                 services.AddSingleton<PluginInstallerService>();
                 services.AddTransient<DropInstallViewModel>(); // one per page (Home, Add)
@@ -74,6 +79,7 @@ public partial class App : Application
                 services.AddSingleton<HomeViewModel>();
                 services.AddSingleton<ModeViewModel>();
                 services.AddSingleton<FixesViewModel>();
+                services.AddSingleton<GameToolsViewModel>();
                 services.AddSingleton<DownloadsViewModel>();
                 services.AddSingleton<PluginViewModel>();
                 services.AddSingleton<OnboardingViewModel>();
@@ -354,6 +360,16 @@ public partial class App : Application
                 LuaToolsGui.Resources.Strings.Lang_Changed_Body,
                 LuaToolsGui.Resources.Strings.Lang_Changed_Restart,
                 () => settingsVm.RequestRestart?.Invoke()));
+
+        // Settings' "Check for updates" found one → offer to restart into it now. Ignoring it is fine:
+        // OnExit applies a staged update anyway. Keep --tray-locked if this session was launched that way,
+        // but drop --minimized: the user just pressed a button in the window and wants it back.
+        settingsVm.RequestUpdateRestartPrompt = () => Dispatcher.Invoke(() =>
+            toast.ShowAction(
+                LuaToolsGui.Resources.Strings.Settings_Update_ReadyTitle,
+                string.Format(LuaToolsGui.Resources.Strings.Settings_Update_Ready, Updates.StagedVersion),
+                LuaToolsGui.Resources.Strings.Lang_Changed_Restart,
+                () => Updates.ApplyAndRestart(Program.SessionTrayLock ? ["--tray-locked"] : null)));
 
         // App updates now apply silently via RunUpdateFlowAsync (restart-on-Steam-open, unconditionally
         // and before any plugin update), so no "Restart" prompt toast.

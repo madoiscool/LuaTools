@@ -227,6 +227,7 @@ public class SettingsService
             && _settings.ManagePageSize is null
             && _settings.FixesPageSize is null
             && _settings.BuildsPageSize is null
+            && _settings.DnsMode is null
             && _settings.Language is null
             && _settings.HubcapApiKey is null
             && _settings.StartWithWindows is null

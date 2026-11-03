@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatikus</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Mindig a Cloudflare használata</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Csak a rendszer DNS-e</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>NÉVJEGY</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Frissítések keresése…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>A frissítés kész</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>A(z) {0} verzió letöltődött. Indítsd újra a frissítés befejezéséhez, vagy a LuaTools bezárásakor települ.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Ez a build nem tudja frissíteni önmagát. A frissítésekhez telepítsd a LuaTools-t a lua.tools oldalról.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Játékeszközök</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Válassz bal oldalt egy játékot a tárolói, eredményei, statisztikái, indítási beállításai és játékideje kezeléséhez.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Eredmények</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statisztikák</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Játékidő</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Alapjáték</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Eredmények keresése</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Nincs a keresésnek megfelelő eredmény.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>A Steam még nem töltötte le a játék eredménylistáját. Nyisd meg a Steamet, és gyere vissza, a LuaTools lekéri.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Eredménylista lekérése a Steamből…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Nem sikerült lekérni az eredménylistát a Steamről ({0}). Kattints a Frissítésre az újrapróbáláshoz.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Ezen a gépen nem található Steam-bejelentkezés.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Ennek a játéknak nincsenek eredményei.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Ennek a játéknak nincs szerkeszthető statisztikája.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Összes feloldása</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Összes zárolása</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>A Steam újraindítása szükséges ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>a CloudRedirectnek szinkronizálnia kell a zárolt eredményeket</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>a Steam csak indításkor olvassa be a játékidőt</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>a Steam csak indításkor olvassa be az indítási beállításokat</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Ezt csak maga a játék módosíthatja.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Rejtett eredmény</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Feloldva: {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Mentve a Steamen keresztül.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Mentve a Steam fájljaiba.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>A Steam nem fogadta el a módosítást ({0}). Bezárhatod a Steamet, és a fájljaiba írhatod.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nem sikerült menteni: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Játszott órák</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>A Steam még nem rögzített játékidőt ehhez a játékhoz.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam helye</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Módosítás…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Megnyitás</value></data>
@@ -424,8 +459,6 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Kiadó</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Tárolók</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Tárolók</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Tarts meg egy játék lua fájljából több változatot, és válaszd ki, melyiket használja a Steam.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Válassz egy játékot a bal oldalon az előbeállításai megtekintéséhez.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktív előbeállítás</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>AKTÍV</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Alapértelmezett</value></data>
@@ -485,7 +518,6 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Annak az ágnak a neve, amelyre ez a beállítás korlátozódik — például beta, default, development. Hagyd üresen, hogy minden ágon megjelenjen.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Csak a DLC birtokában (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Telepítési útvonal: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>A módosítások alkalmazása bezárja és újra megnyitja a Steamet.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Eredeti visszaállítása</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Visszaállítja azokat az indítási beállításokat, amelyekkel a Steam érkezett, mielőtt a LuaTools módosította volna őket.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Visszaállítod az eredeti indítási beállításokat?</value></data>

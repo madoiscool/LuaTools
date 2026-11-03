@@ -1,0 +1,138 @@
+<UserControl
+    x:Class="LuaToolsGui.Views.GameListSidebar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="clr-namespace:LuaToolsGui.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+
+    <!-- The "games with a lua" picker shared by Depots and Game tools. Binds by name to the page VM
+         (SearchText, Items, SelectedGame, EmptyMessage, IsEmpty and the PagedListViewModel pager). -->
+    <UserControl.Resources>
+        <!-- Results-per-page item display: shows the localized label while the bound value stays the
+             English key ("All"), which PagedListViewModel parses. Same as Manage. -->
+        <DataTemplate x:Key="FilterOptionTemplate">
+            <TextBlock Text="{Binding Converter={StaticResource FilterOptionDisplay}}" />
+        </DataTemplate>
+
+        <!-- One game in the left-hand list: cover thumb, name, and what build it's running. -->
+        <DataTemplate x:Key="GameRowTemplate">
+            <Grid Margin="0,0,0,2" DataContextChanged="GameRow_DataContextChanged" Loaded="GameRow_Loaded">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border
+                    Width="46"
+                    Height="22"
+                    Background="#11FFFFFF"
+                    ClipToBounds="True"
+                    CornerRadius="3">
+                    <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <TextBlock
+                        FontSize="12.5"
+                        Text="{Binding Name}"
+                        TextTrimming="CharacterEllipsis" />
+                    <TextBlock
+                        FontSize="10"
+                        Foreground="#8b96f0"
+                        Text="{Binding VariantBadge}"
+                        TextTrimming="CharacterEllipsis"
+                        Visibility="{Binding VariantBadge, Converter={StaticResource NullToCollapsed}}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Border
+        Padding="10"
+        Background="#0DFFFFFF"
+        BorderBrush="#1FFFFFFF"
+        BorderThickness="1"
+        CornerRadius="8">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ui:TextBox
+                Icon="{ui:SymbolIcon Search24}"
+                PlaceholderText="{x:Static res:Strings.Common_SearchPlaceholder}"
+                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock
+                Grid.Row="1"
+                Margin="4,16,4,0"
+                VerticalAlignment="Top"
+                FontSize="11.5"
+                Foreground="#6b7280"
+                Text="{Binding EmptyMessage}"
+                TextWrapping="Wrap"
+                Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+
+            <ListBox
+                x:Name="GameList"
+                Grid.Row="1"
+                Margin="-4,8,-4,0"
+                Background="Transparent"
+                BorderThickness="0"
+                ItemTemplate="{StaticResource GameRowTemplate}"
+                ItemsSource="{Binding Items}"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                SelectedItem="{Binding SelectedGame}">
+                <ListBox.ItemContainerStyle>
+                    <Style BasedOn="{StaticResource {x:Type ListBoxItem}}" TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="6,5" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+
+            <!-- Pager. Deliberately minimal: prev / "Page x of y" / next. The base VM also exposes
+                 windowed PageNumbers (as Manage renders), but there's no room for them here, and
+                 the list is a picker, not a browsing grid. Always shown (even on a single page), so the results-per-page control stays reachable; the arrows just disable. -->
+            <StackPanel Grid.Row="2" Margin="0,8,0,0">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <ui:Button
+                        Padding="8,2"
+                        Command="{Binding PrevPageCommand}"
+                        Content="‹"
+                        FontSize="14"
+                        IsEnabled="{Binding CanGoPrev}" />
+                    <TextBlock
+                        MinWidth="90"
+                        Margin="6,0"
+                        VerticalAlignment="Center"
+                        FontSize="11.5"
+                        Foreground="#9ca3af"
+                        Text="{Binding PageLabel}"
+                        TextAlignment="Center" />
+                    <ui:Button
+                        Padding="8,2"
+                        Command="{Binding NextPageCommand}"
+                        Content="›"
+                        FontSize="14"
+                        IsEnabled="{Binding CanGoNext}" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,6,0,0"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,6,0"
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="#6b7280"
+                        Text="{x:Static res:Strings.Manage_ResultsPerPage}" />
+                    <ComboBox
+                        MinWidth="66"
+                        ItemTemplate="{StaticResource FilterOptionTemplate}"
+                        ItemsSource="{Binding PageSizeOptions}"
+                        SelectedItem="{Binding SelectedPageSize}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

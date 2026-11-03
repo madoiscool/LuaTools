@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Otomatis</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Selalu gunakan Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Hanya gunakan DNS sistem</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>TENTANG</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Memeriksa pembaruan…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Pembaruan siap</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Versi {0} sudah diunduh. Mulai ulang untuk menyelesaikan pembaruan, atau akan dipasang saat Anda menutup LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Build ini tidak dapat memperbarui dirinya sendiri. Pasang LuaTools dari lua.tools untuk mendapatkan pembaruan.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Alat game</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Pilih game di kiri untuk mengelola depot, pencapaian, statistik, opsi peluncuran, dan waktu bermainnya.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Pencapaian</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistik</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Waktu bermain</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Game dasar</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Cari pencapaian</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Tidak ada pencapaian yang cocok dengan pencarian.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam belum mengunduh daftar pencapaian game ini. Buka Steam lalu kembali, LuaTools akan mengambilnya.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Mengambil daftar pencapaian dari Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Tidak dapat mengambil daftar pencapaian dari Steam ({0}). Tekan Segarkan untuk mencoba lagi.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Tidak ditemukan login Steam di PC ini.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Game ini tidak memiliki pencapaian.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Game ini tidak memiliki statistik untuk diedit.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Buka semua</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Kunci semua</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Perlu memulai ulang Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect perlu menyinkronkan pencapaian yang dikunci</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam hanya membaca waktu bermain saat dimulai</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam hanya membaca opsi peluncuran saat dimulai</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Hanya game itu sendiri yang dapat mengubah ini.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Pencapaian tersembunyi</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Dibuka {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Tersimpan melalui Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Tersimpan di berkas Steam.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam tidak menerima perubahan ({0}). Anda bisa menutup Steam dan menuliskannya ke berkasnya.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Gagal menyimpan: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Jam bermain</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam belum mencatat waktu bermain untuk game ini.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Lokasi Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Ubah…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Buka</value></data>
@@ -424,8 +459,6 @@ Ini menghapus berkas .lua dari Steam\config\stplug-in.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Penerbit</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depot</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depot</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Simpan beberapa versi berkas lua sebuah game dan pilih mana yang dipakai Steam.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Pilih game di sebelah kiri untuk melihat praaturnya.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Praatur aktif</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>AKTIF</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Bawaan</value></data>
@@ -485,7 +518,6 @@ Ini menghapus berkas .lua dari Steam\config\stplug-in.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Nama cabang yang membatasi opsi ini — misalnya beta, default, development. Kosongkan agar tampil di semua cabang.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Hanya jika memiliki DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Jalur instalasi: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Menerapkan perubahan akan menutup dan membuka Steam kembali.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Pulihkan asli</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Mengembalikan opsi peluncuran bawaan Steam, sebelum diubah oleh LuaTools.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Pulihkan opsi peluncuran asli?</value></data>

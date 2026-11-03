@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Автоматично</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Завжди використовувати Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Лише системний DNS</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ПРО ПРОГРАМУ</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Перевірка оновлень…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Оновлення готове</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Версію {0} завантажено. Перезапустіть, щоб завершити оновлення, або його буде встановлено після закриття LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Ця збірка не може оновлюватися сама. Встановіть LuaTools з lua.tools, щоб отримувати оновлення.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Інструменти ігор</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Виберіть гру ліворуч, щоб керувати її депо, досягненнями, статистикою, параметрами запуску та часом у грі.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Досягнення</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Статистика</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Час у грі</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Основна гра</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Пошук досягнень</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Немає досягнень, що відповідають пошуку.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam ще не завантажив список досягнень цієї гри. Відкрийте Steam і поверніться — LuaTools отримає його.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Отримання списку досягнень зі Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Не вдалося отримати список досягнень зі Steam ({0}). Натисніть «Оновити», щоб спробувати знову.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>На цьому ПК не знайдено входу в Steam.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>У цій грі немає досягнень.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>У цій грі немає статистики для зміни.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Отримати всі</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Скинути всі</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Потрібен перезапуск Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect має синхронізувати заблоковані досягнення</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam зчитує час у грі лише під час запуску</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam зчитує параметри запуску лише під час запуску</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Змінити це може лише сама гра.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Приховане досягнення</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Отримано {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Збережено через Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Збережено у файлах Steam.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam не прийняв зміну ({0}). Можна закрити Steam і записати її у файли.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Не вдалося зберегти: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Годин у грі</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam ще не записав час у цій грі.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Розташування Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Змінити…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Відкрити</value></data>
@@ -424,8 +459,6 @@
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Видавець</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Депо</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Депо</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Зберігайте кілька версій lua-файлу гри та обирайте, яку використовує Steam.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Оберіть гру ліворуч, щоб побачити її пресети.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Активний пресет</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>АКТИВНА</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>За замовчуванням</value></data>
@@ -485,7 +518,6 @@
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Назва гілки, якою обмежено цей параметр — наприклад beta, default, development. Залиште порожнім, щоб показувати його в усіх гілках.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Лише за наявності DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Шлях встановлення: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Застосування змін закриє та знову відкриє Steam.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Відновити початкові</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Повертає параметри запуску, які були в Steam до змін LuaTools.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Відновити початкові параметри запуску?</value></data>

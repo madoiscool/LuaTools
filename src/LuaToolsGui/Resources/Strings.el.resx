@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Αυτόματα</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Πάντα Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Μόνο DNS συστήματος</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>ΣΧΕΤΙΚΑ</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Έλεγχος για ενημερώσεις…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Η ενημέρωση είναι έτοιμη</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Η έκδοση {0} λήφθηκε. Κάντε επανεκκίνηση για να ολοκληρωθεί η ενημέρωση, αλλιώς θα εγκατασταθεί όταν κλείσετε το LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Αυτή η έκδοση δεν μπορεί να ενημερωθεί μόνη της. Εγκαταστήστε το LuaTools από το lua.tools για να λαμβάνετε ενημερώσεις.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Εργαλεία παιχνιδιών</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Επιλέξτε ένα παιχνίδι αριστερά για να διαχειριστείτε depots, επιτεύγματα, στατιστικά, επιλογές εκκίνησης και χρόνο παιχνιδιού.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Επιτεύγματα</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Στατιστικά</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Χρόνος παιχνιδιού</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Βασικό παιχνίδι</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Αναζήτηση επιτευγμάτων</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Κανένα επίτευγμα δεν ταιριάζει με την αναζήτηση.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Το Steam δεν έχει κατεβάσει ακόμη τη λίστα επιτευγμάτων αυτού του παιχνιδιού. Ανοίξτε το Steam και επιστρέψτε, και το LuaTools θα τη φέρει.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Λήψη της λίστας επιτευγμάτων από το Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η λήψη της λίστας επιτευγμάτων από το Steam ({0}). Πατήστε Ανανέωση για να δοκιμάσετε ξανά.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Δεν βρέθηκε σύνδεση Steam σε αυτόν τον υπολογιστή.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Αυτό το παιχνίδι δεν έχει επιτεύγματα.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Αυτό το παιχνίδι δεν έχει στατιστικά προς επεξεργασία.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Ξεκλείδωμα όλων</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Κλείδωμα όλων</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Απαιτείται επανεκκίνηση του Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>το CloudRedirect πρέπει να συγχρονίσει τα κλειδωμένα επιτεύγματα</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>το Steam διαβάζει τον χρόνο παιχνιδιού μόνο κατά την εκκίνηση</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>το Steam διαβάζει τις επιλογές εκκίνησης μόνο κατά την εκκίνηση</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Μόνο το ίδιο το παιχνίδι μπορεί να το αλλάξει.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Κρυφό επίτευγμα</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Ξεκλειδώθηκε στις {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Αποθηκεύτηκε μέσω του Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Αποθηκεύτηκε στα αρχεία του Steam.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Το Steam δεν δέχτηκε την αλλαγή ({0}). Μπορείτε να κλείσετε το Steam και να τη γράψετε στα αρχεία του.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Η αποθήκευση απέτυχε: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Ώρες παιχνιδιού</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Το Steam δεν έχει καταγράψει ακόμη χρόνο παιχνιδιού για αυτό το παιχνίδι.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Τοποθεσία Steam</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Αλλαγή…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Άνοιγμα</value></data>
@@ -424,8 +459,6 @@
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Εκδότης</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depots</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depots</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Κρατήστε πολλές εκδόσεις του lua ενός παιχνιδιού και επιλέξτε ποια χρησιμοποιεί το Steam.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Επιλέξτε ένα παιχνίδι στα αριστερά για να δείτε τις προρυθμίσεις του.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Ενεργή προρύθμιση</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>ΕΝΕΡΓΗ</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Προεπιλογή</value></data>
@@ -485,7 +518,6 @@
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Το όνομα του κλάδου στον οποίο περιορίζεται αυτή η επιλογή — π.χ. beta, default, development. Αφήστε το κενό για να εμφανίζεται σε κάθε κλάδο.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Μόνο αν κατέχετε το DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Διαδρομή εγκατάστασης: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Η εφαρμογή των αλλαγών κλείνει και ανοίγει ξανά το Steam.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Επαναφορά αρχικών</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Επαναφέρει τις επιλογές εκκίνησης που είχε το Steam, πριν τις αλλάξει το LuaTools.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Επαναφορά των αρχικών επιλογών εκκίνησης;</value></data>

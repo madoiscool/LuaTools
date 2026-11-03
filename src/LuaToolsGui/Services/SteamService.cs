@@ -179,7 +179,10 @@ public class SteamService(SettingsService settings)
 
         try
         {
-            Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
+            // WorkingDirectory matters: without it Steam inherits OUR working directory — the LuaTools
+            // install folder — and holds it for as long as Steam runs, which blocks the auto-updater from
+            // replacing that folder ("Failed to remove existing application directory").
+            Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = path });
             return true;
         }
         catch { return false; }

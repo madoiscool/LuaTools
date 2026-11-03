@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>自動</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>常に Cloudflare を使う</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>システム DNS のみ</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>このアプリについて</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>アップデートを確認しています…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>アップデートの準備ができました</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>バージョン {0} をダウンロードしました。再起動して更新を完了するか、LuaTools を閉じたときにインストールされます。</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>このビルドは自動更新できません。アップデートを受け取るには lua.tools から LuaTools をインストールしてください。</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>ゲームツール</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>左からゲームを選ぶと、デポ・実績・統計・起動オプション・プレイ時間を管理できます。</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>実績</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>統計</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>プレイ時間</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>本編</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>実績を検索</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>検索に一致する実績はありません。</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam はまだこのゲームの実績リストをダウンロードしていません。Steam を開いてから戻ると、LuaTools が取得します。</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Steam から実績リストを取得しています…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Steam から実績リストを取得できませんでした（{0}）。更新を押してもう一度お試しください。</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>この PC で Steam のログイン情報が見つかりません。</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>このゲームには実績がありません。</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>このゲームには編集できる統計がありません。</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>すべて解除</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>すべて未達成に</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Steam の再起動が必要です（{0}）</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect がロックした実績を同期する必要があります</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam はプレイ時間を起動時にしか読み込みません</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam は起動オプションを起動時にしか読み込みません</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>これはゲーム本体だけが変更できます。</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>隠し実績</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>{0} に達成</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Steam を通じて保存しました。</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Steam のファイルに保存しました。</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam が変更を受け付けませんでした（{0}）。Steam を閉じてファイルに書き込むこともできます。</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>保存できませんでした：{0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>プレイ時間（時間）</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam にはこのゲームのプレイ時間がまだ記録されていません。</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steamの場所</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>変更…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>開く</value></data>
@@ -424,8 +459,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>販売元</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>デポ</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>デポ</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>1 つのゲームに複数の lua を保存し、Steam が使うものを切り替えられます。</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>左側でゲームを選ぶと、そのプリセットが表示されます。</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>使用中のプリセット</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>使用中</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>既定</value></data>
@@ -485,7 +518,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>このオプションを限定するブランチ名 — 例: beta、default、development。空欄にすると、すべてのブランチで表示されます。</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>DLC 所持時のみ（App ID）</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>インストール先: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>変更を適用すると Steam が終了して再度開きます。</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>元に戻す</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>LuaTools が変更する前の、Steam 本来の起動オプションに戻します。</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>元の起動オプションに戻しますか？</value></data>

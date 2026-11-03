@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatisk</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Bruk alltid Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Bruk bare systemets DNS</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>OM</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Ser etter oppdateringer…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Oppdatering klar</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Versjon {0} er lastet ned. Start på nytt for å fullføre oppdateringen, ellers installeres den når du lukker LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Denne versjonen kan ikke oppdatere seg selv. Installer LuaTools fra lua.tools for å få oppdateringer.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Spillverktøy</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Velg et spill til venstre for å administrere depoter, prestasjoner, statistikk, oppstartsvalg og spilletid.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Prestasjoner</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistikk</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Spilletid</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Grunnspill</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Søk i prestasjoner</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Ingen prestasjoner samsvarer med søket.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam har ikke lastet ned prestasjonslisten for spillet ennå. Åpne Steam og kom tilbake, så henter LuaTools den.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Henter prestasjonslisten fra Steam…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Kunne ikke hente prestasjonslisten fra Steam ({0}). Trykk Oppdater for å prøve igjen.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Fant ingen Steam-innlogging på denne PC-en.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Dette spillet har ingen prestasjoner.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Dette spillet har ingen statistikk å redigere.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Lås opp alle</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Lås alle</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Krever omstart av Steam ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect må synkronisere de låste prestasjonene</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam leser bare spilletid ved oppstart</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam leser bare oppstartsvalg ved oppstart</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Bare spillet selv kan endre dette.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Skjult prestasjon</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Låst opp {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Lagret via Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Lagret i Steams filer.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam godtok ikke endringen ({0}). Du kan lukke Steam og skrive den til filene i stedet.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Kunne ikke lagre: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Timer spilt</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam har ikke registrert spilletid for dette spillet ennå.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam-plassering</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Endre…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Åpne</value></data>
@@ -424,8 +459,6 @@ Dette sletter .lua-filene fra Steam\config\stplug-in.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Utgiver</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depoter</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depoter</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Ta vare på flere versjoner av et spills lua, og velg hvilken Steam bruker.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Velg et spill til venstre for å se forhåndsinnstillingene til det.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktiv forhåndsinnstilling</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>AKTIV</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Standard</value></data>
@@ -485,7 +518,6 @@ Dette sletter .lua-filene fra Steam\config\stplug-in.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Navnet på grenen dette valget er begrenset til — for eksempel beta, default, development. La stå tomt for å vise det på alle grener.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Bare hvis DLC-en eies (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Installasjonsbane: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Når endringene tas i bruk, lukkes og åpnes Steam på nytt.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Gjenopprett original</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Setter tilbake oppstartsvalgene Steam kom med, før LuaTools endret dem.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Gjenopprette de opprinnelige oppstartsvalgene?</value></data>

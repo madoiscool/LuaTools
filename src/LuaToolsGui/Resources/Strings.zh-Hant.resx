@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>自動</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>一律使用 Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>僅使用系統 DNS</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>關於</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>正在檢查更新…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>更新已就緒</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>版本 {0} 已下載。重新啟動以完成更新，或在關閉 LuaTools 時自動安裝。</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>此版本無法自行更新。請從 lua.tools 安裝 LuaTools 以取得更新。</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>遊戲工具</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>在左側選擇一款遊戲，管理其倉庫、成就、統計資料、啟動選項和遊玩時數。</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>成就</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>統計資料</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>遊玩時數</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>本體遊戲</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>搜尋成就</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>沒有符合搜尋的成就。</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam 尚未下載此遊戲的成就清單。開啟 Steam 後再回來，LuaTools 會自動取得。</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>正在從 Steam 取得成就清單…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>無法從 Steam 取得成就清單（{0}）。請按重新整理再試一次。</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>在此電腦上找不到 Steam 登入記錄。</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>此遊戲沒有成就。</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>此遊戲沒有可編輯的統計資料。</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>全部解鎖</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>全部鎖定</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>需要重新啟動 Steam（{0}）</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect 需要同步已鎖定的成就</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam 只在啟動時讀取遊戲時數</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam 只在啟動時讀取啟動選項</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>只有遊戲本身可以變更此項。</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>隱藏成就</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>解鎖於 {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>已透過 Steam 儲存。</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>已儲存到 Steam 的檔案。</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam 未接受此變更（{0}）。你可以關閉 Steam，改為寫入其檔案。</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>無法儲存：{0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>遊玩時數（小時）</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam 尚未記錄此遊戲的遊玩時數。</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam 位置</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>變更…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>開啟</value></data>
@@ -424,8 +459,6 @@
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>發行商</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>倉庫</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>倉庫</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>為一款遊戲保留多個 lua 版本，並隨時切換 Steam 使用哪一個。</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>在左側選擇一款遊戲以檢視它的預設集。</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>目前預設集</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>使用中</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>預設</value></data>
@@ -485,7 +518,6 @@
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>此選項所限定的分支名稱 — 例如 beta、default、development。留空則會在所有分支上顯示。</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>僅在擁有 DLC 時（App ID）</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>安裝路徑：{0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>套用變更會關閉並重新開啟 Steam。</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>還原成原始設定</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>還原 LuaTools 修改之前、Steam 隨附的啟動選項。</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>還原原始啟動選項？</value></data>

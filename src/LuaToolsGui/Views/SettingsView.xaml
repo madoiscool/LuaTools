@@ -575,6 +575,37 @@
                         IsChecked="{Binding DonateKeys, Mode=TwoWay}" />
                 </Grid>
             </Border>
+
+            <!-- About: running version + manual update check (auto-update only runs on Steam-launched starts) -->
+            <TextBlock Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_About}" />
+            <Border Style="{StaticResource SettingsCard}">
+                <Grid Margin="14,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                            FontSize="13"
+                            FontWeight="Medium"
+                            Text="{Binding AppVersion}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="12"
+                            Foreground="#6b7280"
+                            Text="{Binding UpdateStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding UpdateStatus, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+                    <ui:Button
+                        Grid.Column="1"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        Command="{Binding CheckForUpdatesCommand}"
+                        Content="{x:Static res:Strings.Plugin_Btn_CheckForUpdates}"
+                        Icon="{ui:SymbolIcon ArrowSync24}" />
+                </Grid>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

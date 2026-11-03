@@ -114,6 +114,41 @@
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automaticky</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Vždy použít Cloudflare</value></data>
   <data name="Settings_Dns_Never" xml:space="preserve"><value>Používat jen systémové DNS</value></data>
+  <data name="Settings_Section_About" xml:space="preserve"><value>O APLIKACI</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>LuaTools {0}</value></data>
+  <data name="Settings_Update_Checking" xml:space="preserve"><value>Hledání aktualizací…</value></data>
+  <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Aktualizace je připravena</value></data>
+  <data name="Settings_Update_Ready" xml:space="preserve"><value>Verze {0} je stažena. Restartujte pro dokončení aktualizace, nebo se nainstaluje po zavření LuaTools.</value></data>
+  <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Toto sestavení se nemůže samo aktualizovat. Pro aktualizace nainstalujte LuaTools z lua.tools.</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Herní nástroje</value></data>
+  <data name="GameTools_PickGame" xml:space="preserve"><value>Vyberte vlevo hru a spravujte její depoty, úspěchy, statistiky, možnosti spuštění a herní čas.</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Úspěchy</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiky</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Herní čas</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>Základní hra</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Hledat úspěchy</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Hledání neodpovídají žádné úspěchy.</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam zatím nestáhl seznam úspěchů této hry. Otevřete Steam a vraťte se, LuaTools ho získá.</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Získávání seznamu úspěchů ze Steamu…</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>Seznam úspěchů se ze Steamu nepodařilo získat ({0}). Klikněte na Obnovit a zkuste to znovu.</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>Na tomto počítači nebylo nalezeno přihlášení do Steamu.</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>Tato hra nemá žádné úspěchy.</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>Tato hra nemá žádné statistiky k úpravě.</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>Odemknout vše</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>Zamknout vše</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>Vyžaduje restart Steamu ({0})</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect musí synchronizovat zamčené úspěchy</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam čte odehraný čas jen při spuštění</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam čte možnosti spuštění jen při spuštění</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>Toto může změnit jen samotná hra.</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>Skrytý úspěch</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Odemčeno {0}</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>Uloženo přes Steam.</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>Uloženo do souborů Steamu.</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam změnu nepřijal ({0}). Můžete Steam zavřít a zapsat ji do jeho souborů.</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nelze uložit: {0}</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Odehrané hodiny</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam pro tuto hru zatím nezaznamenal žádný herní čas.</value></data>
   <data name="Settings_SteamLocation" xml:space="preserve"><value>Umístění Steamu</value></data>
   <data name="Settings_Change" xml:space="preserve"><value>Změnit…</value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Otevřít</value></data>
@@ -424,8 +459,6 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in.</value></data>
   <data name="Manage_Info_Publisher" xml:space="preserve"><value>Vydavatel</value></data>
   <data name="Nav_Builds" xml:space="preserve"><value>Depoty</value></data>
   <data name="Builds_Title" xml:space="preserve"><value>Depoty</value></data>
-  <data name="Builds_Subtitle" xml:space="preserve"><value>Uchovávejte více verzí souboru lua dané hry a vybírejte, kterou Steam používá.</value></data>
-  <data name="Builds_NoSelection" xml:space="preserve"><value>Vyberte hru vlevo a zobrazí se její předvolby.</value></data>
   <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktivní předvolba</value></data>
   <data name="Builds_Active" xml:space="preserve"><value>AKTIVNÍ</value></data>
   <data name="Builds_Variant_Default" xml:space="preserve"><value>Výchozí</value></data>
@@ -485,7 +518,6 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in.</value></data>
   <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Název větve, na kterou je tato možnost omezena — například beta, default, development. Ponechte prázdné, aby se zobrazovala ve všech větvích.</value></data>
   <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Jen při vlastnictví DLC (App ID)</value></data>
   <data name="Launch_InstallPath" xml:space="preserve"><value>Cesta instalace: {0}</value></data>
-  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Použití změn zavře a znovu otevře Steam.</value></data>
   <data name="Launch_Restore" xml:space="preserve"><value>Obnovit původní</value></data>
   <data name="Launch_Restore_Tip" xml:space="preserve"><value>Vrátí možnosti spuštění, se kterými Steam přišel, před jejich změnou v LuaTools.</value></data>
   <data name="Launch_Restore_Title" xml:space="preserve"><value>Obnovit původní možnosti spuštění?</value></data>
