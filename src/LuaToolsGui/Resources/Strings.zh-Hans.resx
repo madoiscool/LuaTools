@@ -94,7 +94,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>你正在使用临时 Discord 账户登录。请在 lua.tools 登录，然后再次运行 /login 并输入代码以关联你的完整账户。</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>忽略</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>此操作需要登录。</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>在以下网站管理你的 Hubcap API 密钥和个人资料：</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API 密钥</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>粘贴你的个人 Hubcap API 密钥以解锁 Hubcap 清单。应用会使用你的密钥直接连接 Hubcap。</value></data>
@@ -106,7 +105,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>今日 {0}/{1} · 到期 {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>这看起来不是有效的密钥（smm_…）。</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>无法验证密钥 — 它可能无效、已过期，或无法连接 Hubcap。</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>已激活</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>刷新</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>语言</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>选择应用的显示语言。重启后生效。</value></data>
@@ -174,7 +172,6 @@
   <!-- ── 主页 ── -->
   <data name="Home_Welcome" xml:space="preserve"><value>欢迎使用 LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>已添加的 Lua</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>最近添加</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>插件状态</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>最近添加</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>查看详情</value></data>
@@ -289,7 +286,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>操作</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>移除 Steam DRM？</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>这将对游戏的可执行文件运行 Steamless 以移除 SteamStub DRM。原始 .exe 会先备份为 .bak。某些游戏之后可能需要在 Steam 中验证文件。是否继续？</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>正在移除 Steam DRM…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>已处理 {0} 个，{1} 个未更改。</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>未找到游戏文件夹——是否已安装？</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>无法移除 DRM。{0}</value></data>
@@ -433,7 +429,6 @@
   <data name="Plugin_CardTitle" xml:space="preserve"><value>状态</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>有可用更新</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>已安装版本</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>最新版本</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>前端</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>加载器 (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>检测到 Millennium——LuaTools 与其并行运行。安装会禁用 Millennium 自带的该插件副本，以便仅由 LuaLoader 注入。</value></data>
@@ -505,7 +500,6 @@
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>无法删除正在使用的预设。</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>现在使用“{0}”。</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>切换预设失败 — lua 文件可能正被占用。</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>已保存。</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>保存失败 — lua 文件可能正被占用。</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>已另存为预设。</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>保存到“{0}”</value></data>

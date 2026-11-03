@@ -55,7 +55,6 @@ public static class Strings
     public static string Settings_BotLink_Body => Get(nameof(Settings_BotLink_Body));
     public static string Settings_BotLink_Dismiss => Get(nameof(Settings_BotLink_Dismiss));
     public static string Settings_LoginRequired => Get(nameof(Settings_LoginRequired));
-    public static string Settings_ManageKeyHintPrefix => Get(nameof(Settings_ManageKeyHintPrefix));
     public static string Settings_Section_Hubcap => Get(nameof(Settings_Section_Hubcap));
     public static string Settings_HubcapKey => Get(nameof(Settings_HubcapKey));
     public static string Settings_HubcapKey_Hint => Get(nameof(Settings_HubcapKey_Hint));
@@ -67,7 +66,6 @@ public static class Strings
     public static string Settings_HubcapKeyOkExpiry => Get(nameof(Settings_HubcapKeyOkExpiry));
     public static string Settings_HubcapKeyBad => Get(nameof(Settings_HubcapKeyBad));
     public static string Settings_HubcapKeyError => Get(nameof(Settings_HubcapKeyError));
-    public static string Settings_HubcapActive => Get(nameof(Settings_HubcapActive));
     public static string Settings_HubcapRefresh => Get(nameof(Settings_HubcapRefresh));
     public static string Settings_Language => Get(nameof(Settings_Language));
     public static string Settings_Language_Hint => Get(nameof(Settings_Language_Hint));
@@ -142,7 +140,6 @@ public static class Strings
     // ── Home ──
     public static string Home_Welcome => Get(nameof(Home_Welcome));
     public static string Home_LuasOnBoard => Get(nameof(Home_LuasOnBoard));
-    public static string Home_LastAdded => Get(nameof(Home_LastAdded));
     public static string Home_PluginStatus => Get(nameof(Home_PluginStatus));
     public static string Home_RecentlyAdded => Get(nameof(Home_RecentlyAdded));
     public static string Home_ViewDetails => Get(nameof(Home_ViewDetails));
@@ -262,7 +259,6 @@ public static class Strings
     public static string Manage_ActionsHeader => Get(nameof(Manage_ActionsHeader));
     public static string Manage_Steamless_Confirm_Title => Get(nameof(Manage_Steamless_Confirm_Title));
     public static string Manage_Steamless_Confirm_Body => Get(nameof(Manage_Steamless_Confirm_Body));
-    public static string Manage_Steamless_Working => Get(nameof(Manage_Steamless_Working));
     public static string Manage_Toast_Steamless_Done => Get(nameof(Manage_Toast_Steamless_Done));
     public static string Manage_Steamless_NoInstall => Get(nameof(Manage_Steamless_NoInstall));
     public static string Manage_Steamless_Failed => Get(nameof(Manage_Steamless_Failed));
@@ -408,7 +404,6 @@ public static class Strings
         public static string Plugin_CardTitle => Get(nameof(Plugin_CardTitle));
         public static string Plugin_Badge_UpdateAvailable => Get(nameof(Plugin_Badge_UpdateAvailable));
         public static string Plugin_Row_InstalledVersion => Get(nameof(Plugin_Row_InstalledVersion));
-        public static string Plugin_Row_LatestVersion => Get(nameof(Plugin_Row_LatestVersion));
         public static string Plugin_Row_Frontend => Get(nameof(Plugin_Row_Frontend));
         public static string Plugin_Row_Loader => Get(nameof(Plugin_Row_Loader));
         public static string Plugin_Millennium_Coexisting => Get(nameof(Plugin_Millennium_Coexisting));
@@ -478,7 +473,6 @@ public static class Strings
     public static string Builds_Delete_ActiveTip => Get(nameof(Builds_Delete_ActiveTip));
     public static string Builds_Apply_Done => Get(nameof(Builds_Apply_Done));
     public static string Builds_Apply_Failed => Get(nameof(Builds_Apply_Failed));
-    public static string Builds_Save_Done => Get(nameof(Builds_Save_Done));
     public static string Builds_Save_Failed => Get(nameof(Builds_Save_Failed));
     public static string Builds_Preset_Saved => Get(nameof(Builds_Preset_Saved));
     public static string Builds_Action_SaveTo => Get(nameof(Builds_Action_SaveTo));

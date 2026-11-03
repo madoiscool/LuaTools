@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Olet kirjautunut väliaikaisella Discord-tilillä. Kirjaudu sisään osoitteessa lua.tools, suorita sitten /login uudelleen ja syötä koodi linkittääksesi täyden tilisi.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Hylkää</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Tämä toiminto vaatii kirjautumisen.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Hallinnoi Hubcap API -avaintasi ja profiiliasi osoitteessa</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API -avain</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Liitä henkilökohtainen Hubcap API -avaimesi avataksesi Hubcap-manifestit. Sovellus yhdistää Hubcapiin suoraan avaimellasi.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} tänään · vanhenee {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Tämä ei näytä kelvolliselta avaimelta (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Avainta ei voitu vahvistaa — se voi olla virheellinen, vanhentunut, tai Hubcapiin ei saada yhteyttä.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktiivinen</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Päivitä</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Kieli</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Valitse sovelluksen näyttökieli. Otetaan käyttöön uudelleenkäynnistyksen jälkeen.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Käynnistä nyt uudelleen</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Tervetuloa LuaToolsiin</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua-tiedostoja</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>VIIMEKSI LISÄTTY</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Laajennuksen tila</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Äskettäin lisätyt</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Näytä tiedot</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Toiminnot</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Poistetaanko Steam-DRM?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Tämä suorittaa Steamlessin pelin suoritettavaan tiedostoon SteamStub-DRM:n poistamiseksi. Alkuperäinen .exe varmuuskopioidaan ensin .bak-tiedostoksi. Jotkin pelit voivat vaatia jälkeenpäin tiedostojen vahvistuksen Steamissa. Jatketaanko?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Poistetaan Steam-DRM:ää…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} käsitelty, {1} ennallaan.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Pelikansiota ei löytynyt — onko se asennettu?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM:n poistaminen epäonnistui. {0}</value></data>
@@ -413,7 +409,6 @@ Tämä poistaa .lua-tiedostot kansiosta Steam\config\stplug-in.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Tila</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Päivitys saatavilla</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Asennettu versio</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Uusin versio</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Käyttöliittymä</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Lataaja (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium havaittu — LuaTools toimii sen rinnalla. Asennus poistaa käytöstä Millenniumin oman kopion tästä laajennuksesta, jotta vain LuaLoader injektoi.</value></data>
@@ -485,7 +480,6 @@ Tämä poistaa .lua-tiedostot kansiosta Steam\config\stplug-in.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Käytössä olevaa esiasetusta ei voi poistaa.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Käytössä on nyt ”{0}”.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Esiasetusta ei voitu vaihtaa — lua-tiedosto saattaa olla käytössä.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Tallennettu.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Tallennus epäonnistui — lua-tiedosto saattaa olla käytössä.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Tallennettu esiasetuksena.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Tallenna kohteeseen ”{0}”</value></data>

@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Jesteś zalogowany tymczasowym kontem Discord. Zaloguj się na lua.tools, następnie uruchom /login ponownie i wprowadź kod, aby połączyć pełne konto.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Odrzuć</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Ta akcja wymaga zalogowania.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Zarządzaj swoim kluczem API Hubcap i profilem na</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Klucz API Hubcap</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Wklej swój osobisty klucz API Hubcap, aby odblokować manifesty Hubcap. Aplikacja łączy się z Hubcap bezpośrednio przy użyciu Twojego klucza.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} dzisiaj · wygasa {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>To nie wygląda na prawidłowy klucz (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Nie udało się zweryfikować klucza — może być nieprawidłowy, wygasły lub Hubcap jest nieosiągalny.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktywny</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Odswiez</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Język</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Wybierz język wyświetlania aplikacji. Stosowane po ponownym uruchomieniu.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Uruchom ponownie teraz</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Witamy w LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua na pokładzie</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>OSTATNIO DODANE</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Stan wtyczki</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Ostatnio dodane</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Zobacz szczegóły</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Akcje</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Usunąć DRM Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>To uruchomi Steamless na pliku wykonywalnym gry, aby usunąć DRM SteamStub. Oryginalny .exe zostanie najpierw zapisany jako .bak. Niektóre gry mogą wymagać później weryfikacji plików w Steam. Kontynuować?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Usuwanie DRM Steam…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} zmienione, {1} bez zmian.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Nie znaleziono folderu gry — czy jest zainstalowana?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Nie udało się usunąć DRM. {0}</value></data>
@@ -413,7 +409,6 @@ Spowoduje to usunięcie plików .lua z Steam\config\stplug-in.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stan</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Dostępna aktualizacja</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Zainstalowana wersja</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Najnowsza wersja</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Loader (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Wykryto Millennium — LuaTools działa obok niego. Instalacja wyłącza kopię tej wtyczki należącą do Millennium, aby wstrzykiwał tylko LuaLoader.</value></data>
@@ -485,7 +480,6 @@ Spowoduje to usunięcie plików .lua z Steam\config\stplug-in.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Nie można usunąć ustawienia, które jest w użyciu.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Używana jest teraz „{0}”.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nie udało się przełączyć ustawienia — plik lua może być w użyciu.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Zapisano.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Nie udało się zapisać — plik lua może być w użyciu.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Zapisano jako ustawienie.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Zapisz w „{0}”</value></data>

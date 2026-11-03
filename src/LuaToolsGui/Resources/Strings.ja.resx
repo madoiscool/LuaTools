@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>一時的な Discord アカウントでサインインしています。lua.tools でサインインし、もう一度 /login を実行してコードを入力すると、完全なアカウントにリンクできます。</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>閉じる</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>この操作にはログインが必要です。</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Hubcap APIキーとプロフィールはこちらで管理：</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap APIキー</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>あなたの個人用 Hubcap APIキーを貼り付けて Hubcap のマニフェストをアンロックします。アプリはあなたのキーで Hubcap に直接接続します。</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>本日 {0}/{1} · 有効期限 {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>有効なキー（smm_…）ではないようです。</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>キーを確認できませんでした — 無効・期限切れ、または Hubcap に接続できない可能性があります。</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>有効</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>更新</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>言語</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>アプリの表示言語を選択します。再起動後に適用されます。</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>今すぐ再起動</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>LuaToolsへようこそ</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>登録済みのLua</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>最後に追加</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>プラグインの状態</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>最近追加</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>詳細を表示</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>アクション</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Steam DRM を削除しますか？</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>ゲームの実行ファイルに Steamless を実行して SteamStub DRM を除去します。元の .exe は先に .bak としてバックアップされます。一部のゲームでは後で Steam のファイル整合性確認が必要になる場合があります。続行しますか？</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Steam DRM を削除中…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} 件処理、{1} 件変更なし。</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>ゲームフォルダーが見つかりません。インストールされていますか？</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM を削除できませんでした。{0}</value></data>
@@ -413,7 +409,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Plugin_CardTitle" xml:space="preserve"><value>ステータス</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>更新があります</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>インストール済みバージョン</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>最新バージョン</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>フロントエンド</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>ローダー (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium を検出しました。LuaTools はそれと並行して動作します。インストールすると Millennium 側のこのプラグインのコピーが無効化され、LuaLoader のみが注入します。</value></data>
@@ -485,7 +480,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>使用中のプリセットは削除できません。</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>「{0}」を使用中です。</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>プリセットを切り替えられませんでした — lua ファイルが使用中の可能性があります。</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>保存しました。</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>保存できませんでした — lua ファイルが使用中の可能性があります。</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>プリセットとして保存しました。</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>「{0}」に保存</value></data>

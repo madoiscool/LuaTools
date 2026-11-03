@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Влезли сте с временен Discord акаунт. Влезте в lua.tools, след това изпълнете /login отново и въведете кода, за да свържете пълния си акаунт.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Отхвърляне</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>За това действие е необходимо влизане.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Управлявайте своя Hubcap API ключ и профил на</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Ключ за API на Hubcap</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Поставете личния си ключ за API на Hubcap, за да отключите манифестите на Hubcap. Приложението се свързва с Hubcap директно с вашия ключ.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} днес · изтича на {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Това не прилича на валиден ключ (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Ключът не можа да бъде проверен — може да е невалиден, изтекъл или Hubcap е недостъпен.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Активен</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Обновяване</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Език</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Изберете езика на приложението. Прилага се след рестартиране.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Рестартиране сега</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Добре дошли в LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua на борда</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>ПОСЛЕДНО ДОБАВЕНО</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Състояние на плъгина</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Наскоро добавени</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Преглед на детайли</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Действия</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Да се премахне ли DRM на Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Това стартира Steamless върху изпълнимия файл на играта, за да премахне DRM SteamStub. Оригиналният .exe първо се архивира като .bak. Някои игри може да изискват след това проверка на файловете в Steam. Да се продължи ли?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Премахване на DRM на Steam…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} обработени, {1} без промяна.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Папката на играта не е намерена — инсталирана ли е?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM не можа да бъде премахнат. {0}</value></data>
@@ -413,7 +409,6 @@
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Състояние</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Налично обновление</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Инсталирана версия</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Най-нова версия</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Интерфейс</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Зареждащ модул (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Открит е Millennium — LuaTools работи заедно с него. Инсталирането изключва собственото копие на този плъгин в Millennium, така че само LuaLoader да инжектира.</value></data>
@@ -485,7 +480,6 @@
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Настройката, която се използва в момента, не може да бъде изтрита.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Сега се използва „{0}“.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Настройката не можа да бъде сменена — lua файлът може да е зает.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Запазено.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Запазването е неуспешно — lua файлът може да е зает.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Запазено като предварителна настройка.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Запази в „{0}“</value></data>

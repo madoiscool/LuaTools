@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Anda masuk dengan akun Discord sementara. Masuk di lua.tools, lalu jalankan /login lagi dan masukkan kode untuk menautkan akun lengkap Anda.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Tutup</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Login diperlukan untuk tindakan ini.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Kelola kunci API Hubcap dan profil Anda di</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Kunci API Hubcap</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Tempel kunci API Hubcap pribadi Anda untuk membuka manifes Hubcap. Aplikasi terhubung ke Hubcap secara langsung dengan kunci Anda.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} hari ini · kedaluwarsa {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Ini sepertinya bukan kunci yang valid (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Tidak dapat memverifikasi kunci — mungkin tidak valid, kedaluwarsa, atau Hubcap tidak dapat dijangkau.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktif</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Segarkan</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Bahasa</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Pilih bahasa tampilan aplikasi. Diterapkan setelah memulai ulang.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Mulai ulang sekarang</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Selamat datang di LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua yang ada</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>TERAKHIR DITAMBAHKAN</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Status plugin</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Baru ditambahkan</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Lihat detail</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Tindakan</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Hapus DRM Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Ini menjalankan Steamless pada file eksekusi game untuk menghapus DRM SteamStub. File .exe asli dicadangkan ke .bak terlebih dahulu. Beberapa game mungkin perlu verifikasi file di Steam setelahnya. Lanjutkan?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Menghapus DRM Steam…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} diubah, {1} tidak berubah.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folder game tidak ditemukan — apakah sudah terpasang?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Tidak dapat menghapus DRM. {0}</value></data>
@@ -413,7 +409,6 @@ Ini menghapus berkas .lua dari Steam\config\stplug-in.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Versi terpasang</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Versi terbaru</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Pemuat (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium terdeteksi — LuaTools berjalan berdampingan dengannya. Pemasangan menonaktifkan salinan plugin ini milik Millennium sehingga hanya LuaLoader yang menyuntikkan.</value></data>
@@ -485,7 +480,6 @@ Ini menghapus berkas .lua dari Steam\config\stplug-in.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Praatur yang sedang dipakai tidak bisa dihapus.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Sekarang memakai “{0}”.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Tidak bisa mengganti praatur — berkas lua mungkin sedang dipakai.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Tersimpan.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Tidak bisa menyimpan — berkas lua mungkin sedang dipakai.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Disimpan sebagai praatur.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Simpan ke “{0}”</value></data>

@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Du er logget ind med en midlertidig Discord-konto. Log ind på lua.tools, kør derefter /login igen, og indtast koden for at sammenkæde din fulde konto.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Afvis</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Login er påkrævet for denne handling.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Administrer din Hubcap API-nøgle og profil på</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API-nøgle</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Indsæt din personlige Hubcap API-nøgle for at låse Hubcap-manifester op. Appen forbinder til Hubcap direkte med din nøgle.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} i dag · udløber {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Dette ligner ikke en gyldig nøgle (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Nøglen kunne ikke verificeres — den er måske ugyldig, udløbet, eller Hubcap kan ikke nås.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktiv</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Opdater</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprog</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Vælg appens visningssprog. Anvendes efter en genstart.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Genstart nu</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Velkommen til LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua'er ombord</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>SENEST TILFØJET</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Pluginstatus</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Tilføjet for nylig</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Vis detaljer</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Handlinger</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Fjern Steam-DRM?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Dette kører Steamless på spillets eksekverbare fil for at fjerne SteamStub-DRM. Den originale .exe sikkerhedskopieres først til .bak. Nogle spil kan kræve en filbekræftelse i Steam bagefter. Fortsæt?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Fjerner Steam-DRM…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} ændret, {1} uændret.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Spilmappen blev ikke fundet — er det installeret?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Kunne ikke fjerne DRM. {0}</value></data>
@@ -413,7 +409,6 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Opdatering tilgængelig</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Installeret version</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Nyeste version</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Indlæser (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium registreret — LuaTools kører ved siden af det. Installation deaktiverer Milleniums egen kopi af dette plugin, så kun LuaLoader indsætter.</value></data>
@@ -485,7 +480,6 @@ Dette sletter .lua-filerne fra Steam\config\stplug-in.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Den forudindstilling, der er i brug, kan ikke slettes.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Bruger nu “{0}”.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Kunne ikke skifte forudindstilling — lua-filen er muligvis i brug.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Gemt.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Kunne ikke gemme — lua-filen er muligvis i brug.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Gemt som forudindstilling.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Gem i “{0}”</value></data>

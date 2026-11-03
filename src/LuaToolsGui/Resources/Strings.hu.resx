@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Ideiglenes Discord-fiókkal vagy bejelentkezve. Jelentkezz be a lua.tools oldalon, majd futtasd újra a /login parancsot, és add meg a kódot a teljes fiókod összekapcsolásához.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Elvetés</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Ehhez a művelethez bejelentkezés szükséges.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Kezeld a Hubcap API-kulcsodat és profilodat itt:</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API-kulcs</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Illeszd be a személyes Hubcap API-kulcsodat a Hubcap manifesztek feloldásához. Az alkalmazás a kulcsoddal közvetlenül a Hubcaphez csatlakozik.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} ma · lejár: {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Ez nem tűnik érvényes kulcsnak (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>A kulcs nem ellenőrizhető — lehet, hogy érvénytelen, lejárt, vagy a Hubcap nem elérhető.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktív</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Frissítés</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Nyelv</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Válaszd ki az alkalmazás megjelenítési nyelvét. Újraindítás után lép érvénybe.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Újraindítás most</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Üdvözöl a LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Hozzáadott Luák</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>UTOLJÁRA HOZZÁADVA</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Bővítmény állapota</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Nemrég hozzáadott</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Részletek megtekintése</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Műveletek</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Eltávolítja a Steam DRM-et?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Ez lefuttatja a Steamlesst a játék futtatható fájlján a SteamStub DRM eltávolításához. Az eredeti .exe előbb .bak néven biztonsági mentésre kerül. Egyes játékoknál utána fájlellenőrzés lehet szükséges a Steamben. Folytatja?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Steam DRM eltávolítása…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} módosítva, {1} változatlan.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>A játék mappája nem található — telepítve van?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>A DRM nem távolítható el. {0}</value></data>
@@ -413,7 +409,6 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Állapot</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Telepített verzió</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Legújabb verzió</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Betöltő (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium észlelve — a LuaTools mellette fut. A telepítés letiltja e bővítmény Millennium-féle másolatát, hogy csak a LuaLoader injektáljon.</value></data>
@@ -485,7 +480,6 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>A jelenleg használt előbeállítás nem törölhető.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Most a(z) „{0}” van használatban.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nem sikerült előbeállítást váltani — a lua fájl használatban lehet.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Mentve.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Nem sikerült menteni — a lua fájl használatban lehet.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Mentve előbeállításként.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Mentés ide: „{0}”</value></data>

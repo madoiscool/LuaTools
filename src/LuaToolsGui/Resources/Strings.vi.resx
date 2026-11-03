@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Bạn đã đăng nhập bằng tài khoản Discord tạm thời. Đăng nhập tại lua.tools, sau đó chạy /login lại và nhập mã để liên kết tài khoản đầy đủ của bạn.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Bỏ qua</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Cần đăng nhập để thực hiện thao tác này.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Quản lý khóa API Hubcap và hồ sơ của bạn tại</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Khóa API Hubcap</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Dán khóa API Hubcap cá nhân của bạn để mở khóa các manifest của Hubcap. Ứng dụng kết nối trực tiếp với Hubcap bằng khóa của bạn.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} hôm nay · hết hạn {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Đây có vẻ không phải là khóa hợp lệ (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Không thể xác minh khóa — có thể khóa không hợp lệ, đã hết hạn, hoặc không kết nối được Hubcap.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Hoạt động</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Làm mới</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Chọn ngôn ngữ hiển thị của ứng dụng. Áp dụng sau khi khởi động lại.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Khởi động lại ngay</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Chào mừng đến với LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua đã có</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>THÊM GẦN NHẤT</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Trạng thái plugin</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Mới thêm gần đây</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Xem chi tiết</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Hành động</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Gỡ DRM của Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Thao tác này chạy Steamless trên tệp thực thi của trò chơi để loại bỏ DRM SteamStub. Tệp .exe gốc được sao lưu thành .bak trước. Một số trò chơi có thể cần xác minh tệp trên Steam sau đó. Tiếp tục?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Đang gỡ DRM của Steam…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>Đã xử lý {0}, {1} không đổi.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Không tìm thấy thư mục trò chơi — đã cài đặt chưa?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Không thể gỡ DRM. {0}</value></data>
@@ -413,7 +409,6 @@ Thao tác này xóa các tệp .lua khỏi Steam\config\stplug-in.</value></data
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Trạng thái</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Có bản cập nhật</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Phiên bản đã cài</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Phiên bản mới nhất</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Trình tải (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Đã phát hiện Millennium — LuaTools chạy song song với nó. Việc cài đặt sẽ tắt bản sao plugin này của Millennium để chỉ LuaLoader chèn.</value></data>
@@ -485,7 +480,6 @@ Thao tác này xóa các tệp .lua khỏi Steam\config\stplug-in.</value></data
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Không thể xóa cài đặt sẵn đang được sử dụng.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Hiện đang dùng “{0}”.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Không thể chuyển cài đặt sẵn — tệp lua có thể đang được sử dụng.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Đã lưu.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Không thể lưu — tệp lua có thể đang được sử dụng.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Đã lưu thành cài đặt sẵn.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Lưu vào “{0}”</value></data>

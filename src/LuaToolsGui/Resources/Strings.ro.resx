@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Ești autentificat cu un cont Discord temporar. Autentifică-te pe lua.tools, apoi rulează din nou /login și introdu codul pentru a-ți asocia contul complet.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Închide</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Autentificarea este necesară pentru această acțiune.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Gestionează-ți cheia API Hubcap și profilul pe</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Cheie API Hubcap</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Lipește cheia ta API Hubcap personală pentru a debloca manifestele Hubcap. Aplicația se conectează la Hubcap direct cu cheia ta.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} astăzi · expiră la {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Aceasta nu pare o cheie validă (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Cheia nu a putut fi verificată — poate fi invalidă, expirată sau Hubcap este indisponibil.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Activ</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Reimprospatare</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Limbă</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Alege limba de afișare a aplicației. Se aplică după repornire.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Repornește acum</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Bun venit la LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua la bord</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>ULTIMUL ADĂUGAT</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Starea pluginului</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Adăugate recent</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Vezi detalii</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Acțiuni</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Elimini DRM-ul Steam?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Aceasta rulează Steamless pe executabilul jocului pentru a elimina DRM-ul SteamStub. Fișierul .exe original este mai întâi salvat ca .bak. Unele jocuri pot necesita apoi o verificare a fișierelor în Steam. Continui?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Se elimină DRM-ul Steam…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} modificate, {1} nemodificate.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folderul jocului nu a fost găsit — este instalat?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Nu s-a putut elimina DRM-ul. {0}</value></data>
@@ -413,7 +409,6 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Stare</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Actualizare disponibilă</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Versiune instalată</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Cea mai recentă versiune</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Încărcător (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium detectat — LuaTools rulează alături de el. Instalarea dezactivează copia proprie a acestui plugin din Millennium, astfel încât doar LuaLoader să injecteze.</value></data>
@@ -485,7 +480,6 @@ Aceasta șterge fișierele .lua din Steam\config\stplug-in.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Presetarea aflată în uz nu poate fi ștearsă.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Se folosește acum „{0}”.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nu s-a putut schimba presetarea — fișierul lua ar putea fi în uz.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Salvat.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Nu s-a putut salva — fișierul lua ar putea fi în uz.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Salvat ca presetare.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Salvează în „{0}”</value></data>

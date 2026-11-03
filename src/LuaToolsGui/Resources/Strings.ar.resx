@@ -94,7 +94,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>لقد سجّلت الدخول بحساب ديسكورد مؤقت. سجّل الدخول في lua.tools، ثم شغّل /login مرة أخرى وأدخل الرمز لربط حسابك الكامل.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>تجاهل</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>تسجيل الدخول مطلوب لهذا الإجراء.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>أدر مفتاح Hubcap API وملفك الشخصي على</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>مفتاح Hubcap API</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>الصق مفتاح Hubcap API الخاص بك لفتح ملفات Hubcap. يتصل التطبيق بـ Hubcap مباشرةً باستخدام مفتاحك.</value></data>
@@ -106,7 +105,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} اليوم · تنتهي في {2}</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>لا يبدو أن هذا مفتاح صالح (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>تعذّر التحقق من المفتاح — قد يكون غير صالح أو منتهي الصلاحية أو يتعذّر الوصول إلى Hubcap.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>نشط</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>تحديث</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>اللغة</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>اختر لغة عرض التطبيق. تُطبَّق بعد إعادة التشغيل.</value></data>
@@ -174,7 +172,6 @@
   <!-- ── Home ── -->
   <data name="Home_Welcome" xml:space="preserve"><value>مرحبًا بك في LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>ملفات Lua المتوفرة</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>آخر ما أُضيف</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>حالة الإضافة</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>أُضيفت مؤخرًا</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>عرض التفاصيل</value></data>
@@ -291,7 +288,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>الإجراءات</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>إزالة حماية Steam DRM؟</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>سيؤدي ذلك إلى تشغيل Steamless على ملف اللعبة التنفيذي لإزالة حماية SteamStub. يُنسخ ملف .exe الأصلي احتياطيًا إلى .bak أولًا. قد تحتاج بعض الألعاب إلى التحقق من الملفات في Steam بعد ذلك. هل تريد المتابعة؟</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>جارٍ إزالة حماية Steam DRM…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>تمت معالجة {0}، و{1} دون تغيير.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>لم يُعثر على مجلد اللعبة — هل هي مثبَتة؟</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>تعذّرت إزالة الحماية. {0}</value></data>
@@ -439,7 +435,6 @@
   <data name="Plugin_CardTitle" xml:space="preserve"><value>الحالة</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>تحديث متاح</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>الإصدار المثبَّت</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>أحدث إصدار</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>الواجهة</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>المُحمِّل (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>تم اكتشاف Millennium — يعمل LuaTools جنبًا إلى جنب معه. سيؤدي التثبيت إلى تعطيل نسخة Millennium من هذه الإضافة حتى يقوم LuaLoader وحده بالحقن.</value></data>
@@ -511,7 +506,6 @@
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>لا يمكن حذف الإعداد المسبق المستخدم حاليًا.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>يتم الآن استخدام ‏«{0}».</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>تعذّر تبديل الإعداد المسبق — قد يكون ملف lua قيد الاستخدام.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>تم الحفظ.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>تعذّر الحفظ — قد يكون ملف lua قيد الاستخدام.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>تم الحفظ كإعداد مسبق.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>حفظ في «{0}»</value></data>

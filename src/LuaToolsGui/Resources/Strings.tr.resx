@@ -92,7 +92,6 @@
   <data name="Settings_BotLink_Body" xml:space="preserve"><value>Geçici bir Discord hesabıyla giriş yaptın. lua.tools'ta oturum aç, ardından /login komutunu tekrar çalıştır ve tam hesabını bağlamak için kodu gir.</value></data>
   <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Kapat</value></data>
   <data name="Settings_LoginRequired" xml:space="preserve"><value>Bu işlem için giriş yapmanız gerekiyor.</value></data>
-  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Hubcap API anahtarınızı ve profilinizi şurada yönetin:</value></data>
   <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
   <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API anahtarı</value></data>
   <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Hubcap manifestolarının kilidini açmak için kişisel Hubcap API anahtarınızı yapıştırın. Uygulama, anahtarınızla doğrudan Hubcap'e bağlanır.</value></data>
@@ -104,7 +103,6 @@
   <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>Bugün {0}/{1} · {2} tarihinde sona erer</value></data>
   <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Bu geçerli bir anahtara benzemiyor (smm_…).</value></data>
   <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Anahtar doğrulanamadı — geçersiz, süresi dolmuş olabilir veya Hubcap'e ulaşılamıyor.</value></data>
-  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktif</value></data>
   <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Yenile</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Dil</value></data>
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Uygulamanın görüntüleme dilini seçin. Yeniden başlatmadan sonra uygulanır.</value></data>
@@ -168,7 +166,6 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Şimdi yeniden başlat</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>LuaTools'a hoş geldiniz</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Eklenen Lua'lar</value></data>
-  <data name="Home_LastAdded" xml:space="preserve"><value>SON EKLENEN</value></data>
   <data name="Home_PluginStatus" xml:space="preserve"><value>Eklenti durumu</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Son eklenenler</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Ayrıntıları görüntüle</value></data>
@@ -275,7 +272,6 @@
   <data name="Manage_ActionsHeader" xml:space="preserve"><value>Eylemler</value></data>
   <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Steam DRM'si kaldırılsın mı?</value></data>
   <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Bu, SteamStub DRM'sini kaldırmak için oyunun yürütülebilir dosyasında Steamless'i çalıştırır. Orijinal .exe önce .bak olarak yedeklenir. Bazı oyunlar sonrasında Steam'de dosya doğrulaması gerektirebilir. Devam edilsin mi?</value></data>
-  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Steam DRM'si kaldırılıyor…</value></data>
   <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} işlendi, {1} değişmedi.</value></data>
   <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Oyun klasörü bulunamadı — yüklü mü?</value></data>
   <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM kaldırılamadı. {0}</value></data>
@@ -413,7 +409,6 @@ Bu, .lua dosyalarını Steam\config\stplug-in konumundan siler.</value></data>
   <data name="Plugin_CardTitle" xml:space="preserve"><value>Durum</value></data>
   <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Güncelleme mevcut</value></data>
   <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Kurulu sürüm</value></data>
-  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>En son sürüm</value></data>
   <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Ön yüz</value></data>
   <data name="Plugin_Row_Loader" xml:space="preserve"><value>Yükleyici (winmm.dll)</value></data>
   <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium algılandı — LuaTools onun yanında çalışır. Kurulum, yalnızca LuaLoader enjekte etsin diye bu eklentinin Millennium'a ait kopyasını devre dışı bırakır.</value></data>
@@ -485,7 +480,6 @@ Bu, .lua dosyalarını Steam\config\stplug-in konumundan siler.</value></data>
   <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Kullanımda olan ön ayar silinemez.</value></data>
   <data name="Builds_Apply_Done" xml:space="preserve"><value>Artık “{0}” kullanılıyor.</value></data>
   <data name="Builds_Apply_Failed" xml:space="preserve"><value>Ön ayar değiştirilemedi — lua dosyası kullanımda olabilir.</value></data>
-  <data name="Builds_Save_Done" xml:space="preserve"><value>Kaydedildi.</value></data>
   <data name="Builds_Save_Failed" xml:space="preserve"><value>Kaydedilemedi — lua dosyası kullanımda olabilir.</value></data>
   <data name="Builds_Preset_Saved" xml:space="preserve"><value>Ön ayar olarak kaydedildi.</value></data>
   <data name="Builds_Action_SaveTo" xml:space="preserve"><value>“{0}” içine kaydet</value></data>

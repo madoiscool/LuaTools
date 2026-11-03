@@ -49,11 +49,13 @@ You can find release builds on the [luatools website](https://lua.tools/app) or 
   polyfills when Millennium isn't installed
 - [Velopack](https://velopack.io/): installer and auto-update framework
 - [DepotDownloaderMod](https://github.com/SteamAutoCracks/DepotDownloaderMod): downloads depot content
-  from Steam's CDN, powering the Depots page's Download action. A fork of
+  from Steam's CDN, powering the Download action on the Tools page's Depots tab. A fork of
   [DepotDownloader](https://github.com/SteamRE/DepotDownloader), fetched and run as a standalone tool
 - [SteamAutoCrack](https://github.com/SteamAutoCracks/Steam-auto-crack): fetched and launched from the
   Downloads page
 - [Steamless](https://github.com/atom0s/Steamless): removes SteamStub from game executables
+- [Steam Achievement Manager](https://github.com/gibbed/SteamAchievementManager): its Steam API wrapper
+  powers achievement and stat editing on the Tools page
 - [CloudRedirect](https://github.com/madoiscool/CloudRedirect): Steam Cloud revival project, can be turned on via the mode page
 
 ## Licence
