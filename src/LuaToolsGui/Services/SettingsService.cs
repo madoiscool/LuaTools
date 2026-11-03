@@ -8,8 +8,8 @@ public class AppSettings
     public string? SteamPathOverride { get; set; }
 
     // ── Unlocker mode (Mode page). User's chosen backend ────────────
-    // "Ost" | "Bst" | "Custom". Older builds wrote "SteamTools" | "OpenSteamTools" |
-    // "OpenSteamToolsNightly" | "CloudRedirect"; see ModeMigration, which rewrites those on startup.
+    // "Bst" | "Custom". Older builds wrote "SteamTools" | "OpenSteamTools" | "OpenSteamToolsNightly" |
+    // "CloudRedirect" | "Ost"; see ModeMigration, which rewrites those on startup.
     public string? SelectedMode { get; set; }
 
     // ── Install behavior ─────────────────────────────────────────────

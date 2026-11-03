@@ -164,13 +164,11 @@ public static class Strings
     public static string Mode_Confirm_Body => Get(nameof(Mode_Confirm_Body));
     public static string Mode_Cancel => Get(nameof(Mode_Cancel));
     public static string Mode_CloseSteamContinue => Get(nameof(Mode_CloseSteamContinue));
-    public static string Mode_Desc_Ost => Get(nameof(Mode_Desc_Ost));
     public static string Mode_Desc_Bst => Get(nameof(Mode_Desc_Bst));
     public static string Mode_Name_Custom => Get(nameof(Mode_Name_Custom));
     public static string Mode_Desc_Custom => Get(nameof(Mode_Desc_Custom));
     public static string Mode_CloudRedirect_Manage => Get(nameof(Mode_CloudRedirect_Manage));
     public static string Mode_CloudRedirect_LaunchFailed => Get(nameof(Mode_CloudRedirect_LaunchFailed));
-    public static string Mode_Experimental => Get(nameof(Mode_Experimental));
     public static string Mode_CloudRedirectSupport => Get(nameof(Mode_CloudRedirectSupport));
     public static string Mode_CloudRedirect_AddonDesc => Get(nameof(Mode_CloudRedirect_AddonDesc));
     public static string Mode_CloudRedirect_Locked => Get(nameof(Mode_CloudRedirect_Locked));
@@ -527,6 +525,13 @@ public static class Strings
     public static string Launch_Drift_Title => Get(nameof(Launch_Drift_Title));
     public static string Launch_Drift_Body => Get(nameof(Launch_Drift_Body));
     public static string Launch_Drift_Action => Get(nameof(Launch_Drift_Action));
+    public static string Launch_Edit => Get(nameof(Launch_Edit));
+    public static string Launch_AllOverrides => Get(nameof(Launch_AllOverrides));
+    public static string Launch_NoOverrides => Get(nameof(Launch_NoOverrides));
+    public static string Launch_AllOverrides_Empty => Get(nameof(Launch_AllOverrides_Empty));
+    public static string Launch_RestoreAll => Get(nameof(Launch_RestoreAll));
+    public static string Launch_RestoreAll_Title => Get(nameof(Launch_RestoreAll_Title));
+    public static string Launch_RestoreAll_Body => Get(nameof(Launch_RestoreAll_Body));
 
     // Service error messages, surfaced to the user via toasts / MessageBox.
     public static string Err_SteamNotFound => Get(nameof(Err_SteamNotFound));
@@ -534,9 +539,7 @@ public static class Strings
     public static string Err_UpdateServerUnreachable => Get(nameof(Err_UpdateServerUnreachable));
     public static string Err_Cancelled => Get(nameof(Err_Cancelled));
     public static string Err_CancelledByUser => Get(nameof(Err_CancelledByUser));
-    public static string Err_ReleaseMissingDownload => Get(nameof(Err_ReleaseMissingDownload));
     public static string Err_ReleaseMissingFile => Get(nameof(Err_ReleaseMissingFile));
-    public static string Err_VerifyFailed => Get(nameof(Err_VerifyFailed));
     public static string Err_VerifyFailedFile => Get(nameof(Err_VerifyFailedFile));
     public static string Err_DownloadMissingFiles => Get(nameof(Err_DownloadMissingFiles));
     public static string Err_WriteFailedCount => Get(nameof(Err_WriteFailedCount));

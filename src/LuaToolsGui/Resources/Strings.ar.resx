@@ -122,7 +122,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>التحديث جاهز</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>تم تنزيل الإصدار {0}. أعد التشغيل لإكمال التحديث، أو سيُثبَّت عند إغلاق LuaTools.</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>لا يمكن لهذا الإصدار تحديث نفسه. ثبّت LuaTools من lua.tools للحصول على التحديثات.</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>أدوات الألعاب</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>الأدوات</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>اختر لعبة من اليسار لإدارة مستودعاتها وإنجازاتها وإحصاءاتها وخيارات تشغيلها ووقت اللعب.</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>الإنجازات</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>الإحصاءات</value></data>
@@ -200,14 +200,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>نسخة مفتوحة المصدر من OpenSteamTools يطوّرها فريق LuaTools باستمرار. مع إصلاحات وميزات جديدة!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>إدارة</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>تعذّر تنزيل CloudRedirect أو تشغيله.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>إصدار ليلي من OpenSteamTools مبني من أحدث المصادر. أحدث الإصلاحات، لكنه قد يكون أقل استقرارًا.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>الأمر متروك لك الآن</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>استخدم حل فتح القفل الخاص بك، لن نتدخل فيه</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>أداة فتح مخصصة</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>تجريبي</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>دعم CloudRedirect</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>يعيد دعم Steam Cloud الأصلي عبر مزوّدي تخزين خارجيين مثل Google Drive / OneDrive / Cloudflare R2 وغيرها. متوافق حاليًا مع OpenSteamTools / BetterSteamTools فقط. لا تنسَ إعداده بالضغط على "إدارة" بعد التفعيل، ثم أعد تشغيل Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>اختر OpenSteamTools / BetterSteamTools لاستخدام CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>يعيد دعم Steam Cloud الأصلي عبر مزوّدي تخزين خارجيين مثل Google Drive / OneDrive / Cloudflare R2 وغيرها. متوافق حاليًا مع BetterSteamTools فقط. لا تنسَ إعداده بالضغط على "إدارة" بعد التفعيل، ثم أعد تشغيل Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>اختر BetterSteamTools لاستخدام CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>تفعيل</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>تعطيل</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>مُفعَّل.</value></data>
@@ -558,14 +556,19 @@
   <data name="Launch_Drift_Title" xml:space="preserve"><value>أُعيد ضبط خيارات التشغيل</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>استبدل Steam خيارات التشغيل الخاصة بك لـ {0} لعبة. إعادة التطبيق تُغلق Steam ثم تعيد فتحه.</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>إعادة التطبيق</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>كل التغييرات</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>لم تُغيَّر خيارات التشغيل لهذه اللعبة.</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>لا توجد لعبة بخيارات تشغيل مُغيّرة بعد.</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>استعادة الكل</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>استعادة كل خيارات التشغيل؟</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>سيُعيد هذا خيارات التشغيل الأصلية من Steam لجميع الألعاب ({0}) ويتجاهل كل تغييراتك. سيُغلق Steam ثم يُعاد فتحه. هل تريد المتابعة؟</value></data>
   <data name="Err_SteamNotFound" xml:space="preserve"><value>لم يتم العثور على موقع Steam. حدّده من الإعدادات.</value></data>
   <data name="Err_GithubUnreachable" xml:space="preserve"><value>تعذّر الوصول إلى GitHub. تحقّق من اتصالك وحاول مجددًا.</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>تعذّر الوصول إلى خادم التحديثات. تحقّق من اتصالك وحاول مجددًا.</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>تم الإلغاء.</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>ألغاه المستخدم</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>الإصدار ينقصه ملف التنزيل المطلوب.</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>الإصدار ينقصه {0}.</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>فشل التحقق من التنزيل (عدم تطابق sha256).</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>فشل التحقق من {0} (عدم تطابق sha256).</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>ناقص من التنزيل: {0}.</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>تعذّرت كتابة {0} من الملفات. أغلق Steam وحاول مجددًا.</value></data>

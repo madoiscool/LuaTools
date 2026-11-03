@@ -120,7 +120,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Mise à jour prête</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>La version {0} est téléchargée. Redémarrez pour terminer la mise à jour, ou elle s'installera à la fermeture de LuaTools.</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Cette version ne peut pas se mettre à jour seule. Installez LuaTools depuis lua.tools pour recevoir les mises à jour.</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>Outils de jeu</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Outils</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>Choisissez un jeu à gauche pour gérer ses depots, succès, statistiques, options de lancement et temps de jeu.</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Succès</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiques</value></data>
@@ -191,14 +191,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Un fork open source d'OpenSteamTools activement maintenu par l'équipe LuaTools. Avec des correctifs et de nouvelles fonctionnalités !</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Gérer</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Impossible de télécharger ou de lancer CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Build nocturne de OpenSteamTools depuis les dernières sources. Les correctifs les plus récents, mais peut être moins stable.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Tu te débrouilles</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Utilise ta propre solution de déblocage, on n'y touchera pas</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Débloqueur personnalisé</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPÉRIMENTAL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>PRISE EN CHARGE DE CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Rétablit la prise en charge native de Steam Cloud via des fournisseurs de stockage tiers tels que Google Drive / OneDrive / Cloudflare R2 et bien d'autres. Compatible uniquement avec OpenSteamTools / BetterSteamTools pour le moment. N'oubliez pas de le configurer en cliquant sur "Gérer" après l'avoir activé, puis redémarrez Steam !</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Sélectionnez OpenSteamTools / BetterSteamTools pour utiliser CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Rétablit la prise en charge native de Steam Cloud via des fournisseurs de stockage tiers tels que Google Drive / OneDrive / Cloudflare R2 et bien d'autres. Compatible uniquement avec BetterSteamTools pour le moment. N'oubliez pas de le configurer en cliquant sur "Gérer" après l'avoir activé, puis redémarrez Steam !</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Sélectionnez BetterSteamTools pour utiliser CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Activer</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Désactiver</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Activé.</value></data>
@@ -532,14 +530,19 @@ Cela supprime les fichiers .lua de Steam\config\stplug-in.</value></data>
   <data name="Launch_Drift_Title" xml:space="preserve"><value>Les options de lancement ont été réinitialisées</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam a écrasé vos options de lancement pour {0} jeu(x). Les réappliquer ferme et rouvre Steam.</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>Réappliquer</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>Toutes les modifications</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>Aucune option de lancement modifiée pour ce jeu.</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Aucun jeu n'a encore d'options de lancement modifiées.</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>Tout restaurer</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restaurer toutes les options de lancement ?</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Les options de lancement d'origine de Steam seront rétablies pour les {0} jeux et toutes vos modifications seront oubliées. Steam sera fermé puis rouvert. Continuer ?</value></data>
   <data name="Err_SteamNotFound" xml:space="preserve"><value>Emplacement de Steam introuvable. Définis-le dans les Paramètres.</value></data>
   <data name="Err_GithubUnreachable" xml:space="preserve"><value>Impossible de joindre GitHub. Vérifie ta connexion et réessaie.</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Impossible de joindre le serveur de mise à jour. Vérifie ta connexion et réessaie.</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>Annulé.</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>Annulé par l'utilisateur</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>Le téléchargement attendu est absent de la version.</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>{0} est absent de la version.</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>Échec de la vérification du téléchargement (sha256 incorrect).</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>Échec de la vérification de {0} (sha256 incorrect).</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Élément manquant dans le téléchargement : {0}.</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>Impossible d'écrire {0} fichier(s). Ferme Steam et réessaie.</value></data>

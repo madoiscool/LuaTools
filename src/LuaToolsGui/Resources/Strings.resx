@@ -122,7 +122,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Update ready</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>Version {0} is downloaded. Restart to finish updating, or it installs when you close LuaTools.</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>This build can't update itself. Install LuaTools from lua.tools to get updates.</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>Game tools</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Tools</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>Pick a game on the left to manage its depots, achievements, stats, launch options and playtime.</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Achievements</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Stats</value></data>
@@ -207,14 +207,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>An open source fork of OpenSteamTools actively maintained by the LuaTools team. Introducing fixes and new features!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Manage</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Couldn't download or launch CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nightly build of OpenSteamTools from the latest source. Newest fixes, but may be less stable.</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Custom Unlocker</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Use your own unlocking solution, we will not mess with it</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>You're on your own</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT SUPPORT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brings back native Steam Cloud support via third-party storage providers such as Google Drive / OneDrive / Cloudflare R2 + more. Only compatible with OpenSteamTools / BetterSteamTools at the moment. Don't forget to configure it by clicking "Manage" after enabling, then restart Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Select OpenSteamTools / BetterSteamTools to use CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brings back native Steam Cloud support via third-party storage providers such as Google Drive / OneDrive / Cloudflare R2 + more. Only compatible with BetterSteamTools at the moment. Don't forget to configure it by clicking "Manage" after enabling, then restart Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Select BetterSteamTools to use CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Enable</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Disable</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Enabled.</value></data>
@@ -581,6 +579,13 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Launch_Drift_Title" xml:space="preserve"><value>Launch options were reset</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam has overwritten your launch options for {0} game(s). Re-applying closes and reopens Steam.</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>Re-apply</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>All overrides</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>No launch options changed for this game.</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>This puts back Steam's original launch options for all {0} games and forgets every change you made. Steam will be closed and reopened. Continue?</value></data>
 
   <!-- ── Service error messages (surfaced to the user via toasts / MessageBox) ── -->
   <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam location not found. Set it in Settings.</value></data>
@@ -588,9 +593,7 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Couldn't reach the update server. Check your connection and try again.</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>Cancelled by user</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>Release is missing the expected download.</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>Release is missing {0}.</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>Download failed verification (sha256 mismatch).</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} failed verification (sha256 mismatch).</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Download is missing: {0}.</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>Couldn't write {0} file(s). Close Steam and try again.</value></data>

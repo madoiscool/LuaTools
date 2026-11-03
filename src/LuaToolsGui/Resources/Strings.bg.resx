@@ -120,7 +120,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Актуализацията е готова</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>Версия {0} е изтеглена. Рестартирайте, за да завършите актуализацията, или тя ще се инсталира при затваряне на LuaTools.</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Тази компилация не може да се актуализира сама. Инсталирайте LuaTools от lua.tools, за да получавате актуализации.</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>Инструменти за игри</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Инструменти</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>Изберете игра вляво, за да управлявате депотата, постиженията, статистиките, опциите за стартиране и игровото време.</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Постижения</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Статистики</value></data>
@@ -191,14 +191,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Форк с отворен код на OpenSteamTools, активно поддържан от екипа на LuaTools. С поправки и нови функции!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Управление</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>CloudRedirect не можа да бъде изтеглен или стартиран.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Нощна компилация на OpenSteamTools от най-новия код. Най-новите поправки, но може да е по-нестабилна.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Оттук нататък сам</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Използвай собствено решение за отключване — няма да го пипаме</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Собствен отключвател</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>ЕКСПЕРИМЕНТАЛНО</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>ПОДДРЪЖКА НА CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Връща вградената поддръжка на Steam Cloud чрез външни доставчици на хранилище като Google Drive / OneDrive / Cloudflare R2 и други. Засега е съвместимо само с OpenSteamTools / BetterSteamTools. Не забравяйте да го конфигурирате, като щракнете върху "Управление" след включване, след което рестартирайте Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Изберете OpenSteamTools / BetterSteamTools, за да използвате CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Връща вградената поддръжка на Steam Cloud чрез външни доставчици на хранилище като Google Drive / OneDrive / Cloudflare R2 и други. Засега е съвместимо само с BetterSteamTools. Не забравяйте да го конфигурирате, като щракнете върху "Управление" след включване, след което рестартирайте Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Изберете BetterSteamTools, за да използвате CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Включи</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Изключи</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Включено.</value></data>
@@ -532,14 +530,19 @@
   <data name="Launch_Drift_Title" xml:space="preserve"><value>Опциите за стартиране бяха нулирани</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam е презаписал опциите ви за стартиране за {0} игри. Повторното прилагане затваря и отваря отново Steam.</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>Приложи отново</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>Редактиране</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>Всички промени</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>Опциите за стартиране на тази игра не са променяни.</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Все още няма игра с променени опции за стартиране.</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>Възстановяване на всички</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Да се възстановят ли всички опции за стартиране?</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Така ще се върнат оригиналните опции за стартиране от Steam за всички {0} игри и всичките ви промени ще бъдат забравени. Steam ще бъде затворен и отворен отново. Продължаване?</value></data>
   <data name="Err_SteamNotFound" xml:space="preserve"><value>Местоположението на Steam не е намерено. Задай го в Настройки.</value></data>
   <data name="Err_GithubUnreachable" xml:space="preserve"><value>GitHub е недостъпен. Провери връзката си и опитай отново.</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Сървърът за обновления е недостъпен. Провери връзката си и опитай отново.</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>Отменено.</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>Отменено от потребителя</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>В изданието липсва очакваният файл за изтегляне.</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>В изданието липсва {0}.</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>Изтеглянето не премина проверката (несъответствие на sha256).</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} не премина проверката (несъответствие на sha256).</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>В изтеглянето липсва: {0}.</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>Не бяха записани {0} файл(а). Затвори Steam и опитай отново.</value></data>

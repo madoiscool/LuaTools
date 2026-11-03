@@ -122,7 +122,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>更新已就绪</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>版本 {0} 已下载。重启以完成更新，或在关闭 LuaTools 时自动安装。</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>此版本无法自行更新。请从 lua.tools 安装 LuaTools 以获取更新。</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>游戏工具</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>工具</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>在左侧选择一个游戏，管理其仓库、成就、统计数据、启动选项和游戏时长。</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>成就</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>统计数据</value></data>
@@ -199,14 +199,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>OpenSteamTools 的开源分支，由 LuaTools 团队积极维护。带来各种修复和新功能！</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>管理</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>无法下载或启动 CloudRedirect。</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>从最新源码构建的 OpenSteamTools 每夜版。包含最新修复，但可能不太稳定。</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>全靠你自己了</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>使用你自己的解锁方案，我们不会插手</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>自定义解锁器</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>实验性</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>支持 CloudRedirect</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>通过 Google Drive / OneDrive / Cloudflare R2 等第三方存储服务，恢复原生 Steam 云存档支持。目前仅兼容 OpenSteamTools / BetterSteamTools。启用后别忘了点击“管理”进行配置，然后重启 Steam！</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>选择 OpenSteamTools / BetterSteamTools 以使用 CloudRedirect。</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>通过 Google Drive / OneDrive / Cloudflare R2 等第三方存储服务，恢复原生 Steam 云存档支持。目前仅兼容 BetterSteamTools。启用后别忘了点击“管理”进行配置，然后重启 Steam！</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>选择 BetterSteamTools 以使用 CloudRedirect。</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>启用</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>禁用</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>已启用。</value></data>
@@ -552,14 +550,19 @@
   <data name="Launch_Drift_Title" xml:space="preserve"><value>启动选项已被重置</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam 覆盖了你为 {0} 款游戏设置的启动选项。重新应用会关闭并重新打开 Steam。</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>重新应用</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>全部覆盖</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>此游戏的启动选项未被更改。</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>还没有任何游戏更改过启动选项。</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>全部恢复</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>恢复所有启动选项？</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>这会将全部 {0} 个游戏恢复为 Steam 原始的启动选项，并丢弃你做的所有更改。Steam 将关闭并重新打开。继续吗？</value></data>
   <data name="Err_SteamNotFound" xml:space="preserve"><value>未找到 Steam 位置。请在设置中指定。</value></data>
   <data name="Err_GithubUnreachable" xml:space="preserve"><value>无法连接 GitHub。请检查网络连接后重试。</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>无法连接更新服务器。请检查网络连接后重试。</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>已取消。</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>用户已取消</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>该版本缺少所需的下载文件。</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>该版本缺少 {0}。</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>下载未通过校验（sha256 不匹配）。</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} 未通过校验（sha256 不匹配）。</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>下载内容缺少：{0}。</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>有 {0} 个文件无法写入。请关闭 Steam 后重试。</value></data>

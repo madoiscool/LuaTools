@@ -35,6 +35,10 @@ public class CacheData
     // already set up. Kept in cache (not settings). It's app bookkeeping, not a user preference.
     public bool OnboardingComplete { get; set; }
 
+    // True from the moment a stored "Ost" mode is rewritten to Bst until BST's files are installed over
+    // the OST ones. Survives restarts so an offline launch retries.
+    public bool OstMigrationPending { get; set; }
+
     // ── Downloads tab history ────────────────────────────────────────
     // Finished downloads shown in the Downloads tab, newest first, capped. Records only: a queued job
     // holds delegates and can't be serialized, so nothing here is resumable.
@@ -224,6 +228,13 @@ public class CacheService
         set { _cache.OnboardingComplete = value; Save(); }
     }
 
+    /// <summary>An ex-OST install still needs BST's files. See UnlockerService.MigrateLegacyOstAsync.</summary>
+    public bool OstMigrationPending
+    {
+        get => _cache.OstMigrationPending;
+        set { _cache.OstMigrationPending = value; Save(); }
+    }
+
     private void Load()
     {
         try
@@ -252,6 +263,7 @@ public class CacheService
             && _cache.HardwareAppIdsFetchedAtMs == 0
             && _cache.LoadedAppIds.Count == 0
             && !_cache.OnboardingComplete
+            && !_cache.OstMigrationPending
             && _cache.DownloadHistory.Count == 0
             && _cache.DepotDownloaderVersion is null
             && _cache.DepotDownloaderCheckedAtMs == 0

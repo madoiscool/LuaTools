@@ -228,9 +228,10 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <!-- Right margin keeps the scrollbar in its own lane instead of sitting on the
-                             switches and boxes (same 12px gutter as the depot lists). -->
-                        <ContentPresenter Margin="0,0,12,0" />
+                        <!-- Right margin keeps the scrollbar in its own lane, clear of the switches and
+                             boxes. Lists using this must disable horizontal scrolling, or rows grow to their
+                             longest line and push the switches off-screen. -->
+                        <ContentPresenter Margin="0,0,20,0" />
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -246,14 +247,15 @@
              on the TabItem: TabItem font/colour setters inherit into the tab's CONTENT too. -->
         <Style x:Key="UnderlineTab" TargetType="TabItem">
             <Setter Property="Margin" Value="0,0,18,0" />
-            <Setter Property="Cursor" Value="Hand" />
             <!-- Replacing WPF-UI's style drops its colours, and the tab's content inherits from the TabItem:
                  without this every page under a tab falls back to WPF's default black text. -->
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
-                        <Grid Background="Transparent">
+                        <!-- Cursor and hover live on the header's own Grid: on the TabItem they reach the tab's
+                             content too, making the whole page show a hand. -->
+                        <Grid x:Name="HeaderRoot" Background="Transparent" Cursor="Hand">
                             <ContentPresenter
                                 x:Name="HeaderText"
                                 Margin="2,4,2,9"
@@ -270,7 +272,7 @@
                                 Visibility="Hidden" />
                         </Grid>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger SourceName="HeaderRoot" Property="IsMouseOver" Value="True">
                                 <Setter TargetName="HeaderText" Property="TextElement.Foreground" Value="#d1d5db" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
@@ -996,6 +998,7 @@
                                 BorderThickness="0"
                                 ItemContainerStyle="{StaticResource PlainRow}"
                                 ItemsSource="{Binding Achievements}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 VirtualizingPanel.IsVirtualizing="True"
                                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                                 VirtualizingPanel.ScrollUnit="Pixel">
@@ -1143,6 +1146,7 @@
                                 BorderThickness="0"
                                 ItemContainerStyle="{StaticResource PlainRow}"
                                 ItemsSource="{Binding Stats}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 VirtualizingPanel.IsVirtualizing="True"
                                 VirtualizingPanel.ScrollUnit="Pixel">
                                 <ListBox.ItemTemplate>
@@ -1182,9 +1186,57 @@
                         </DockPanel>
                     </TabItem>
 
-                    <!-- ── Launch options: the same editor the Manage dialog uses ── -->
+                    <!-- ── Launch options: what was changed; editing happens in the popup Manage also opens ── -->
                     <TabItem Header="{x:Static res:Strings.Launch_Title}">
-                        <views:LaunchOptionsEditor DataContext="{Binding Tools.Launch}" />
+                        <DockPanel Margin="0,12,0,0" DataContext="{Binding Tools}">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                <ui:Button
+                                    Appearance="Primary"
+                                    Command="{Binding EditLaunchOptionsCommand}"
+                                    Content="{x:Static res:Strings.Launch_Edit}" />
+                                <ui:Button
+                                    Margin="8,0,0,0"
+                                    Command="{Binding ShowAllLaunchOverridesCommand}"
+                                    Content="{x:Static res:Strings.Launch_AllOverrides}" />
+                            </StackPanel>
+
+                            <TextBlock
+                                Margin="0,14,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{x:Static res:Strings.Launch_NoOverrides}"
+                                Visibility="{Binding HasLaunchOverrides, Converter={StaticResource InverseBoolToVis}}" />
+
+                            <Border
+                                Margin="0,12,0,0"
+                                Padding="12,8"
+                                VerticalAlignment="Top"
+                                Background="#0DFFFFFF"
+                                BorderBrush="#1FFFFFFF"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Visibility="{Binding HasLaunchOverrides, Converter={StaticResource BoolToVis}}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding LaunchOverrides}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,4">
+                                                    <TextBlock
+                                                        FontSize="12.5"
+                                                        Text="{Binding Title}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock
+                                                        FontSize="10.5"
+                                                        Foreground="#6b7280"
+                                                        Text="{Binding Subtitle}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </DockPanel>
                     </TabItem>
 
                     <!-- ── Playtime ── -->

@@ -10,8 +10,8 @@
     d:DataContext="{d:DesignInstance Type=vm:LaunchOptionsViewModel}"
     mc:Ignorable="d">
 
-    <!-- The launch-option editor itself, shared by LaunchOptionsDialog (opened from Manage) and the
-         Game tools page's Launch options tab. DataContext is a LaunchOptionsViewModel. -->
+    <!-- The launch-option editor itself, hosted by LaunchOptionsDialog (opened from Manage and from the
+         Game tools page's Launch options tab). DataContext is a LaunchOptionsViewModel. -->
     <Grid x:Name="Root" Margin="16,4,16,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -115,9 +115,11 @@
                                         FontSize="12.5"
                                         Text="{Binding Title}"
                                         TextTrimming="CharacterEllipsis" />
+                                    <!-- Opacity, not a fixed grey: it follows the item's own text colour, so the
+                                         line stays readable on the selection highlight too. -->
                                     <TextBlock
                                         FontSize="10.5"
-                                        Foreground="#6b7280"
+                                        Opacity="0.7"
                                         Text="{Binding Subtitle}"
                                         TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
@@ -277,6 +279,10 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Command="{Binding ShowInFolderCommand}"
+                    Content="{x:Static res:Strings.Common_ShowInFolder}" />
                 <ui:Button
                     Command="{Binding RestoreCommand}"
                     Content="{x:Static res:Strings.Launch_Restore}"

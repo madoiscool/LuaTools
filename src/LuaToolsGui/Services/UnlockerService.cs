@@ -9,21 +9,19 @@ using LuaToolsGui.Models;
 namespace LuaToolsGui.Services;
 
 /// <summary>
-/// Manages the mutually-exclusive Steam unlockers (OpenSteamTools / BetterSteamTools / Custom). Only
-/// one is active at a time. Each managed mode resolves its own build, verifies files by sha256, and
-/// installs into the Steam root; Custom downloads and verifies nothing, since the user owns those
-/// files. Switching overwrites shared files but doesn't delete the previous mode's leftovers. The
-/// active mode persists in settings.
+/// Manages the mutually-exclusive Steam unlockers (BetterSteamTools / Custom). Only one is active at a
+/// time. BST resolves its build from its update manifest, verifies files by sha256, and installs into
+/// the Steam root; Custom downloads and verifies nothing, since the user owns those files. The active
+/// mode persists in settings. (OpenSteamTools was retired; see <see cref="MigrateLegacyOstAsync"/>.)
 /// </summary>
 public class UnlockerService(SteamService steam, SettingsService settings, CacheService cache, GithubProxy gh)
 {
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
-    // Per-mode cache of the GitHub release so re-opening the page doesn't hammer the API
+    // Cache of the update manifest / CloudRedirect release so re-opening the page doesn't refetch
     // (unauthenticated GitHub allows only 60 req/hr per IP). The "Check for updates" button forces a
     // fresh fetch (30s cooldown) for anyone who wants certainty sooner.
     private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(5);
-    private readonly Dictionary<UnlockerMode, (GithubRelease release, DateTime fetchedAt)> _releaseCache = new();
     private readonly Dictionary<UnlockerMode, (UpdateManifest manifest, DateTime fetchedAt)> _manifestCache = new();
 
     /// <summary>BetterSteamTools publishes its version + payload hash here instead of via the releases
@@ -33,16 +31,6 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
 
     public IReadOnlyList<ModeDefinition> Modes { get; } =
     [
-        // The nightly channel of upstream OpenSteamTool, built from main into our own OST-Nightly repo.
-        // Carries native CloudRedirect support (see the add-on below).
-        new(UnlockerMode.Ost, "OpenSteamTools",
-            Description: Resources.Strings.Mode_Desc_Ost,
-            Kind: ModeKind.Zip,
-            Owner: "madoiscool", Repo: "OST-Nightly",
-            FixedTag: null,
-            PlaceFiles: ["dwmapi.dll", "xinput1_4.dll", "OpenSteamTool.dll"],
-            ZipAssetPattern: "OpenSteamTool-{version}-Release.zip"),
-
         // Our fork of OpenSteamTool. The dll/zip identifiers stay the upstream "OpenSteamTool" names.
         // They're real download and file targets inherited from the fork, and renaming them breaks
         // install. Only the mode's DisplayName is the new brand.
@@ -76,11 +64,11 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         SelectedMode is { } m ? Def(m).DisplayName : null;
 
     /// <summary>
-    /// Make sure the active OST/BST install is watching <c>config/stplug-in</c>, so luas written there
+    /// Make sure the active BST install is watching <c>config/stplug-in</c>, so luas written there
     /// hot-reload instead of needing a Steam restart.
     /// </summary>
     /// <remarks>
-    /// The app no longer tells users to restart Steam after a lua change, because OST/BST re-read any
+    /// The app no longer tells users to restart Steam after a lua change, because BST re-reads any
     /// directory listed in <c>opensteamtool.toml</c>'s <c>[lua] paths</c>. That makes this registration
     /// load-bearing rather than a nicety: previously it ran only inside <see cref="InstallAsync"/>, so a
     /// user who set their unlocker up outside this app got neither hot-reload nor restart advice.
@@ -91,7 +79,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     /// </remarks>
     public void EnsureLuaPathRegistered()
     {
-        if (SelectedMode is not (UnlockerMode.Ost or UnlockerMode.Bst)) return;
+        if (SelectedMode is not UnlockerMode.Bst) return;
         if (steam.EffectivePath is not { } root) return;
         try { EnsureOpenSteamToolLuaPath(root); } catch { /* config tweak is best-effort */ }
     }
@@ -114,23 +102,9 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
             return new ModeState(mode, ModeStatus.Unknown, active, null);
 
         // BST publishes version + payload hash in a raw-hosted manifest, no releases API call.
-        if (def.UpdateManifestUrl is not null)
-        {
-            var manifest = await FetchUpdateManifestAsync(def, forceRefresh, ct);
-            if (manifest is null) return new ModeState(mode, ModeStatus.Unknown, active, null);
-            return new ModeState(mode, ManifestStatus(manifest, root), active, manifest.Version);
-        }
-
-        // OST: recognise BOTH channels. An exact match against the nightly release means up to date;
-        // an exact match against the stable "ost-" mirror means the user is on stable OST, which is
-        // still OST, but this mode ships nightly, so offer them the move.
-        if (mode == UnlockerMode.Ost)
-        {
-            var (ostStatus, latestTag) = await OstStatusAsync(def, root, forceRefresh, ct);
-            return new ModeState(mode, ostStatus, active, latestTag);
-        }
-
-        return new ModeState(mode, ModeStatus.Unknown, active, null);
+        var manifest = await FetchUpdateManifestAsync(def, forceRefresh, ct);
+        if (manifest is null) return new ModeState(mode, ModeStatus.Unknown, active, null);
+        return new ModeState(mode, ManifestStatus(manifest, root), active, manifest.Version);
     }
 
     /// <summary>
@@ -145,62 +119,6 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         return AssetHash.OfFile(local).Equals(manifest.Sha256, StringComparison.OrdinalIgnoreCase)
             ? ModeStatus.UpToDate
             : ModeStatus.UpdateAvailable;
-    }
-
-    /// <summary>
-    /// OST status across both channels. Nightly builds differ per build in OpenSteamTool.dll, so that's
-    /// the nightly indicator; stable OST is detected via the mendy-tools "ost-" mirror's per-DLL hashes
-    /// (upstream only publishes a zip digest, not per-file ones).
-    /// </summary>
-    private async Task<(ModeStatus status, string? latestTag)> OstStatusAsync(
-        ModeDefinition def, string root, bool forceRefresh, CancellationToken ct)
-    {
-        var nightly = await FetchReleaseAsync(def, forceRefresh, ct);
-        string ostDll = Path.Combine(root, "OpenSteamTool.dll");
-
-        if (nightly is not null && File.Exists(ostDll)
-            && AssetDigest(nightly, "OpenSteamTool.dll") == AssetHash.OfFile(ostDll))
-            return (ModeStatus.UpToDate, nightly.TagName);
-
-        // Not the current nightly. Fall back to the stable mirror to tell "on stable OST" apart from
-        // "nothing installed": both end up as UpdateAvailable, but only the former is really OST.
-        var (mirrorStatus, mirrorTag) = await OstMirrorStatusAsync(root, ct);
-        string? tag = nightly?.TagName ?? mirrorTag;
-
-        if (mirrorStatus == ModeStatus.NotInstalled && !File.Exists(ostDll))
-            return (ModeStatus.NotInstalled, tag);
-        if (nightly is null && mirrorStatus == ModeStatus.Unknown)
-            return (ModeStatus.Unknown, tag);
-        return (ModeStatus.UpdateAvailable, tag);
-    }
-
-    private const string MirrorRepoOwner = "mendy-tools";
-    private const string MirrorRepo = "verynotsusdllsthataredefnotstrelated";
-
-    /// <summary>
-    /// OpenSteamTools status via the mendy-tools "ost-" mirror (real per-DLL hashes). Hash the on-disk
-    /// dwmapi.dll against the mirror: matches the LATEST ost- release (by published_at) → UpToDate;
-    /// matches an older ost- release (or files present but no match) → UpdateAvailable; absent → NotInstalled.
-    /// Returns the latest ost- tag for display.
-    /// </summary>
-    private async Task<(ModeStatus status, string? latestTag)> OstMirrorStatusAsync(string root, CancellationToken ct)
-    {
-        string dwmapi = Path.Combine(root, "dwmapi.dll");
-        if (!File.Exists(dwmapi)) return (ModeStatus.NotInstalled, null);
-
-        var releases = await FetchAllReleasesAsync(MirrorRepoOwner, MirrorRepo, null, ct);
-        if (releases is null) return (ModeStatus.Unknown, null);
-
-        var ost = releases.Where(r => r.TagName.StartsWith("ost-", StringComparison.OrdinalIgnoreCase))
-            .OrderByDescending(r => r.PublishedAt ?? DateTimeOffset.MinValue).ToList();
-        if (ost.Count == 0) return (ModeStatus.Unknown, null);
-
-        var latest = ost[0];
-        string dwmHash = AssetHash.OfFile(dwmapi);
-
-        if (AssetDigest(latest, "dwmapi.dll") == dwmHash) return (ModeStatus.UpToDate, latest.TagName);
-        // Matches an older ost- release, or is present but unrecognized → an update exists.
-        return (ModeStatus.UpdateAvailable, latest.TagName);
     }
 
     // ── Install / switch ─────────────────────────────────────────────
@@ -224,97 +142,50 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         if (root is null || !steam.IsValid)
             return ModeInstallResult.Fail(Resources.Strings.Err_SteamNotFound);
 
-        // Resolve the build to install: manifest-backed modes (BST) name their own version and payload
-        // hash; the rest use the same (cached) release the card's status was based on, so what installs
-        // matches what was shown.
-        GithubRelease? release = null;
-        UpdateManifest? manifest = null;
-        string? version;
-        if (def.UpdateManifestUrl is not null)
-        {
-            manifest = await FetchUpdateManifestAsync(def, forceRefresh: false, ct);
-            if (manifest is null)
-                return ModeInstallResult.Fail(Resources.Strings.Err_UpdateServerUnreachable);
-            version = manifest.Version;
-        }
-        else
-        {
-            release = await FetchReleaseAsync(def, forceRefresh: false, ct);
-            if (release is null)
-                return ModeInstallResult.Fail(Resources.Strings.Err_GithubUnreachable);
-            version = release.TagName;
-        }
+        // BST names its own version and payload hash in its update manifest.
+        var manifest = await FetchUpdateManifestAsync(def, forceRefresh: false, ct);
+        if (manifest is null)
+            return ModeInstallResult.Fail(Resources.Strings.Err_UpdateServerUnreachable);
 
         string staging = Path.Combine(Path.GetTempPath(), "LuaToolsGui", "mode", Guid.NewGuid().ToString("N"));
         try
         {
             Directory.CreateDirectory(staging);
 
-            // 1. Stage + verify into temp.
-            Dictionary<string, string> staged; // filename → staged path
-            string? zipDigest = null;
-            {
-                // Manifest modes build the asset URL from the reported version; release modes read it
-                // off the release. Either way we land on the same "<name>-<version>-Release.zip" shape.
-                string zipUrl, zipName;
-                string? wantedZipDigest = null;
-                if (manifest is not null)
-                {
-                    zipName = (def.ZipAssetPattern ?? "").Replace("{version}", manifest.Version);
-                    zipUrl = $"https://github.com/{def.Owner}/{def.Repo}/releases/download/{manifest.Version}/{zipName}";
-                }
-                else
-                {
-                    var asset = FindZipAsset(def, release!);
-                    if (asset is null) return ModeInstallResult.Fail(Resources.Strings.Err_ReleaseMissingDownload);
-                    zipName = asset.Name;
-                    zipUrl = asset.DownloadUrl;
-                    wantedZipDigest = AssetHash.ParseDigest(asset.Digest);
-                }
+            // 1. Stage + verify into temp. The zip URL is built from the version the manifest reports.
+            string zipName = (def.ZipAssetPattern ?? "").Replace("{version}", manifest.Version);
+            string zipUrl = $"https://github.com/{def.Owner}/{def.Repo}/releases/download/{manifest.Version}/{zipName}";
+            string zipPath = Path.Combine(staging, zipName);
+            await DownloadToFileAsync(zipUrl, zipPath, progress, ct);
+            string zipDigest = AssetHash.OfFile(zipPath);
 
-                string zipPath = Path.Combine(staging, zipName);
-                await DownloadToFileAsync(zipUrl, zipPath, progress, ct);
+            var staged = ExtractWanted(zipPath, def.PlaceFiles, staging); // filename → staged path
+            var missing = def.PlaceFiles.Where(f => !staged.ContainsKey(f)).ToList();
+            if (missing.Count > 0)
+                return ModeInstallResult.Fail(string.Format(Resources.Strings.Err_DownloadMissingFiles, string.Join(", ", missing)));
 
-                zipDigest = AssetHash.OfFile(zipPath);
-                if (wantedZipDigest is { } want && !zipDigest.Equals(want, StringComparison.OrdinalIgnoreCase))
-                    return ModeInstallResult.Fail(Resources.Strings.Err_VerifyFailed);
+            // No zip digest is published, so verify the payload file the manifest DOES vouch for, once
+            // it's out of the archive.
+            if (staged.TryGetValue(manifest.File, out string? payload)
+                && !AssetHash.OfFile(payload).Equals(manifest.Sha256, StringComparison.OrdinalIgnoreCase))
+                return ModeInstallResult.Fail(string.Format(Resources.Strings.Err_VerifyFailedFile, manifest.File));
 
-                staged = ExtractWanted(zipPath, def.PlaceFiles, staging);
-                var missing = def.PlaceFiles.Where(f => !staged.ContainsKey(f)).ToList();
-                if (missing.Count > 0)
-                    return ModeInstallResult.Fail(string.Format(Resources.Strings.Err_DownloadMissingFiles, string.Join(", ", missing)));
-
-                // Manifest modes don't publish a zip digest, so verify the payload file the manifest
-                // DOES vouch for, once it's out of the archive.
-                if (manifest is not null && staged.TryGetValue(manifest.File, out string? payload)
-                    && !AssetHash.OfFile(payload).Equals(manifest.Sha256, StringComparison.OrdinalIgnoreCase))
-                    return ModeInstallResult.Fail(string.Format(Resources.Strings.Err_VerifyFailedFile, manifest.File));
-            }
-
-            // 2. Copy verified files into the Steam root (overwrite). Locked files → Failed (Steam running).
+            // 2. Swap verified files into the Steam root. InstallLoadedDll works even while Steam has them
+            // loaded (the startup OST migration relies on that); the new ones load on the next Steam start.
             var failed = new List<string>();
             foreach (string file in def.PlaceFiles)
             {
-                try
-                {
-                    string dest = Path.Combine(root, file);
-                    File.Copy(staged[file], dest, overwrite: true);
-                    StampNow(dest);
-                }
-                catch
-                {
-                    failed.Add(file);
-                }
+                try { InstallLoadedDll(staged[file], Path.Combine(root, file)); }
+                catch { failed.Add(file); }
             }
 
-            // 3. This mode is now the active one. (No cleanup of other modes' files. Just overwrite.)
+            // 3. This mode is now the active one.
             settings.SelectedMode = mode.ToString();
 
-            // Record the installed zip digest/version for reference (the up-to-date check uses per-DLL
-            // hashes, not this). Both remaining install modes are OpenSteamTool-derived, so both want
-            // their config pointed at stplug-in.
+            // Record the installed zip digest/version for reference (the up-to-date check uses the
+            // manifest's payload hash, not this), and point BST's config at stplug-in.
             cache.OpenSteamToolsInstalledZipDigest = zipDigest;
-            cache.OpenSteamToolsInstalledVersion = version;
+            cache.OpenSteamToolsInstalledVersion = manifest.Version;
             try { EnsureOpenSteamToolLuaPath(root); } catch { /* config tweak is best-effort */ }
 
             return failed.Count > 0
@@ -338,18 +209,13 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     // ── First-run auto-detect ────────────────────────────────────────
 
     /// <summary>
-    /// One-time detection of an already-installed mode when none is selected yet. Hashes the on-disk
-    /// DLLs against published digests, in priority order:
-    ///   1. Bst: OpenSteamTool.dll vs the BST update manifest's sha256.
-    ///   2. Ost (nightly): OpenSteamTool.dll vs any madoiscool/OST-Nightly release asset.
-    ///   3. Ost (stable): dwmapi.dll AND xinput1_4.dll vs mendy-tools tag "ost-" (loose-DLL mirror;
-    ///      OST ships a zip whose API digest isn't per-DLL, so we mirror the DLLs for hash-matching).
-    ///      Still OST, just the other channel: GetStateAsync will offer the move to nightly.
+    /// One-time detection of an already-installed BST when no mode is selected yet: OpenSteamTool.dll
+    /// vs the BST update manifest's sha256.
     ///
-    /// EVERY branch requires an EXACT hash match. Do not relax this to "the file exists": SteamTools
-    /// shipped the same dwmapi.dll / xinput1_4.dll filenames, so a presence check would silently claim
-    /// ex-SteamTools users as OST. Exactly the users ModeMigration deliberately routes to onboarding.
-    /// Never auto-selects <see cref="UnlockerMode.Custom"/>; that's an explicit user choice.
+    /// Requires an EXACT hash match. Do not relax this to "the file exists": SteamTools and OST shipped
+    /// the same filenames, so a presence check would silently claim those users as BST. They get
+    /// onboarding instead. Never auto-selects <see cref="UnlockerMode.Custom"/>; that's an explicit
+    /// user choice.
     ///
     /// Persists the match as the active mode. Returns the detected mode, or null if nothing matched.
     /// </summary>
@@ -358,54 +224,36 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         string? root = steam.EffectivePath;
         if (root is null || !steam.IsValid) return null;
 
-        UnlockerMode? detected = null;
-
-        // The loader DLLs (dwmapi/xinput) are often byte-identical across builds, so the payload
-        // OpenSteamTool.dll is what actually distinguishes BST from OST-nightly.
         string ostDll = Path.Combine(root, "OpenSteamTool.dll");
-        if (File.Exists(ostDll))
-        {
-            string ostHash = AssetHash.OfFile(ostDll);
+        if (!File.Exists(ostDll)) return null;
 
-            var bstManifest = await FetchUpdateManifestAsync(Def(UnlockerMode.Bst), forceRefresh: false, ct);
-            if (bstManifest is not null
-                && bstManifest.File.Equals("OpenSteamTool.dll", StringComparison.OrdinalIgnoreCase)
-                && ostHash.Equals(bstManifest.Sha256, StringComparison.OrdinalIgnoreCase))
-                detected = UnlockerMode.Bst;
+        var bstManifest = await FetchUpdateManifestAsync(Def(UnlockerMode.Bst), forceRefresh: false, ct);
+        if (bstManifest is null
+            || !bstManifest.File.Equals("OpenSteamTool.dll", StringComparison.OrdinalIgnoreCase)
+            || !AssetHash.OfFile(ostDll).Equals(bstManifest.Sha256, StringComparison.OrdinalIgnoreCase))
+            return null;
 
-            if (detected is null)
-            {
-                var nightly = await FetchAllReleasesAsync("madoiscool", "OST-Nightly", null, ct);
-                if (nightly is not null && nightly.Any(r => AssetDigest(r, "OpenSteamTool.dll") == ostHash))
-                    detected = UnlockerMode.Ost;
-            }
-        }
+        settings.SelectedMode = UnlockerMode.Bst.ToString();
+        return UnlockerMode.Bst;
+    }
 
-        // Stable OST via the loose-DLL mirror. Both DLLs must be present and each must hash-match SOME
-        // ost- release. The two ship in SEPARATE releases, so they're matched independently.
-        if (detected is null)
-        {
-            string dwmapi = Path.Combine(root, "dwmapi.dll");
-            string xinput = Path.Combine(root, "xinput1_4.dll");
-            if (File.Exists(dwmapi) && File.Exists(xinput))
-            {
-                var mirror = await FetchAllReleasesAsync(MirrorRepoOwner, MirrorRepo, null, ct);
-                var tagged = mirror?
-                    .Where(r => r.TagName.StartsWith("ost-", StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-                if (tagged is { Count: > 0 })
-                {
-                    string dwmHash = AssetHash.OfFile(dwmapi);
-                    string xinHash = AssetHash.OfFile(xinput);
-                    if (tagged.Any(r => AssetDigest(r, "dwmapi.dll") == dwmHash)
-                        && tagged.Any(r => AssetDigest(r, "xinput1_4.dll") == xinHash))
-                        detected = UnlockerMode.Ost;
-                }
-            }
-        }
+    /// <summary>
+    /// Startup migration for users who were on the retired OpenSteamTools mode. Their stored mode was
+    /// already rewritten to Bst (<see cref="ModeMigration"/>), which set
+    /// <see cref="CacheService.OstMigrationPending"/>; this installs BST's files over the OST ones.
+    /// Works with Steam running (the new dlls load on the next Steam start). Silent; a failure is
+    /// logged and retried on the next startup.
+    /// </summary>
+    public async Task MigrateLegacyOstAsync(CancellationToken ct = default)
+    {
+        if (!cache.OstMigrationPending) return;
+        if (SelectedMode != UnlockerMode.Bst) { cache.OstMigrationPending = false; return; } // user moved on
 
-        if (detected is { } m) settings.SelectedMode = m.ToString();
-        return detected;
+        var result = await InstallAsync(UnlockerMode.Bst, progress: null, ct);
+        if (result.Success) cache.OstMigrationPending = false;
+        PluginLog.Log(result.Success
+            ? "OpenSteamTools: replaced with BetterSteamTools (loads on next Steam start)"
+            : $"OpenSteamTools: migration to BetterSteamTools failed: {result.Error}");
     }
 
     /// <summary>Digest (hex, no prefix) of a release's same-named asset, or null if absent.</summary>
@@ -415,32 +263,6 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     /// <summary>The same-named asset, or null if this release doesn't have it.</summary>
     private static GithubAsset? FindAsset(GithubRelease r, string assetName) =>
         r.Assets.FirstOrDefault(a => a.Name.Equals(assetName, StringComparison.OrdinalIgnoreCase));
-
-    /// <summary>Fetch every release for a repo (per_page=100). If <paramref name="tag"/> is set, only
-    /// that one release (wrapped in a list). Null on failure/offline.</summary>
-    private async Task<List<GithubRelease>?> FetchAllReleasesAsync(string owner, string repo, string? tag, CancellationToken ct)
-    {
-        string url = tag is not null
-            ? $"https://api.github.com/repos/{owner}/{repo}/releases/tags/{tag}"
-            : $"https://api.github.com/repos/{owner}/{repo}/releases?per_page=100";
-        try
-        {
-            // Routed via GithubProxy: direct, then mirrors (for blocked/throttled regions).
-            using var res = await gh.SendAsync(url, ct);
-            if (res is null || !res.IsSuccessStatusCode) return null;
-            string body = await res.Content.ReadAsStringAsync(ct);
-            if (tag is not null)
-            {
-                var one = JsonSerializer.Deserialize<GithubRelease>(body, JsonOpts);
-                return one is null ? null : [one];
-            }
-            return JsonSerializer.Deserialize<List<GithubRelease>>(body, JsonOpts);
-        }
-        catch
-        {
-            return null;
-        }
-    }
 
     // ── OpenSteamTool config ─────────────────────────────────────────
 
@@ -540,10 +362,10 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         return !t.StartsWith('#') && Regex.IsMatch(t, @"^\[[^\[].*\]");
     }
 
-    // ── CloudRedirect add-on (a feature of the OpenSteamTool Nightly build) ──────────
+    // ── CloudRedirect add-on (a feature of the BST build) ──────────
     // Not a mutually-exclusive mode: it drops cloud_redirect.dll into the Steam root and toggles
     // [cloud] enabled in opensteamtool.toml (parallel to how BST install writes [lua] paths). Only
-    // meaningful when the Nightly BST mode is active.
+    // meaningful when BST is active.
 
     private const string CloudRedirectDll = "cloud_redirect.dll";
     private (GithubRelease release, DateTime fetchedAt)? _crReleaseCache;
@@ -783,32 +605,6 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
 
     // ── Helpers ──────────────────────────────────────────────────────
 
-    private async Task<GithubRelease?> FetchReleaseAsync(ModeDefinition def, bool forceRefresh, CancellationToken ct)
-    {
-        // Serve from cache within the TTL unless a forced refresh is requested.
-        if (!forceRefresh
-            && _releaseCache.TryGetValue(def.Mode, out var cached)
-            && DateTime.UtcNow - cached.fetchedAt < CacheTtl)
-            return cached.release;
-
-        string url = def.FixedTag is not null
-            ? $"https://api.github.com/repos/{def.Owner}/{def.Repo}/releases/tags/{def.FixedTag}"
-            : $"https://api.github.com/repos/{def.Owner}/{def.Repo}/releases/latest";
-        try
-        {
-            // Routed via GithubProxy: direct, then mirrors (for blocked/throttled regions).
-            using var res = await gh.SendAsync(url, ct);
-            if (res is null || !res.IsSuccessStatusCode) return null;
-            var release = JsonSerializer.Deserialize<GithubRelease>(await res.Content.ReadAsStringAsync(ct), JsonOpts);
-            if (release is not null) _releaseCache[def.Mode] = (release, DateTime.UtcNow);
-            return release;
-        }
-        catch
-        {
-            return null; // offline / rate-limited / parse error → caller maps to Unknown
-        }
-    }
-
     /// <summary>
     /// Fetch a mode's <c>latest.toml</c> update manifest. Version + payload filename + sha256.
     ///
@@ -871,19 +667,6 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         // `path` is repo-relative ("opensteamtool/v1.0.0/OpenSteamTool.dll"); only the filename matters
         // to us, since that's what gets compared in the Steam root.
         return new UpdateManifest(version, Path.GetFileName(path), sha.ToLowerInvariant());
-    }
-
-    /// <summary>Find the small Release zip (matches the pattern, excludes any Debug build).</summary>
-    private static GithubAsset? FindZipAsset(ModeDefinition def, GithubRelease release)
-    {
-        string wanted = (def.ZipAssetPattern ?? "").Replace("{version}", release.TagName);
-        return release.Assets.FirstOrDefault(a =>
-                   a.Name.Equals(wanted, StringComparison.OrdinalIgnoreCase) &&
-                   !a.Name.Contains("Debug", StringComparison.OrdinalIgnoreCase))
-               ?? release.Assets.FirstOrDefault(a =>
-                   a.Name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) &&
-                   a.Name.Contains("Release", StringComparison.OrdinalIgnoreCase) &&
-                   !a.Name.Contains("Debug", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>Extract just the wanted files from a zip into <paramref name="destDir"/> (flattened).</summary>

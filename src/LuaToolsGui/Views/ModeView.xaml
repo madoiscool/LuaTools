@@ -120,30 +120,7 @@
                                                         Text="{x:Static res:Strings.Mode_Recommended}" />
                                                 </StackPanel>
                                             </Border>
-                                            <!-- Nightly: amber "Experimental" badge. -->
-                                            <Border
-                                                Margin="6,0,0,0"
-                                                Padding="7,2"
-                                                VerticalAlignment="Center"
-                                                Background="#20f59e0b"
-                                                CornerRadius="4"
-                                                Visibility="{Binding IsExperimental, Converter={StaticResource BoolToVis}}">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <ui:SymbolIcon
-                                                        VerticalAlignment="Center"
-                                                        FontSize="10"
-                                                        Foreground="#fbbf24"
-                                                        Symbol="Warning24" />
-                                                    <TextBlock
-                                                        Margin="4,0,0,0"
-                                                        VerticalAlignment="Center"
-                                                        FontSize="10.5"
-                                                        FontWeight="SemiBold"
-                                                        Foreground="#fbbf24"
-                                                        Text="{x:Static res:Strings.Mode_Experimental}" />
-                                                </StackPanel>
-                                            </Border>
-                                            <!-- Nightly: purple "CloudRedirect Support" badge. -->
+                                            <!-- BST: purple "CloudRedirect Support" badge. -->
                                             <Border
                                                 Margin="6,0,0,0"
                                                 Padding="7,2"
@@ -208,8 +185,8 @@
                 <!-- Divider between the scrolling mode cards and the docked add-on. -->
                 <Border Height="1" Margin="0,0,0,14" Background="#1FFFFFFF" />
 
-                <!-- CloudRedirect add-on: a feature of the Nightly BST build. Locked (dimmed, buttons
-                      disabled) unless BetterSteamTools Nightly is the active mode. -->
+                <!-- CloudRedirect add-on: a feature of the BST build. Locked (dimmed, buttons
+                      disabled) unless BetterSteamTools is the active mode. -->
                 <Border
                     Margin="0,0,0,0"
                     Padding="18"

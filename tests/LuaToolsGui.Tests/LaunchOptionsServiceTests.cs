@@ -210,6 +210,40 @@ public class LaunchOptionsServiceTests : IDisposable
     }
 
     [Fact]
+    public void RestoreAll_PutsBackEverySnapshotAndForgetsTheMods()
+    {
+        var state = _service.Read(AppId)!;
+        var desired = new List<LaunchOption>
+        {
+            new() { Index = "0", Executable = "Replaced.exe", Type = "default", OsList = "windows" },
+        };
+        _service.Stage(AppId, state.ChangeNumber, state.Current, desired);
+        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired }, false);
+
+        var result = _service.RestoreAll(restartSteam: false);
+
+        Assert.True(result.Ok);
+        var after = _service.Read(AppId)!;
+        Assert.Equal(["Game.exe", "nw"], after.Current.Select(o => o.Executable));
+        Assert.False(after.IsModded);
+        Assert.True(_store.IsEmpty);
+    }
+
+    /// <summary>The snapshots are the only copy of the originals, so a failed write must keep them.</summary>
+    [Fact]
+    public void RestoreAll_WhenTheWriteFails_KeepsTheSnapshots()
+    {
+        var state = _service.Read(AppId)!;
+        _service.Stage(AppId, state.ChangeNumber, state.Current, [state.Current[0]]);
+        File.Delete(_appInfo);
+
+        var result = _service.RestoreAll(restartSteam: false);
+
+        Assert.False(result.Ok);
+        Assert.False(_store.IsEmpty);
+    }
+
+    [Fact]
     public void Apply_BacksUpAppInfoFirst()
     {
         var state = _service.Read(AppId)!;

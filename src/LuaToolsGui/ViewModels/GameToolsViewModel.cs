@@ -5,6 +5,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LuaToolsGui.Services;
+using LuaToolsGui.Services.AppInfo;
 using LuaToolsGui.Services.GameData;
 
 namespace LuaToolsGui.ViewModels;
@@ -141,7 +142,7 @@ public partial class GameToolsViewModel : ObservableObject
     private int? _originalMinutes;
 
     public GameToolsViewModel(SteamService steam, SteamAppListCache appList, GameStatsService stats, PlaytimeService playtime,
-        AchievementIconCache icons, ToastService toast, LaunchOptionsViewModel launch)
+        AchievementIconCache icons, ToastService toast, LaunchModStore launchMods)
     {
         _steam = steam;
         _appList = appList;
@@ -149,9 +150,7 @@ public partial class GameToolsViewModel : ObservableObject
         _playtime = playtime;
         _icons = icons;
         _toast = toast;
-        Launch = launch;
-        // In a tab there's no window to close: Save/Cancel just bring the editor back to what Steam has.
-        Launch.CloseWith = saved => { if (ActiveGame is { } g) _ = Launch.LoadAsync(g.AppId, g.Name); };
+        _launchMods = launchMods;
 
         // Sections per achievement set, and the search. The ListBox shows the default view, so grouping and
         // filtering it here applies to the list; a set the search empties drops out along with its header.
@@ -160,8 +159,43 @@ public partial class GameToolsViewModel : ObservableObject
         view.Filter = o => o is AchievementRowViewModel r && r.Matches(AchievementSearchText);
     }
 
-    /// <summary>The shared launch-option editor, also used by the dialog Manage opens.</summary>
-    public LaunchOptionsViewModel Launch { get; }
+    // ── Launch options: an overview here; editing happens in the popup Manage also opens ──
+    private readonly LaunchModStore _launchMods;
+
+    /// <summary>Set by the host: open the launch-option editor for one game. Modal, so it has closed by
+    /// the time this returns.</summary>
+    public Action<long, string>? OpenLaunchOptions { get; set; }
+
+    /// <summary>Set by the host: open the list of every game's changed launch options. Modal.</summary>
+    public Action? OpenAllLaunchOverrides { get; set; }
+
+    /// <summary>The active game's launch options as the user changed them; empty if they never did.</summary>
+    public ObservableCollection<LaunchEntryViewModel> LaunchOverrides { get; } = [];
+
+    [ObservableProperty] private bool _hasLaunchOverrides;
+
+    private void RefreshLaunchOverrides()
+    {
+        LaunchOverrides.Clear();
+        if (ActiveGame is { } game && _launchMods.Get((int)game.AppId) is { } mod)
+            foreach (var option in mod.Desired) LaunchOverrides.Add(new LaunchEntryViewModel(option));
+        HasLaunchOverrides = LaunchOverrides.Count > 0;
+    }
+
+    [RelayCommand]
+    private void EditLaunchOptions()
+    {
+        if (ActiveGame is not { } game) return;
+        OpenLaunchOptions?.Invoke(game.AppId, game.Name);
+        RefreshLaunchOverrides();
+    }
+
+    [RelayCommand]
+    private void ShowAllLaunchOverrides()
+    {
+        OpenAllLaunchOverrides?.Invoke();
+        RefreshLaunchOverrides(); // its Edit buttons may have changed this game too
+    }
 
     /// <summary>The game being edited, set by the page. The page's game list holds new objects after every
     /// rescan, so revisiting or refreshing the page re-reads the game here too: a list Steam downloaded in the
@@ -247,6 +281,7 @@ public partial class GameToolsViewModel : ObservableObject
         if (ActiveGame != game) return; // the user moved on while this loaded
 
         ShowStats(snap);
+        RefreshLaunchOverrides();
 
         // Steam has never fetched this game's achievement list. With Steam open, get it to — exactly what
         // SAM does — rather than sending the user off to launch the game. Once per game per session.
@@ -265,8 +300,6 @@ public partial class GameToolsViewModel : ObservableObject
         OnPropertyChanged(nameof(PlaytimeDirty));
         OnPropertyChanged(nameof(PlaytimeRestartNote));
         SavePlaytimeCommand.NotifyCanExecuteChanged();
-
-        _ = Launch.LoadAsync(game.AppId, game.Name);
     }
 
     private void ShowStats(GameStatsSnapshot snap)
@@ -358,6 +391,9 @@ public partial class GameToolsViewModel : ObservableObject
         OnPropertyChanged(nameof(StatsRestartNote));
         SaveStatsCommand.NotifyCanExecuteChanged();
         RevertStatsCommand.NotifyCanExecuteChanged();
+        // CanBulk depends on whether the list has rows, which only changes when ShowStats rebuilds it.
+        UnlockAllCommand.NotifyCanExecuteChanged();
+        LockAllCommand.NotifyCanExecuteChanged();
     }
 
     // ── Achievements / stats commands ────────────────────────────────

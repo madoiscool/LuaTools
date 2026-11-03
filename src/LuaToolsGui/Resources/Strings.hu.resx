@@ -120,7 +120,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>A frissítés kész</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>A(z) {0} verzió letöltődött. Indítsd újra a frissítés befejezéséhez, vagy a LuaTools bezárásakor települ.</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Ez a build nem tudja frissíteni önmagát. A frissítésekhez telepítsd a LuaTools-t a lua.tools oldalról.</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>Játékeszközök</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Eszközök</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>Válassz bal oldalt egy játékot a tárolói, eredményei, statisztikái, indítási beállításai és játékideje kezeléséhez.</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Eredmények</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statisztikák</value></data>
@@ -191,14 +191,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Az OpenSteamTools nyílt forráskódú forkja, amelyet a LuaTools csapata aktívan karbantart. Javításokkal és új funkciókkal!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Kezelés</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>A CloudRedirect letöltése vagy indítása nem sikerült.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>A OpenSteamTools éjszakai buildje a legújabb forrásból. A legfrissebb javítások, de kevésbé lehet stabil.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Innentől a tiéd a pálya</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Használd a saját feloldó megoldásodat, nem nyúlunk hozzá</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Saját feloldó</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>KÍSÉRLETI</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT TÁMOGATÁS</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Visszahozza a natív Steam Cloud támogatást külső tárhelyszolgáltatókon keresztül, mint a Google Drive / OneDrive / Cloudflare R2 és mások. Jelenleg csak a OpenSteamTools / BetterSteamTools móddal kompatibilis. Ne feledd bekapcsolás után a "Kezelés" gombra kattintva beállítani, majd indítsd újra a Steamet!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Válaszd a OpenSteamTools / BetterSteamTools módot a CloudRedirect használatához.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Visszahozza a natív Steam Cloud támogatást külső tárhelyszolgáltatókon keresztül, mint a Google Drive / OneDrive / Cloudflare R2 és mások. Jelenleg csak a BetterSteamTools móddal kompatibilis. Ne feledd bekapcsolás után a "Kezelés" gombra kattintva beállítani, majd indítsd újra a Steamet!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Válaszd a BetterSteamTools módot a CloudRedirect használatához.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Bekapcsolás</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Kikapcsolás</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Bekapcsolva.</value></data>
@@ -532,14 +530,19 @@ Ez törli a .lua fájlokat a Steam\config\stplug-in mappából.</value></data>
   <data name="Launch_Drift_Title" xml:space="preserve"><value>Az indítási beállítások visszaálltak</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>A Steam felülírta az indítási beállításaidat {0} játéknál. Az ismételt alkalmazás bezárja és újra megnyitja a Steamet.</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>Alkalmazás újra</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>Szerkesztés</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>Összes módosítás</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>Ennek a játéknak az indítási beállításai nem változtak.</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Még egyetlen játék indítási beállításait sem módosítottad.</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>Összes visszaállítása</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Visszaállítod az összes indítási beállítást?</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Ez mind a(z) {0} játéknál visszaállítja a Steam eredeti indítási beállításait, és elveti az összes módosításodat. A Steam bezárul, majd újraindul. Folytatod?</value></data>
   <data name="Err_SteamNotFound" xml:space="preserve"><value>A Steam helye nem található. Állítsd be a Beállításokban.</value></data>
   <data name="Err_GithubUnreachable" xml:space="preserve"><value>Nem sikerült elérni a GitHubot. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Nem sikerült elérni a frissítési kiszolgálót. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>Megszakítva.</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>A felhasználó megszakította</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>A kiadásból hiányzik a várt letöltés.</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>A kiadásból hiányzik: {0}.</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>A letöltés nem ment át az ellenőrzésen (sha256 eltérés).</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} nem ment át az ellenőrzésen (sha256 eltérés).</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>A letöltésből hiányzik: {0}.</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>Nem sikerült {0} fájlt írni. Zárd be a Steamet, és próbáld újra.</value></data>

@@ -17,6 +17,7 @@ public class ModeMigrationTests
     // they picked, and BST is what they should keep having.
     [InlineData("OpenSteamTools")]
     [InlineData("OpenSteamToolsNightly")]
+    [InlineData("Ost")] // OST-Nightly, retired when upstream OST died; BST is its maintained fork
     public void BetterSteamToolsBrandedModes_BecomeBst_WithoutReonboarding(string stored)
     {
         var (mode, reset) = ModeMigration.Migrate(stored);
@@ -39,7 +40,6 @@ public class ModeMigrationTests
     // ── Current values are left alone ────────────────────────────────
 
     [Theory]
-    [InlineData(UnlockerMode.Ost)]
     [InlineData(UnlockerMode.Bst)]
     [InlineData(UnlockerMode.Custom)]
     public void CurrentModes_AreUntouched(UnlockerMode mode)
@@ -53,13 +53,14 @@ public class ModeMigrationTests
     /// <summary>
     /// The property the enum naming exists to guarantee. If a legacy string ever parsed as a current
     /// member, this migration could not tell "written by an old build" from "written by this build",
-    /// and a user on Ost would be silently dragged to Bst on every launch.
+    /// and a current user could be silently dragged to another mode on every launch.
     /// </summary>
     [Theory]
     [InlineData("SteamTools")]
     [InlineData("OpenSteamTools")]
     [InlineData("OpenSteamToolsNightly")]
     [InlineData("CloudRedirect")]
+    [InlineData("Ost")]
     public void NoLegacyValueParsesAsACurrentMode(string legacy) =>
         Assert.False(Enum.TryParse<UnlockerMode>(legacy, out _));
 
@@ -107,11 +108,11 @@ public class ModeMigrationTests
         Assert.True(reset);
     }
 
-    /// <summary>Parsing is case-sensitive on purpose. "ost" is not a value we ever write.</summary>
+    /// <summary>Parsing is case-sensitive on purpose. "bst" is not a value we ever write.</summary>
     [Fact]
     public void LowercaseVariants_AreTreatedAsUnknown()
     {
-        var (mode, reset) = ModeMigration.Migrate("ost");
+        var (mode, reset) = ModeMigration.Migrate("bst");
 
         Assert.Null(mode);
         Assert.True(reset);

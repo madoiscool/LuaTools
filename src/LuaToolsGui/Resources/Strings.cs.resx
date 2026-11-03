@@ -120,7 +120,7 @@
   <data name="Settings_Update_ReadyTitle" xml:space="preserve"><value>Aktualizace je připravena</value></data>
   <data name="Settings_Update_Ready" xml:space="preserve"><value>Verze {0} je stažena. Restartujte pro dokončení aktualizace, nebo se nainstaluje po zavření LuaTools.</value></data>
   <data name="Settings_Update_DevBuild" xml:space="preserve"><value>Toto sestavení se nemůže samo aktualizovat. Pro aktualizace nainstalujte LuaTools z lua.tools.</value></data>
-  <data name="Nav_GameTools" xml:space="preserve"><value>Herní nástroje</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>Nástroje</value></data>
   <data name="GameTools_PickGame" xml:space="preserve"><value>Vyberte vlevo hru a spravujte její depoty, úspěchy, statistiky, možnosti spuštění a herní čas.</value></data>
   <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Úspěchy</value></data>
   <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiky</value></data>
@@ -191,14 +191,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Open source fork OpenSteamTools, který aktivně udržuje tým LuaTools. Přináší opravy a nové funkce!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Spravovat</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Nepodařilo se stáhnout ani spustit CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Noční sestavení OpenSteamTools z nejnovějšího zdroje. Nejnovější opravy, ale může být méně stabilní.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Teď je to na tobě</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Použij vlastní řešení odemykání, my do něj sahat nebudeme</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Vlastní odemykač</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTÁLNÍ</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>PODPORA CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Vrací nativní podporu Steam Cloud přes poskytovatele úložišť třetích stran, jako jsou Google Drive / OneDrive / Cloudflare R2 a další. Zatím kompatibilní pouze s OpenSteamTools / BetterSteamTools. Nezapomeňte jej po zapnutí nastavit kliknutím na "Spravovat" a poté restartujte Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Vyberte OpenSteamTools / BetterSteamTools, abyste mohli použít CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Vrací nativní podporu Steam Cloud přes poskytovatele úložišť třetích stran, jako jsou Google Drive / OneDrive / Cloudflare R2 a další. Zatím kompatibilní pouze s BetterSteamTools. Nezapomeňte jej po zapnutí nastavit kliknutím na "Spravovat" a poté restartujte Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Vyberte BetterSteamTools, abyste mohli použít CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Zapnout</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Vypnout</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Zapnuto.</value></data>
@@ -532,14 +530,19 @@ Tím se smažou soubory .lua ze Steam\config\stplug-in.</value></data>
   <data name="Launch_Drift_Title" xml:space="preserve"><value>Možnosti spuštění byly resetovány</value></data>
   <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam přepsal vaše možnosti spuštění u {0} her. Opětovné použití zavře a znovu otevře Steam.</value></data>
   <data name="Launch_Drift_Action" xml:space="preserve"><value>Použít znovu</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>Upravit</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>Všechny změny</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>Možnosti spuštění této hry nebyly změněny.</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Zatím žádná hra nemá změněné možnosti spuštění.</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>Obnovit vše</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Obnovit všechny možnosti spuštění?</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>U všech her ({0}) se vrátí původní možnosti spuštění ze Steamu a všechny tvé změny budou zapomenuty. Steam se zavře a znovu otevře. Pokračovat?</value></data>
   <data name="Err_SteamNotFound" xml:space="preserve"><value>Umístění Steamu nenalezeno. Nastav ho v Nastavení.</value></data>
   <data name="Err_GithubUnreachable" xml:space="preserve"><value>Nepodařilo se spojit s GitHubem. Zkontroluj připojení a zkus to znovu.</value></data>
   <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Nepodařilo se spojit s aktualizačním serverem. Zkontroluj připojení a zkus to znovu.</value></data>
   <data name="Err_Cancelled" xml:space="preserve"><value>Zrušeno.</value></data>
   <data name="Err_CancelledByUser" xml:space="preserve"><value>Zrušeno uživatelem</value></data>
-  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>V releasu chybí očekávaný soubor ke stažení.</value></data>
   <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>V releasu chybí {0}.</value></data>
-  <data name="Err_VerifyFailed" xml:space="preserve"><value>Stažený soubor neprošel ověřením (nesouhlasí sha256).</value></data>
   <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} neprošel ověřením (nesouhlasí sha256).</value></data>
   <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Ve stažených souborech chybí: {0}.</value></data>
   <data name="Err_WriteFailedCount" xml:space="preserve"><value>Nepodařilo se zapsat {0} soubor(ů). Zavři Steam a zkus to znovu.</value></data>

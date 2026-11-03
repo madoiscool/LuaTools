@@ -10,10 +10,11 @@ namespace LuaToolsGui.Services;
 /// CloudRedirect CLI fix. The two BetterSteamTools-branded ones become <see cref="UnlockerMode.Bst"/>.
 /// That's the name those users chose and it's still the name of what they get. SteamTools and
 /// CloudRedirect are gone with no successor, so those users are reset to "no mode" and re-onboarded.
+/// Later, "Ost" (the OST-Nightly mode) was retired too when upstream OST died; it also becomes Bst.
 ///
 /// <para><b>Why this is safe to run on every launch.</b> None of the legacy strings parse as a current
 /// enum member, so "unparseable" is an exact synonym for "written by an older build". A user already
-/// on Ost/Bst/Custom parses fine and is left completely alone, which is why no persisted
+/// on Bst/Custom parses fine and is left completely alone, which is why no persisted
 /// has-migrated marker is needed. This property is the entire reason the enum members are named
 /// Ost/Bst/Custom: had <c>OpenSteamTools</c> been reused for the nightly channel, every legacy
 /// stable-OST user would have silently parsed into the wrong mode, and the migration would have had
@@ -50,6 +51,10 @@ public static class ModeMigration
         {
             // Both were branded "BetterSteamTools" in the UI, so BST is what these users think they run.
             "OpenSteamTools" or "OpenSteamToolsNightly" => (UnlockerMode.Bst.ToString(), false),
+
+            // OST-Nightly, retired when upstream OST died. BST is its maintained fork; App sets
+            // CacheService.OstMigrationPending so UnlockerService.MigrateLegacyOstAsync swaps the files.
+            "Ost" => (UnlockerMode.Bst.ToString(), false),
 
             // SteamTools and the CloudRedirect fix are retired with nothing to map onto. Clear the mode
             // and send them back through onboarding to choose deliberately. Anything else unrecognised

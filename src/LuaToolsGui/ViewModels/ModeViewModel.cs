@@ -31,15 +31,12 @@ public partial class ModeCardViewModel(UnlockerMode mode, string title, string d
     /// <summary>Our own fork is the steer-here option.</summary>
     public bool IsRecommended => Mode == UnlockerMode.Bst;
 
-    /// <summary>OST is the nightly channel, so it carries the amber warning.</summary>
-    public bool IsExperimental => Mode == UnlockerMode.Ost;
-
-    /// <summary>Both OpenSteamTool-derived builds carry native CloudRedirect support.</summary>
-    public bool SupportsCloudRedirect => Mode is UnlockerMode.Ost or UnlockerMode.Bst;
+    /// <summary>BST carries native CloudRedirect support.</summary>
+    public bool SupportsCloudRedirect => Mode == UnlockerMode.Bst;
 }
 
 /// <summary>
-/// "Mode" page: OpenSteamTools / BetterSteamTools / Custom. Mutually exclusive, one active at a time.
+/// "Mode" page: BetterSteamTools / Custom. Mutually exclusive, one active at a time.
 /// Checks status on page open; each card installs/switches after a Steam-shutdown confirmation, then
 /// relaunches Steam so the new mode takes effect.
 /// </summary>
@@ -103,7 +100,7 @@ public partial class ModeViewModel : ObservableObject
         }
     }
 
-    // ── CloudRedirect add-on (bottom panel; usable when either OST or BST is active) ───
+    // ── CloudRedirect add-on (bottom panel; usable when BST is active) ───
     private const string CloudRedirectTitle = "CloudRedirect"; // product name, not localized
 
     [ObservableProperty]
@@ -112,7 +109,7 @@ public partial class ModeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(CanUseCloudRedirect))]
     private bool _cloudRedirectUnlocked;
 
-    /// <summary>Buttons on the add-on panel are usable only when unlocked (Nightly active) and idle.</summary>
+    /// <summary>Buttons on the add-on panel are usable only when unlocked (BST active) and idle.</summary>
     public bool CanUseCloudRedirect => CloudRedirectUnlocked && !IsBusy;
 
     [ObservableProperty]
@@ -135,10 +132,10 @@ public partial class ModeViewModel : ObservableObject
     public bool ShowCloudRedirectManage => CloudRedirectUnlocked && CloudRedirectEnabled;
 
     /// <summary>Refresh the add-on panel state. Reads dll/toml from disk (cheap); checks GitHub for an
-    /// update only when unlocked (Nightly active), respecting forceRefresh.</summary>
+    /// update only when unlocked (BST active), respecting forceRefresh.</summary>
     private async Task RefreshCloudRedirectAsync(bool forceRefresh)
     {
-        CloudRedirectUnlocked = _unlocker.SelectedMode is UnlockerMode.Ost or UnlockerMode.Bst;
+        CloudRedirectUnlocked = _unlocker.SelectedMode == UnlockerMode.Bst;
         var s = await _unlocker.GetCloudRedirectStateAsync(checkUpdate: CloudRedirectUnlocked, forceRefresh);
         CloudRedirectInstalled = s.Installed;
         CloudRedirectEnabled = s.Enabled;
@@ -287,7 +284,7 @@ public partial class ModeViewModel : ObservableObject
             }
         }
 
-        // Bottom CloudRedirect add-on panel (locked unless Nightly BST is the active mode).
+        // Bottom CloudRedirect add-on panel (locked unless BST is the active mode).
         await RefreshCloudRedirectAsync(forceRefresh);
     }
 

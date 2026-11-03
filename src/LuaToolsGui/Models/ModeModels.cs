@@ -11,11 +11,10 @@ namespace LuaToolsGui.Models;
 /// "CloudRedirect") parses into this enum. That is what makes <see cref="Services.ModeMigration"/>
 /// inherently one-shot. An unparseable value is by definition pre-migration, so no marker flag is
 /// needed. Reusing "OpenSteamTools" here would have silently reinterpreted every old stable-OST
-/// user as being on the nightly channel.
+/// user as being on the nightly channel. "Ost" (the retired OST-Nightly mode) is legacy the same way.
 /// </summary>
 public enum UnlockerMode
 {
-    Ost,     // OpenSteamTools: the nightly channel (madoiscool/OST-Nightly)
     Bst,     // BetterSteamTools: the fork (madoiscool/BetterSteamTools)
     Custom,  // the user manages their own unlocker; the app places nothing
 }

@@ -119,6 +119,20 @@ public class LaunchOptionsService
     }
 
     /// <summary>
+    /// Put every edited app back to its pre-edit snapshot in one write (one Steam restart), then forget
+    /// the edits. They're only forgotten once the write succeeded: a failed restore must leave the
+    /// snapshots, or the originals would be lost for good.
+    /// </summary>
+    public ApplyResult RestoreAll(bool restartSteam = true)
+    {
+        var mods = _store.All;
+        var result = Apply(mods.ToDictionary(m => m.AppId, m => (IReadOnlyList<LaunchOption>)m.Original), restartSteam);
+        if (result.Ok)
+            foreach (var mod in mods) _store.Remove(mod.AppId);
+        return result;
+    }
+
+    /// <summary>
     /// Write every staged edit into appinfo.vdf.
     ///
     /// <para>
