@@ -1,7 +1,7 @@
 name: Release
 
 # Actions tab -> Release -> Run workflow -> type the version (e.g. 1.4.0).
-# Runs the tests, builds with build-release.ps1, uploads the Velopack release as a DRAFT v<version>
+# Runs the tests, publishes + packs (as build-release.ps1 does locally), uploads the Velopack release as a DRAFT v<version>
 # with placeholder notes. Write the notes on GitHub, then hit Publish: that creates the tag on the
 # commit you ran it from, and only then do users get the update.
 on:
@@ -45,9 +45,19 @@ jobs:
       - name: Test
         run: dotnet test LuaToolsGui.sln -c Release
 
+      # Same publish + pack as the local (gitignored) build-release.ps1. -p:Version keeps the exe's
+      # version in step with the package. obj/bin must go first: Test just built them at the csproj
+      # version, and satellite (translation) DLLs left at that version crash the app on startup.
       - name: Build
         shell: pwsh
-        run: ./build-release.ps1 -Version $env:RELEASE_VERSION.TrimStart('v')
+        run: |
+          $v = $env:RELEASE_VERSION.TrimStart('v')
+          Remove-Item src/LuaToolsGui/obj, src/LuaToolsGui/bin -Recurse -Force -ErrorAction SilentlyContinue
+          dotnet publish src/LuaToolsGui/LuaToolsGui.csproj -c Release -o publish -p:Version=$v
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed ($LASTEXITCODE)" }
+          vpk pack --packId LuaTools --packVersion $v --packDir publish --mainExe LuaTools.exe `
+            --framework net8-x64-desktop --icon src/LuaToolsGui/icon.ico
+          if ($LASTEXITCODE -ne 0) { throw "vpk pack failed ($LASTEXITCODE)" }
 
       - name: Upload
         shell: pwsh
