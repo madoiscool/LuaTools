@@ -18,7 +18,9 @@ jobs:
   release:
     runs-on: windows-latest
     env:
-      VERSION: ${{ inputs.version }}
+      # NOT "VERSION": MSBuild reads env vars as properties, so VERSION=v1.3.4 became the test
+      # project's package version and broke its restore (MSB4181, no other error).
+      RELEASE_VERSION: ${{ inputs.version }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -31,8 +33,8 @@ jobs:
             8.0.x
             10.0.x
 
-      # The runner image also ships newer SDKs (11.x), whose restore fails on the test project.
-      # No global.json in the repo, so pin the SDK just for this run.
+      # Build with the same SDK major as local dev (the runner image defaults to a newer one).
+      # No global.json in the repo, so pin it just for this run.
       - name: Pin SDK
         run: dotnet new globaljson --sdk-version ${{ steps.dotnet.outputs.dotnet-version }} --roll-forward latestPatch
 
@@ -45,16 +47,16 @@ jobs:
 
       - name: Build
         shell: pwsh
-        run: ./build-release.ps1 -Version $env:VERSION.TrimStart('v')
+        run: ./build-release.ps1 -Version $env:RELEASE_VERSION.TrimStart('v')
 
       - name: Upload
         shell: pwsh
         run: |
-          $v = $env:VERSION.TrimStart('v')
+          $v = $env:RELEASE_VERSION.TrimStart('v')
           vpk upload github --outputDir Releases --repoUrl "https://github.com/${{ github.repository }}" `
             --token $env:GH_TOKEN --tag "v$v" --releaseName "v$v" --targetCommitish "${{ github.sha }}"
           if ($LASTEXITCODE -ne 0) { throw "vpk upload failed ($LASTEXITCODE)" }
 
       - name: Placeholder notes
         shell: bash
-        run: gh release edit "v${VERSION#v}" --notes "Release notes loading 👀"
+        run: gh release edit "v${RELEASE_VERSION#v}" --notes "Release notes loading 👀"
