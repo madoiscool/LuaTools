@@ -1,0 +1,51 @@
+name: Release
+
+# Actions tab -> Release -> Run workflow -> type the version (e.g. 1.4.0).
+# Runs the tests, builds with build-release.ps1, uploads the Velopack release as a DRAFT v<version>
+# with placeholder notes. Write the notes on GitHub, then hit Publish: that creates the tag on the
+# commit you ran it from, and only then do users get the update.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, e.g. 1.4.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Keep in step with the Velopack PackageReference in LuaToolsGui.csproj.
+      - name: Install vpk
+        run: dotnet tool install -g vpk --version 1.2.0
+
+      - name: Test
+        run: dotnet test LuaToolsGui.sln -c Release
+
+      - name: Build
+        shell: pwsh
+        run: ./build-release.ps1 -Version $env:VERSION.TrimStart('v')
+
+      - name: Upload
+        shell: pwsh
+        run: |
+          $v = $env:VERSION.TrimStart('v')
+          vpk upload github --outputDir Releases --repoUrl "https://github.com/${{ github.repository }}" `
+            --token $env:GH_TOKEN --tag "v$v" --releaseName "v$v" --targetCommitish "${{ github.sha }}"
+          if ($LASTEXITCODE -ne 0) { throw "vpk upload failed ($LASTEXITCODE)" }
+
+      - name: Placeholder notes
+        shell: bash
+        run: gh release edit "v${VERSION#v}" --notes "Release notes loading 👀"
