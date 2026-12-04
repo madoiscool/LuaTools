@@ -653,4 +653,16 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} telah berubah sejak fix ini diterapkan, jadi memulihkannya akan menimpa perubahan tersebut. Jika Anda menerapkan fix lain di atasnya, kembalikan yang itu dulu. {1} berkas terpengaruh.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Perbaikan dikembalikan sebagian</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} berkas tidak dapat dipulihkan. Tutup game lalu coba lagi.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Simpanan cloud yang di-host untuk Supporter LuaTools. Menyimpan kunci akan mengalihkan CloudRedirect ke LuaCloud; mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Tempel kunci LuaCloud kamu (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Simpan kunci</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Ambil kunci saya</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Kelola di lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect belum menggunakan LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect sedang menggunakan LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Itu bukan kunci LuaCloud. Salin dari lua.tools/cloud; kuncinya diawali lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Masuk ke LuaTools dulu, atau tempel kunci dari lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud sudah disiapkan. Mulai ulang Steam untuk mulai menyinkronkan.</value></data>
 </root>

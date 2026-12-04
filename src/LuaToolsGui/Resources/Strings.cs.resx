@@ -653,4 +653,16 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Soubor {0} se od použití této opravy změnil, takže obnovení by tyto změny přepsalo. Pokud jste navrch použili jinou opravu, vraťte nejprve ji. Dotčeno {1} souborů.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Oprava vrácena zpět částečně</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} soubor(ů) se nepodařilo obnovit. Zavřete hru a zkuste to znovu.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hostované cloudové uložené pozice pro Supportery LuaTools. Uložením klíče se CloudRedirect přepne na LuaCloud; pro použití restartuj Steam.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Vlož svůj klíč LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Uložit klíč</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Získat můj klíč</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Spravovat na lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect zatím LuaCloud nepoužívá.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect používá LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>To není klíč LuaCloud. Zkopíruj ho z lua.tools/cloud; začíná na lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Nejdřív se přihlas do LuaTools, nebo vlož klíč z lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud je nastaven. Restartuj Steam a synchronizace začne.</value></data>
 </root>

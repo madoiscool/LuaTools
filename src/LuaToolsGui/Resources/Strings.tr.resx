@@ -653,4 +653,16 @@ Hayır - durdur ama dosyaları koru
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Bu düzeltme uygulandıktan sonra {0} değişti; geri yüklemek bu değişikliklerin üzerine yazar. Üstüne başka bir düzeltme uyguladıysanız önce onu geri alın. {1} dosya etkilendi.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Düzeltme kısmen geri alındı</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} dosya geri yüklenemedi. Oyunu kapatıp tekrar deneyin.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>LuaTools Supporter'ları için barındırılan bulut kayıtları. Bir anahtar kaydetmek CloudRedirect'i LuaCloud'a geçirir; uygulamak için Steam'i yeniden başlat.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>LuaCloud anahtarını yapıştır (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Anahtarı kaydet</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Anahtarımı al</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>lua.tools'ta yönet</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect henüz LuaCloud kullanmıyor.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect LuaCloud kullanıyor.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Bu bir LuaCloud anahtarı değil. lua.tools/cloud adresinden kopyala; lc_ ile başlar.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Önce LuaTools'a giriş yap veya anahtarını lua.tools/cloud adresinden yapıştır.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud kuruldu. Eşitlemeyi başlatmak için Steam'i yeniden başlat.</value></data>
 </root>

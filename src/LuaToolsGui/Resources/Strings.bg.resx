@@ -653,4 +653,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} е променен, откакто беше приложена тази поправка, така че възстановяването ще презапише тези промени. Ако сте приложили друга поправка отгоре, първо върнете нея. Засегнати са {1} файла.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Корекцията е върната частично</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} файл(а) не можаха да бъдат възстановени. Затворете играта и опитайте отново.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Хоствани облачни записи за Supporter-ите на LuaTools. Със запазване на ключ CloudRedirect превключва към LuaCloud; рестартирайте Steam, за да се приложи.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Поставете ключа си за LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Запази ключа</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Вземи моя ключ</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Управление в lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Затвори</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect все още не използва LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect използва LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Това не е ключ за LuaCloud. Копирайте го от lua.tools/cloud; започва с lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Първо влезте в LuaTools или поставете ключа си от lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud е настроен. Рестартирайте Steam, за да започне синхронизацията.</value></data>
 </root>

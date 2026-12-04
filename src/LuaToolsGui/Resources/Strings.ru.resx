@@ -653,4 +653,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Файл {0} изменился после применения этого фикса, и восстановление перезапишет эти изменения. Если поверх был применён другой фикс, сначала откатите его. Затронуто файлов: {1}.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Исправление откачено частично</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Не удалось восстановить файлов: {0}. Закройте игру и повторите попытку.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Облачные сохранения на нашем сервере для Supporter-подписчиков LuaTools. После сохранения ключа CloudRedirect переключится на LuaCloud; перезапустите Steam, чтобы применить.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Вставьте ключ LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Сохранить ключ</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Получить мой ключ</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Управлять на lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect пока не использует LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect использует LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Это не ключ LuaCloud. Скопируйте его с lua.tools/cloud; он начинается с lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Сначала войдите в LuaTools или вставьте ключ с lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud настроен. Перезапустите Steam, чтобы начать синхронизацию.</value></data>
 </root>

@@ -653,4 +653,16 @@ Cancelar: seguir descargando</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} cambió desde que se aplicó este fix, así que restaurarlo sobrescribiría esos cambios. Si aplicaste otro fix encima, revierte ese primero. {1} archivo(s) afectado(s).</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Parche revertido parcialmente</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>No se pudieron restaurar {0} archivo(s). Cerrá el juego y probá de nuevo.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Guardado en la nube alojado para los Supporters de LuaTools. Al guardar una clave, CloudRedirect cambia a LuaCloud; reinicia Steam para aplicarlo.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Pega tu clave de LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Guardar clave</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Obtener mi clave</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Administrar en lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect todavía no usa LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect está usando LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Esa no es una clave de LuaCloud. Cópiala de lua.tools/cloud; empieza con lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Inicia sesión en LuaTools primero o pega tu clave de lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud quedó configurado. Reinicia Steam para empezar a sincronizar.</value></data>
 </root>

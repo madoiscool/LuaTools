@@ -653,4 +653,16 @@ Annuller - fortsæt download</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} er ændret, siden denne rettelse blev anvendt, så en gendannelse ville overskrive de ændringer. Hvis du har anvendt en anden rettelse ovenpå, så fortryd den først. {1} fil(er) berørt.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Rettelse delvist fortrudt</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke gendannes. Luk spillet og prøv igen.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hostede cloud-gemmer til LuaTools-Supportere. Når du gemmer en nøgle, skifter CloudRedirect til LuaCloud; genstart Steam for at anvende det.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Indsæt din LuaCloud-nøgle (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Gem nøgle</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Hent min nøgle</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Administrer på lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Luk</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect bruger ikke LuaCloud endnu.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect bruger LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Det er ikke en LuaCloud-nøgle. Kopiér den fra lua.tools/cloud; den starter med lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Log ind på LuaTools først, eller indsæt din nøgle fra lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud er sat op. Genstart Steam for at begynde at synkronisere.</value></data>
 </root>

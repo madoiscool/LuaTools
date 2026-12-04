@@ -653,4 +653,16 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Plik {0} zmienił się od zastosowania tej poprawki, więc przywrócenie nadpisałoby te zmiany. Jeśli zastosowano na wierzchu inną poprawkę, cofnij najpierw ją. Dotyczy {1} plik(ów).</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Poprawka cofnięta częściowo</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Nie udało się przywrócić {0} plików. Zamknij grę i spróbuj ponownie.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hostowane zapisy w chmurze dla Supporterów LuaTools. Zapisanie klucza przełącza CloudRedirect na LuaCloud; uruchom ponownie Steam, aby zastosować.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Wklej swój klucz LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Zapisz klucz</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Pobierz mój klucz</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Zarządzaj na lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Zamknij</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect jeszcze nie korzysta z LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect korzysta z LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>To nie jest klucz LuaCloud. Skopiuj go z lua.tools/cloud; zaczyna się od lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Najpierw zaloguj się do LuaTools albo wklej klucz z lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud jest skonfigurowany. Uruchom ponownie Steam, aby rozpocząć synchronizację.</value></data>
 </root>

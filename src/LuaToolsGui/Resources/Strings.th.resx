@@ -653,4 +653,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} มีการเปลี่ยนแปลงหลังจากใช้แพตช์นี้ การกู้คืนจะเขียนทับการเปลี่ยนแปลงนั้น หากคุณใช้แพตช์อื่นทับไว้ ให้ย้อนกลับแพตช์นั้นก่อน มีไฟล์ที่ได้รับผลกระทบ {1} ไฟล์</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>ย้อนกลับตัวแก้ไขได้บางส่วน</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>กู้คืนไฟล์ {0} รายการไม่สำเร็จ กรุณาปิดเกมแล้วลองใหม่</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>บริการเซฟบนคลาวด์สำหรับ Supporter ของ LuaTools เมื่อบันทึกคีย์ CloudRedirect จะเปลี่ยนไปใช้ LuaCloud รีสตาร์ต Steam เพื่อให้มีผล</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>วางคีย์ LuaCloud ของคุณ (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>บันทึกคีย์</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>รับคีย์ของฉัน</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>จัดการที่ lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>ปิด</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect ยังไม่ได้ใช้ LuaCloud</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect กำลังใช้ LuaCloud</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>นี่ไม่ใช่คีย์ LuaCloud คัดลอกจาก lua.tools/cloud คีย์จะขึ้นต้นด้วย lc_</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>เข้าสู่ระบบ LuaTools ก่อน หรือวางคีย์จาก lua.tools/cloud</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>ตั้งค่า LuaCloud แล้ว รีสตาร์ต Steam เพื่อเริ่มซิงค์</value></data>
 </root>

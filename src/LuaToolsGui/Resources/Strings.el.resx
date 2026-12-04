@@ -653,4 +653,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Το {0} έχει αλλάξει από τότε που εφαρμόστηκε αυτή η διόρθωση, οπότε η επαναφορά θα αντικαταστήσει αυτές τις αλλαγές. Αν εφαρμόσατε άλλη διόρθωση από πάνω, επαναφέρετε πρώτα εκείνη. Επηρεάζονται {1} αρχεία.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Η διόρθωση αναιρέθηκε μερικώς</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Δεν ήταν δυνατή η επαναφορά {0} αρχείων. Κλείστε το παιχνίδι και δοκιμάστε ξανά.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Φιλοξενούμενα αποθηκευμένα στο cloud για τους Supporters του LuaTools. Με την αποθήκευση κλειδιού το CloudRedirect μεταβαίνει στο LuaCloud· επανεκκίνησε το Steam για εφαρμογή.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Επικόλλησε το κλειδί LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Αποθήκευση κλειδιού</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Λήψη του κλειδιού μου</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Διαχείριση στο lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Κλείσιμο</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>Το CloudRedirect δεν χρησιμοποιεί ακόμη το LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>Το CloudRedirect χρησιμοποιεί το LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Αυτό δεν είναι κλειδί LuaCloud. Αντίγραψέ το από το lua.tools/cloud· ξεκινά με lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Συνδέσου πρώτα στο LuaTools ή επικόλλησε το κλειδί σου από το lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>Το LuaCloud ρυθμίστηκε. Επανεκκίνησε το Steam για να ξεκινήσει ο συγχρονισμός.</value></data>
 </root>

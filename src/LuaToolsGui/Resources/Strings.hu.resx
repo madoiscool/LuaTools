@@ -653,4 +653,16 @@ Mégse - letöltés folytatása</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>A(z) {0} megváltozott a javítás alkalmazása óta, ezért a visszaállítás felülírná ezeket a módosításokat. Ha másik javítást is alkalmaztál rá, előbb azt vond vissza. {1} fájl érintett.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>A javítás részben lett visszavonva</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fájlt nem sikerült visszaállítani. Zárd be a játékot, és próbáld újra.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Tárolt felhőmentések LuaTools Supportereknek. Kulcs mentésekor a CloudRedirect átvált a LuaCloudra; az alkalmazáshoz indítsd újra a Steamet.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Illeszd be a LuaCloud-kulcsod (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Kulcs mentése</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Kulcsom lekérése</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Kezelés a lua.tools oldalon</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>A CloudRedirect még nem használja a LuaCloudot.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>A CloudRedirect a LuaCloudot használja.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Ez nem LuaCloud-kulcs. Másold ki a lua.tools/cloud oldalról; lc_ előtaggal kezdődik.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Előbb jelentkezz be a LuaToolsba, vagy illeszd be a kulcsod a lua.tools/cloud oldalról.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>A LuaCloud beállítva. Indítsd újra a Steamet a szinkronizálás elindításához.</value></data>
 </root>

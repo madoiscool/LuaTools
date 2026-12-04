@@ -653,4 +653,16 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} er endret siden denne fiksen ble brukt, så gjenoppretting ville overskrive de endringene. Hvis du har brukt en annen fiks oppå, tilbakestill den først. {1} fil(er) berørt.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Rettelse delvis angret</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke gjenopprettes. Lukk spillet og prøv igjen.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hostede skylagringer for LuaTools-Supportere. Når du lagrer en nøkkel, bytter CloudRedirect til LuaCloud; start Steam på nytt for å ta det i bruk.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Lim inn LuaCloud-nøkkelen din (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Lagre nøkkel</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Hent nøkkelen min</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Administrer på lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Lukk</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect bruker ikke LuaCloud ennå.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect bruker LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Det er ikke en LuaCloud-nøkkel. Kopier den fra lua.tools/cloud; den starter med lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Logg inn på LuaTools først, eller lim inn nøkkelen fra lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud er satt opp. Start Steam på nytt for å begynne å synkronisere.</value></data>
 </root>

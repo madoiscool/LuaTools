@@ -653,4 +653,16 @@ Steam\config\stplug-in에서 .lua 파일을 삭제합니다.</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>이 픽스를 적용한 뒤 {0} 이(가) 변경되어, 복원하면 해당 변경 사항을 덮어씁니다. 다른 픽스를 위에 적용했다면 그것부터 되돌리세요. {1}개 파일이 영향을 받습니다.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>수정이 일부만 되돌려졌습니다</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0}개 파일을 복원하지 못했습니다. 게임을 닫고 다시 시도하세요.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>LuaTools 후원자를 위한 클라우드 저장 호스팅입니다. 키를 저장하면 CloudRedirect가 LuaCloud로 전환됩니다. 적용하려면 Steam을 재시작하세요.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>LuaCloud 키 붙여넣기 (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>키 저장</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>내 키 가져오기</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>lua.tools에서 관리</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>닫기</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect가 아직 LuaCloud를 사용하지 않습니다.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect가 LuaCloud를 사용 중입니다.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>LuaCloud 키가 아닙니다. lua.tools/cloud에서 복사하세요. lc_로 시작합니다.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>먼저 LuaTools에 로그인하거나 lua.tools/cloud에서 키를 붙여넣으세요.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud 설정이 완료되었습니다. 동기화를 시작하려면 Steam을 재시작하세요.</value></data>
 </root>

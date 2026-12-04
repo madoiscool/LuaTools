@@ -204,6 +204,18 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>An open source fork of OpenSteamTools actively maintained by the LuaTools team. Introducing fixes and new features!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Manage</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Couldn't download or launch CloudRedirect.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hosted cloud saves for LuaTools Supporters. Saving a key switches CloudRedirect to LuaCloud; restart Steam to apply.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Paste your LuaCloud key (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Save key</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Get my key</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Manage on lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect isn't using LuaCloud yet.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect is using LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>That isn't a LuaCloud key. Copy it from lua.tools/cloud; it starts with lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Sign in to LuaTools first, or paste your key from lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is set up. Restart Steam to start syncing.</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Custom Unlocker</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Use your own unlocking solution, we will not mess with it</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>You're on your own</value></data>

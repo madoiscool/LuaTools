@@ -679,4 +679,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>تغيّر {0} منذ تطبيق هذا الإصلاح، لذا فإن استعادته ستستبدل تلك التغييرات. إذا طبّقت إصلاحًا آخر فوقه، فتراجع عنه أولاً. الملفات المتأثرة: {1}.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>تم التراجع عن الإصلاح جزئيًا</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>تعذّرت استعادة {0} من الملفات. أغلق اللعبة وحاول مرة أخرى.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>حفظ سحابي مستضاف لداعمي LuaTools. حفظ المفتاح يحوّل CloudRedirect إلى LuaCloud؛ أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>الصق مفتاح LuaCloud الخاص بك (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>حفظ المفتاح</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>احصل على مفتاحي</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>الإدارة على lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>لا يستخدم CloudRedirect خدمة LuaCloud بعد.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>يستخدم CloudRedirect خدمة LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>هذا ليس مفتاح LuaCloud. انسخه من lua.tools/cloud؛ يبدأ بـ lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>سجّل الدخول إلى LuaTools أولاً، أو الصق مفتاحك من lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>تم إعداد LuaCloud. أعد تشغيل Steam لبدء المزامنة.</value></data>
 </root>

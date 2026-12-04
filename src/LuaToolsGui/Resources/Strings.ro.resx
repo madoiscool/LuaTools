@@ -653,4 +653,16 @@ Anulare - continuă descărcarea</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} s-a modificat de la aplicarea acestui fix, așa că restaurarea ar suprascrie acele modificări. Dacă ai aplicat alt fix peste, anulează-l mai întâi pe acela. {1} fișier(e) afectate.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Reparație anulată parțial</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fișier(e) nu au putut fi restaurate. Închide jocul și încearcă din nou.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Salvări în cloud găzduite pentru Supporterii LuaTools. Salvarea unei chei comută CloudRedirect pe LuaCloud; repornește Steam pentru a aplica.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Lipește cheia LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Salvează cheia</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Obține cheia mea</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Gestionează pe lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Închide</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect nu folosește încă LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect folosește LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Aceasta nu este o cheie LuaCloud. Copiaz-o de pe lua.tools/cloud; începe cu lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Conectează-te mai întâi la LuaTools sau lipește cheia de pe lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud este configurat. Repornește Steam pentru a începe sincronizarea.</value></data>
 </root>

@@ -653,4 +653,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>自套用此修復以來，{0} 已被變更，還原會覆寫這些變更。如果你在其上套用了另一個修復，請先還原那一個。共影響 {1} 個檔案。</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>修復部分還原</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>有 {0} 個檔案無法復原。請關閉遊戲後重試。</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>為 LuaTools 支持者提供的雲端存檔託管。儲存金鑰後 CloudRedirect 會切換到 LuaCloud；重新啟動 Steam 生效。</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>貼上你的 LuaCloud 金鑰（lc_…）</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>儲存金鑰</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>取得我的金鑰</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>在 lua.tools 上管理</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>關閉</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect 尚未使用 LuaCloud。</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect 正在使用 LuaCloud。</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>這不是 LuaCloud 金鑰。請從 lua.tools/cloud 複製，它以 lc_ 開頭。</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>請先登入 LuaTools，或從 lua.tools/cloud 貼上你的金鑰。</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud 已設定完成。重新啟動 Steam 即可開始同步。</value></data>
 </root>

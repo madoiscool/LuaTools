@@ -653,4 +653,16 @@
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Файл {0} змінився після застосування цього фікса, тож відновлення перезапише ці зміни. Якщо згори застосовано інший фікс, спершу скасуйте його. Порушено файлів: {1}.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Виправлення відкочено частково</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Не вдалося відновити файлів: {0}. Закрийте гру та спробуйте ще раз.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Хмарні збереження на нашому сервері для Supporter-підписників LuaTools. Після збереження ключа CloudRedirect перемкнеться на LuaCloud; перезапустіть Steam, щоб застосувати.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Вставте ключ LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Зберегти ключ</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Отримати мій ключ</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Керувати на lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect ще не використовує LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect використовує LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Це не ключ LuaCloud. Скопіюйте його з lua.tools/cloud; він починається з lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Спершу увійдіть у LuaTools або вставте ключ з lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud налаштовано. Перезапустіть Steam, щоб почати синхронізацію.</value></data>
 </root>

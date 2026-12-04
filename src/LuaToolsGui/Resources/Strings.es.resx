@@ -653,4 +653,16 @@ Cancelar: seguir descargando</value></data>
   <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>No hay clave de descifrado en el Lua para el depot {0}.</value></data>
   <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Runtime compartido: normalmente ya está instalado. Marca para descargarlo igualmente.</value></data>
   <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>¿Quitar las {0} entradas del historial de descargas? Los archivos descargados no se ven afectados.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Guardado en la nube alojado para los Supporters de LuaTools. Al guardar una clave, CloudRedirect pasa a usar LuaCloud; reinicia Steam para aplicarlo.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Pega tu clave de LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Guardar clave</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Obtener mi clave</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Gestionar en lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect aún no usa LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect está usando LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Eso no es una clave de LuaCloud. Cópiala de lua.tools/cloud; empieza por lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Inicia sesión en LuaTools primero o pega tu clave de lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud está configurado. Reinicia Steam para empezar a sincronizar.</value></data>
 </root>

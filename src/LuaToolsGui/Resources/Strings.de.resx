@@ -653,4 +653,16 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} wurde seit dem Anwenden dieses Fixes geändert; eine Wiederherstellung würde diese Änderungen überschreiben. Falls du einen weiteren Fix darüber angewendet hast, setze zuerst diesen zurück. {1} Datei(en) betroffen.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Fix teilweise rückgängig gemacht</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} Datei(en) konnten nicht wiederhergestellt werden. Schließe das Spiel und versuche es erneut.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Gehostete Cloud-Speicherstände für LuaTools-Supporter. Mit dem Speichern eines Schlüssels wechselt CloudRedirect zu LuaCloud; starte Steam neu, um es anzuwenden.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>LuaCloud-Schlüssel einfügen (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Schlüssel speichern</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Meinen Schlüssel holen</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Auf lua.tools verwalten</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect nutzt LuaCloud noch nicht.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect nutzt LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Das ist kein LuaCloud-Schlüssel. Kopiere ihn von lua.tools/cloud; er beginnt mit lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Melde dich zuerst bei LuaTools an oder füge deinen Schlüssel von lua.tools/cloud ein.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud ist eingerichtet. Starte Steam neu, um mit dem Synchronisieren zu beginnen.</value></data>
 </root>

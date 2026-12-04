@@ -653,4 +653,16 @@ Cancelar - continuar baixando</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} mudou desde que este fix foi aplicado, então restaurá-lo sobrescreveria essas mudanças. Se você aplicou outro fix por cima, reverta aquele primeiro. {1} arquivo(s) afetado(s).</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Correção revertida parcialmente</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>Não foi possível restaurar {0} arquivo(s). Feche o jogo e tente novamente.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Saves na nuvem hospedados para Supporters do LuaTools. Salvar uma chave muda o CloudRedirect para o LuaCloud; reinicie a Steam para aplicar.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Cole sua chave do LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Salvar chave</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Obter minha chave</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Gerenciar no lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>O CloudRedirect ainda não está usando o LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>O CloudRedirect está usando o LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Isso não é uma chave do LuaCloud. Copie-a em lua.tools/cloud; ela começa com lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Entre no LuaTools primeiro ou cole sua chave de lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud configurado. Reinicie a Steam para começar a sincronizar.</value></data>
 </root>

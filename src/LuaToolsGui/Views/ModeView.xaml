@@ -246,6 +246,14 @@
                                 Margin="0,8,0,0"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
+                                Command="{Binding OpenLuaCloudCommand}"
+                                Content="{x:Static res:Strings.LuaCloud_Button}"
+                                Icon="{ui:SymbolIcon CloudArrowUp24}"
+                                IsEnabled="{Binding CanUseCloudRedirect}" />
+                            <ui:Button
+                                Margin="0,8,0,0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
                                 Command="{Binding UpdateCloudRedirectCommand}"
                                 Content="{x:Static res:Strings.Mode_Btn_Update}"
                                 Icon="{ui:SymbolIcon ArrowSync24}"
@@ -316,6 +324,98 @@
                             Command="{Binding ConfirmInstallCommand}"
                             Content="{x:Static res:Strings.Mode_CloseSteamContinue}"
                             Icon="{ui:SymbolIcon Power24}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- LuaCloud popup: paste a key, fetch it with the signed-in account, or manage on the website -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Background="#99000000"
+            Visibility="{Binding IsLuaCloudOpen, Converter={StaticResource BoolToVis}}">
+            <Border
+                Width="440"
+                Margin="8"
+                Padding="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="#1c1c22"
+                BorderBrush="#33FFFFFF"
+                BorderThickness="1"
+                CornerRadius="12">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon
+                            VerticalAlignment="Center"
+                            Foreground="#38bdf8"
+                            Symbol="CloudArrowUp24" />
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Text="{x:Static res:Strings.LuaCloud_Button}" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        FontSize="12.5"
+                        Foreground="#9ca3af"
+                        Text="{x:Static res:Strings.LuaCloud_Desc}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        FontSize="12.5"
+                        Text="{Binding LuaCloudStatus}"
+                        TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#a5b4fc" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding LuaCloudError}" Value="True">
+                                        <Setter Property="Foreground" Value="#f87171" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:PasswordBox
+                            Password="{Binding LuaCloudKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            PlaceholderText="{x:Static res:Strings.LuaCloud_KeyPlaceholder}" />
+                        <ui:Button
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            Appearance="Primary"
+                            Command="{Binding SaveLuaCloudKeyCommand}"
+                            Content="{x:Static res:Strings.LuaCloud_SaveKey}"
+                            IsEnabled="{Binding LuaCloudIdle}" />
+                    </Grid>
+                    <ui:Button
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding FetchLuaCloudKeyCommand}"
+                        Content="{x:Static res:Strings.LuaCloud_GetMyKey}"
+                        Icon="{ui:SymbolIcon Person24}"
+                        IsEnabled="{Binding LuaCloudIdle}" />
+                    <StackPanel
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding ManageLuaCloudCommand}"
+                            Content="{x:Static res:Strings.LuaCloud_Manage}"
+                            Icon="{ui:SymbolIcon Open24}" />
+                        <ui:Button
+                            Command="{Binding CloseLuaCloudCommand}"
+                            Content="{x:Static res:Strings.LuaCloud_Close}" />
                     </StackPanel>
                 </StackPanel>
             </Border>

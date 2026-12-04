@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Collections.ObjectModel;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -46,6 +47,8 @@ public partial class ModeViewModel : ObservableObject
     private readonly ToastService _toast;
     private readonly SteamService _steam;
     private readonly CloudRedirectService _cloudRedirect;
+    private readonly AuthService _auth;
+    private readonly LuaToolsApiClient _api;
 
     public ObservableCollection<ModeCardViewModel> Cards { get; } = [];
 
@@ -64,12 +67,96 @@ public partial class ModeViewModel : ObservableObject
     private ModeCardViewModel? _pendingCard;
 
     public ModeViewModel(UnlockerService unlocker, ToastService toast, SteamService steam,
-        CloudRedirectService cloudRedirect)
+        CloudRedirectService cloudRedirect, AuthService auth, LuaToolsApiClient api)
     {
         _unlocker = unlocker;
         _toast = toast;
         _steam = steam;
         _cloudRedirect = cloudRedirect;
+        _auth = auth;
+        _api = api;
+    }
+
+    // ── LuaCloud popup: point CloudRedirect at LuaCloud (paste a key, or fetch it with the account) ──
+    private const string LuaCloudTitle = "LuaCloud™"; // product name, not localized
+
+    [ObservableProperty] private bool _isLuaCloudOpen;
+    [ObservableProperty] private string _luaCloudKey = "";
+    [ObservableProperty] private string _luaCloudStatus = "";
+    [ObservableProperty] private bool _luaCloudError;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LuaCloudIdle))]
+    private bool _luaCloudBusy;
+    public bool LuaCloudIdle => !LuaCloudBusy;
+
+    [RelayCommand]
+    private void OpenLuaCloud()
+    {
+        LuaCloudKey = "";
+        SetLuaCloudStatus(LuaCloudSetup.CurrentUserId(LuaCloudSetup.ConfigDir) is null
+            ? Resources.Strings.LuaCloud_Status_NotSet
+            : Resources.Strings.LuaCloud_Status_Connected, error: false);
+        IsLuaCloudOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseLuaCloud() => IsLuaCloudOpen = false;
+
+    [RelayCommand]
+    private void SaveLuaCloudKey()
+    {
+        if (!LuaCloudSetup.TryDecode(LuaCloudKey, out _, out _, out _))
+        {
+            SetLuaCloudStatus(Resources.Strings.LuaCloud_InvalidKey, error: true);
+            return;
+        }
+        ApplyLuaCloud(LuaCloudKey);
+    }
+
+    [RelayCommand]
+    private async Task FetchLuaCloudKey()
+    {
+        if (!_auth.IsSignedIn)
+        {
+            SetLuaCloudStatus(Resources.Strings.LuaCloud_SignInFirst, error: true);
+            return;
+        }
+        LuaCloudBusy = true;
+        try { ApplyLuaCloud(await _api.GetLuaCloudKeyAsync()); }
+        catch (Exception e) { SetLuaCloudStatus(e.Message, error: true); }
+        finally { LuaCloudBusy = false; }
+    }
+
+    [RelayCommand]
+    private void ManageLuaCloud()
+    {
+        try { Process.Start(new ProcessStartInfo(AppConfig.LuaCloudUrl) { UseShellExecute = true }); }
+        catch { /* no default browser: nothing useful to do */ }
+    }
+
+    private void ApplyLuaCloud(string token)
+    {
+        try { LuaCloudSetup.Apply(LuaCloudSetup.ConfigDir, token); }
+        catch (ArgumentException)
+        {
+            SetLuaCloudStatus(Resources.Strings.LuaCloud_InvalidKey, error: true);
+            return;
+        }
+        catch (Exception e)
+        {
+            SetLuaCloudStatus(e.Message, error: true);
+            return;
+        }
+        IsLuaCloudOpen = false;
+        LuaCloudKey = "";
+        _toast.Show(LuaCloudTitle, Resources.Strings.LuaCloud_Saved);
+    }
+
+    private void SetLuaCloudStatus(string text, bool error)
+    {
+        LuaCloudStatus = text;
+        LuaCloudError = error;
     }
 
     /// <summary>CloudRedirect "Manage" (add-on panel): download (cache) the CloudRedirect GUI and launch it.</summary>
@@ -155,6 +242,7 @@ public partial class ModeViewModel : ObservableObject
     {
         if (IsBusy || !CloudRedirectUnlocked) return;
         bool enabling = !CloudRedirectEnabled;
+        bool openManager = false;
         IsBusy = true;
         IsProgressIndeterminate = true;
         Progress = 0;
@@ -178,13 +266,19 @@ public partial class ModeViewModel : ObservableObject
                 _toast.Show(CloudRedirectTitle, result.Error ?? "", error: true);
 
             await LoadAsync();
+            openManager = enabling && result.Success && !File.Exists(CloudRedirectConfigPath);
         }
         finally
         {
             IsBusy = false;
             IsProgressIndeterminate = false;
         }
+        // Without a provider the DLL runs local-only, so a new PC wouldn't sync: open the manager to set one up.
+        if (openManager) await ManageCloudRedirect();
     }
+
+    private static readonly string CloudRedirectConfigPath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CloudRedirect", "config.json");
 
     /// <summary>Replace cloud_redirect.dll with the latest. Reports "close Steam" if it's locked.</summary>
     [RelayCommand]

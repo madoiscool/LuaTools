@@ -653,4 +653,16 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} har ändrats sedan den här fixen tillämpades, så en återställning skulle skriva över de ändringarna. Om du tillämpat en annan fix ovanpå, återställ den först. {1} fil(er) påverkas.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Korrigering delvis ångrad</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fil(er) kunde inte återställas. Stäng spelet och försök igen.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hostade molnsparningar för LuaTools-Supporters. När du sparar en nyckel byter CloudRedirect till LuaCloud; starta om Steam för att tillämpa.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Klistra in din LuaCloud-nyckel (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Spara nyckel</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Hämta min nyckel</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Hantera på lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Stäng</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect använder inte LuaCloud än.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect använder LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Det där är ingen LuaCloud-nyckel. Kopiera den från lua.tools/cloud; den börjar med lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Logga in på LuaTools först, eller klistra in din nyckel från lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud är konfigurerat. Starta om Steam för att börja synkronisera.</value></data>
 </root>

@@ -141,6 +141,25 @@ public class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInfo, Cove
         catch { return null; }
     }
 
+    /// <summary>The signed-in user's LuaCloud paste key ("lc_..."). Creates one if they have none yet.
+    /// Throws <see cref="ApiException"/> with the server's message (e.g. "LuaCloud is a Supporter perk.").</summary>
+    public async Task<string> GetLuaCloudKeyAsync(CancellationToken ct = default)
+    {
+        HttpResponseMessage res;
+        try { res = await SendAsync(HttpMethod.Post, "/api/luacloud", ct, content: JsonContent("show-key")); }
+        catch (ApiException e) when (e.Status == HttpStatusCode.NotFound)
+        {
+            res = await SendAsync(HttpMethod.Post, "/api/luacloud", ct, content: JsonContent("create-key"));
+        }
+        var data = await ReadJsonAsync<LuaCloudKeyResponse>(res, ct);
+        return data?.Token ?? throw new ApiException(string.Format(Resources.Strings.Api_Err_RequestFailed, (int)res.StatusCode));
+
+        static StringContent JsonContent(string action) =>
+            new(JsonSerializer.Serialize(new { action }), System.Text.Encoding.UTF8, "application/json");
+    }
+
+    private record LuaCloudKeyResponse(string? Token);
+
     public async Task<DlcInfo?> GetDlcInfoAsync(string appid, string baseAppId, CancellationToken ct = default)
     {
         var res = await SendAsync(HttpMethod.Get, $"/api/dlc/info?appid={appid}&base={baseAppId}", ct);
@@ -226,10 +245,10 @@ public class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInfo, Cove
 
     private async Task<HttpResponseMessage> SendAsync(
         HttpMethod method, string url, CancellationToken ct,
-        HttpCompletionOption completion = HttpCompletionOption.ResponseContentRead)
+        HttpCompletionOption completion = HttpCompletionOption.ResponseContentRead, HttpContent? content = null)
     {
         // All callers of SendAsync are login-gated endpoints; the caller ensures the user is signed in.
-        var req = new HttpRequestMessage(method, url);
+        var req = new HttpRequestMessage(method, url) { Content = content };
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await auth.GetValidAccessTokenAsync());
 
         var res = await _http.SendAsync(req, completion, ct);

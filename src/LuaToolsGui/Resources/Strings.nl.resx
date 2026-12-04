@@ -653,4 +653,16 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} is gewijzigd sinds deze fix is toegepast, dus herstellen zou die wijzigingen overschrijven. Als je er een andere fix overheen hebt toegepast, draai die dan eerst terug. {1} bestand(en) getroffen.</value></data>
   <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Fix gedeeltelijk teruggedraaid</value></data>
   <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} bestand(en) konden niet worden hersteld. Sluit de game en probeer opnieuw.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Gehoste cloudsaves voor LuaTools-Supporters. Een sleutel opslaan schakelt CloudRedirect over naar LuaCloud; herstart Steam om het toe te passen.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Plak je LuaCloud-sleutel (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Sleutel opslaan</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Mijn sleutel ophalen</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Beheren op lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect gebruikt LuaCloud nog niet.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect gebruikt LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Dat is geen LuaCloud-sleutel. Kopieer hem van lua.tools/cloud; hij begint met lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Log eerst in bij LuaTools, of plak je sleutel van lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is ingesteld. Herstart Steam om te beginnen met synchroniseren.</value></data>
 </root>
