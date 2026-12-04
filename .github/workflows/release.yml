@@ -23,9 +23,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 8 = the runtime the app/tests target; 10 = the SDK we build with locally.
       - uses: actions/setup-dotnet@v4
+        id: dotnet
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      # The runner image also ships newer SDKs (11.x), whose restore fails on the test project.
+      # No global.json in the repo, so pin the SDK just for this run.
+      - name: Pin SDK
+        run: dotnet new globaljson --sdk-version ${{ steps.dotnet.outputs.dotnet-version }} --roll-forward latestPatch
 
       # Keep in step with the Velopack PackageReference in LuaToolsGui.csproj.
       - name: Install vpk
