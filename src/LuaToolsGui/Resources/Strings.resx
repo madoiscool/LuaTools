@@ -231,6 +231,12 @@
   <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>Enabled. Restart Steam to apply.</value></data>
   <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>Disabled. Restart Steam to apply.</value></data>
   <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>Updated. Restart Steam to apply.</value></data>
+  <data name="Mode_CloudRedirect_CustomBadge" xml:space="preserve"><value>CUSTOM</value></data>
+  <data name="Mode_CloudRedirect_UseCustom" xml:space="preserve"><value>Use custom build</value></data>
+  <data name="Mode_CloudRedirect_UseCustom_Hint" xml:space="preserve"><value>Keep your own cloud_redirect.dll. LuaTools won't download, update, or replace it.</value></data>
+  <data name="Mode_CloudRedirect_Status_CustomEnabled" xml:space="preserve"><value>Custom build — Enabled (self-managed).</value></data>
+  <data name="Mode_CloudRedirect_Status_CustomDisabled" xml:space="preserve"><value>Custom build — Disabled (self-managed).</value></data>
+  <data name="Mode_CloudRedirect_Status_CustomMissing" xml:space="preserve"><value>Custom build — Place cloud_redirect.dll in your Steam folder.</value></data>
   <!-- First-run onboarding (English-only draft; translations deferred) -->
   <data name="Onboarding_Title" xml:space="preserve"><value>Welcome to the LuaTools App!</value></data>
   <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Sign in to unlock adding games and fixes.</value></data>

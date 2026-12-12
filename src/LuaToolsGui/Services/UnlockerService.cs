@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
@@ -370,6 +370,14 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     private const string CloudRedirectDll = "cloud_redirect.dll";
     private (GithubRelease release, DateTime fetchedAt)? _crReleaseCache;
 
+    /// <summary>When true, the user manages their own cloud_redirect.dll; LuaTools still toggles
+    /// [cloud] enabled in opensteamtool.toml, but skips downloads, update checks, and migration.</summary>
+    public bool IsCustomCloudRedirect
+    {
+        get => settings.CustomCloudRedirect;
+        set => settings.CustomCloudRedirect = value;
+    }
+
     private async Task<GithubRelease?> FetchCloudRedirectReleaseAsync(bool forceRefresh, CancellationToken ct)
     {
         if (!forceRefresh && _crReleaseCache is { } c && DateTime.UtcNow - c.fetchedAt < CacheTtl)
@@ -402,7 +410,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
 
         bool updateAvailable = false;
         string? latest = null;
-        if (checkUpdate && installed)
+        if (checkUpdate && installed && !IsCustomCloudRedirect)
         {
             var release = await FetchCloudRedirectReleaseAsync(forceRefresh, ct);
             if (release is not null)
@@ -424,7 +432,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         if (root is null || !steam.IsValid)
             return ModeInstallResult.Fail(Resources.Strings.Err_SteamNotFound);
 
-        if (!File.Exists(Path.Combine(root, CloudRedirectDll)))
+        if (!IsCustomCloudRedirect && !File.Exists(Path.Combine(root, CloudRedirectDll)))
         {
             var dl = await DownloadCloudRedirectDllAsync(root, progress, ct);
             if (!dl.Success) return dl;
@@ -523,6 +531,7 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
     /// be downgraded. Silent; a failure is logged and retried on the next startup.</summary>
     public async Task MigrateLegacyCloudRedirectAsync(CancellationToken ct = default)
     {
+        if (IsCustomCloudRedirect) return;
         string? root = steam.EffectivePath;
         if (root is null || !steam.IsValid) return;
 
