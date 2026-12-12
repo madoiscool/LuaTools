@@ -210,25 +210,48 @@ public partial class ModeViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowCloudRedirectUpdate))]
     private bool _cloudRedirectUpdateAvailable;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowCloudRedirectUpdate))]
+    [NotifyPropertyChangedFor(nameof(ShowCloudRedirectManage))]
+    private bool _cloudRedirectCustom;
+
+    private bool _syncingCloudRedirectCustom;
+
+    partial void OnCloudRedirectCustomChanged(bool value)
+    {
+        if (_syncingCloudRedirectCustom) return;
+        _unlocker.IsCustomCloudRedirect = value;
+        _ = RefreshCloudRedirectAsync(forceRefresh: false);
+    }
+
     [ObservableProperty] private string _cloudRedirectStatusText = "";
 
     public string CloudRedirectToggleText => CloudRedirectEnabled
         ? Resources.Strings.Mode_CloudRedirect_Disable
         : Resources.Strings.Mode_CloudRedirect_Enable;
-    public bool ShowCloudRedirectUpdate => CloudRedirectUnlocked && CloudRedirectUpdateAvailable;
-    public bool ShowCloudRedirectManage => CloudRedirectUnlocked && CloudRedirectEnabled;
+    public bool ShowCloudRedirectUpdate => CloudRedirectUnlocked && !CloudRedirectCustom && CloudRedirectUpdateAvailable;
+    public bool ShowCloudRedirectManage => CloudRedirectUnlocked && !CloudRedirectCustom && CloudRedirectEnabled;
 
     /// <summary>Refresh the add-on panel state. Reads dll/toml from disk (cheap); checks GitHub for an
-    /// update only when unlocked (BST active), respecting forceRefresh.</summary>
+    /// update only when unlocked (BST active) and not using a custom build, respecting forceRefresh.</summary>
     private async Task RefreshCloudRedirectAsync(bool forceRefresh)
     {
         CloudRedirectUnlocked = _unlocker.SelectedMode == UnlockerMode.Bst;
-        var s = await _unlocker.GetCloudRedirectStateAsync(checkUpdate: CloudRedirectUnlocked, forceRefresh);
+        _syncingCloudRedirectCustom = true;
+        CloudRedirectCustom = _unlocker.IsCustomCloudRedirect;
+        _syncingCloudRedirectCustom = false;
+
+        var s = await _unlocker.GetCloudRedirectStateAsync(
+            checkUpdate: CloudRedirectUnlocked && !CloudRedirectCustom, forceRefresh);
         CloudRedirectInstalled = s.Installed;
         CloudRedirectEnabled = s.Enabled;
         CloudRedirectUpdateAvailable = s.UpdateAvailable;
 
         CloudRedirectStatusText = !CloudRedirectUnlocked ? Resources.Strings.Mode_CloudRedirect_Locked
+            : CloudRedirectCustom ? (
+                !s.Installed ? Resources.Strings.Mode_CloudRedirect_Status_CustomMissing
+                : s.Enabled ? Resources.Strings.Mode_CloudRedirect_Status_CustomEnabled
+                : Resources.Strings.Mode_CloudRedirect_Status_CustomDisabled)
             : !s.Installed ? Resources.Strings.Mode_CloudRedirect_Status_NotInstalled
             : s.UpdateAvailable ? Resources.Strings.Mode_CloudRedirect_Status_UpdateAvailable
             : s.Enabled ? Resources.Strings.Mode_CloudRedirect_Status_Enabled
@@ -266,7 +289,7 @@ public partial class ModeViewModel : ObservableObject
                 _toast.Show(CloudRedirectTitle, result.Error ?? "", error: true);
 
             await LoadAsync();
-            openManager = enabling && result.Success && !File.Exists(CloudRedirectConfigPath);
+            openManager = !CloudRedirectCustom && enabling && result.Success && !File.Exists(CloudRedirectConfigPath);
         }
         finally
         {

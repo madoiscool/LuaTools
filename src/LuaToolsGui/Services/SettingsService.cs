@@ -53,6 +53,10 @@ public class AppSettings
     // Nullable so "never set" (→ default OFF) is distinguishable from an explicit choice.
     public bool? FastFetch { get; set; }
 
+    // When true, the user manages their own cloud_redirect.dll; LuaTools still toggles
+    // [cloud] enabled in opensteamtool.toml, but never downloads, updates, or migrates the DLL.
+    public bool? CustomCloudRedirect { get; set; }
+
     // How host names are resolved: "Auto" (default), "Always" or "Never". Stored in English because
     // it is matched in code; the Settings page localizes the display only. Null = never set → "Auto".
     // See AppHttp for what each mode does.
@@ -85,6 +89,13 @@ public class SettingsService
     {
         get => _settings.SelectedMode;
         set { _settings.SelectedMode = string.IsNullOrWhiteSpace(value) ? null : value; Save(); }
+    }
+
+    /// <summary>When true, the user manages their own cloud_redirect.dll (no downloads/updates/migration).</summary>
+    public bool CustomCloudRedirect
+    {
+        get => _settings.CustomCloudRedirect ?? false;
+        set { _settings.CustomCloudRedirect = value; Save(); }
     }
 
     /// <summary>When true (default), installs don't lock manifests so apps keep auto-updating.</summary>

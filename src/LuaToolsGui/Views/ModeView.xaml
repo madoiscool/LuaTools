@@ -203,6 +203,7 @@
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
+                    <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -220,6 +221,21 @@
                                     FontSize="15"
                                     FontWeight="SemiBold"
                                     Text="CloudRedirect" />
+                                <!-- Custom: amber badge when user manages their own cloud_redirect.dll. -->
+                                <Border
+                                    Margin="8,0,0,0"
+                                    Padding="7,2"
+                                    VerticalAlignment="Center"
+                                    Background="#20f59e0b"
+                                    CornerRadius="4"
+                                    Visibility="{Binding CloudRedirectCustom, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="10.5"
+                                        FontWeight="SemiBold"
+                                        Foreground="#fbbf24"
+                                        Text="{x:Static res:Strings.Mode_CloudRedirect_CustomBadge}" />
+                                </Border>
                             </StackPanel>
                             <TextBlock
                                 Margin="0,6,0,0"
@@ -270,6 +286,33 @@
                                 Visibility="{Binding ShowCloudRedirectManage, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
                     </Grid>
+                    <!-- Custom build toggle: mirrors the Custom unlocker option above. -->
+                    <Border Height="1" Margin="0,12,0,10" Background="#14FFFFFF" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="13"
+                                FontWeight="Medium"
+                                Text="{x:Static res:Strings.Mode_CloudRedirect_UseCustom}" />
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                FontSize="11.5"
+                                Foreground="#7c8593"
+                                Text="{x:Static res:Strings.Mode_CloudRedirect_UseCustom_Hint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding CloudRedirectCustom, Mode=TwoWay}"
+                            IsEnabled="{Binding CanUseCloudRedirect}" />
+                    </Grid>
+                    </StackPanel>
                 </Border>
 
                 <!-- Shared progress while installing/switching -->
