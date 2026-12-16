@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>これに切り替える</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>{0} を再インストールしますか？</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>{0} に切り替えますか？</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>{0} をアンインストールしますか？</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} を削除しました。</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>モードを更新しました</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} をインストールしました — Steamを再起動しています。</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} をインストールしました。Steamを起動して使用してください。</value></data>

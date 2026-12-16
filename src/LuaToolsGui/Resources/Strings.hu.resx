@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Váltás erre</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Újratelepíted a következőt: {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Váltasz erre: {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Eltávolítod a következőt: {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} eltávolítva.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mód frissítve</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>A(z) {0} telepítve — a Steam újraindul.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>A(z) {0} telepítve. Indítsd el a Steamet a használatához.</value></data>

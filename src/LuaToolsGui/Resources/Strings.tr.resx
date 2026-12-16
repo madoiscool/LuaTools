@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Buna geç</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>{0} yeniden kurulsun mu?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>{0} moduna geçilsin mi?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>{0} kaldırılsın mı?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} kaldırıldı.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mod güncellendi</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} kuruldu — Steam yeniden başlatılıyor.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} kuruldu. Kullanmak için Steam'i başlatın.</value></data>

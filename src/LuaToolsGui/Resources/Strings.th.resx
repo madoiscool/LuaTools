@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>สลับไปใช้อันนี้</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>ติดตั้ง {0} ใหม่หรือไม่?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>สลับไปใช้ {0} หรือไม่?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>ถอนการติดตั้ง {0} หรือไม่?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>ลบ {0} แล้ว</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>อัปเดตโหมดแล้ว</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>ติดตั้ง {0} แล้ว — Steam กำลังรีสตาร์ท</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>ติดตั้ง {0} แล้ว เริ่ม Steam เพื่อใช้งาน</value></data>

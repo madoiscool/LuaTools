@@ -169,6 +169,15 @@
                                             Content="{Binding ButtonText}"
                                             IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}"
                                             Visibility="{Binding ShowActionButton, Converter={StaticResource BoolToVis}}" />
+                                        <ui:Button
+                                            Margin="0,8,0,0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Command="{Binding DataContext.UninstallCommand, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Content="{x:Static res:Strings.Plugin_Btn_Uninstall}"
+                                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}"
+                                            Visibility="{Binding CanUninstall, Converter={StaticResource BoolToVis}}" />
                                     </StackPanel>
                                 </Grid>
                             </Border>

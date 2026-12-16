@@ -20,6 +20,7 @@ public partial class ModeCardViewModel(UnlockerMode mode, string title, string d
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowActionButton))]
+    [NotifyPropertyChangedFor(nameof(CanUninstall))]
     private bool _isActive;
 
     /// <summary>
@@ -28,6 +29,9 @@ public partial class ModeCardViewModel(UnlockerMode mode, string title, string d
     /// Every other card always has something to do (install, update, or switch to it).
     /// </summary>
     public bool ShowActionButton => !(Mode == UnlockerMode.Custom && IsActive);
+
+    /// <summary>Only the active BST has files of ours to remove; Custom's belong to the user.</summary>
+    public bool CanUninstall => Mode == UnlockerMode.Bst && IsActive;
 
     /// <summary>Our own fork is the steer-here option.</summary>
     public bool IsRecommended => Mode == UnlockerMode.Bst;
@@ -65,6 +69,7 @@ public partial class ModeViewModel : ObservableObject
     [ObservableProperty] private bool _isConfirming;
     [ObservableProperty] private string _confirmTitle = "";
     private ModeCardViewModel? _pendingCard;
+    private bool _pendingUninstall;
 
     public ModeViewModel(UnlockerService unlocker, ToastService toast, SteamService steam,
         CloudRedirectService cloudRedirect, AuthService auth, LuaToolsApiClient api)
@@ -437,9 +442,21 @@ public partial class ModeViewModel : ObservableObject
     {
         if (IsBusy) return;
         _pendingCard = card;
+        _pendingUninstall = false;
         ConfirmTitle = card.IsActive
             ? string.Format(Resources.Strings.Mode_Confirm_Reinstall, card.Title)
             : string.Format(Resources.Strings.Mode_Confirm_Switch, card.Title);
+        IsConfirming = true;
+    }
+
+    /// <summary>Uninstall button → same Steam-shutdown confirmation as installing.</summary>
+    [RelayCommand]
+    private void Uninstall(ModeCardViewModel card)
+    {
+        if (IsBusy) return;
+        _pendingCard = card;
+        _pendingUninstall = true;
+        ConfirmTitle = string.Format(Resources.Strings.Mode_Confirm_Uninstall, card.Title);
         IsConfirming = true;
     }
 
@@ -458,7 +475,34 @@ public partial class ModeViewModel : ObservableObject
         _pendingCard = null;
         if (card is null) return;
 
-        await RunInstall(card.Mode);
+        if (_pendingUninstall) await RunUninstall(card);
+        else await RunInstall(card.Mode);
+    }
+
+    private async Task RunUninstall(ModeCardViewModel card)
+    {
+        if (IsBusy) return;
+        IsBusy = true;
+        IsProgressIndeterminate = true;
+        try
+        {
+            await Task.Run(_steam.StopSteam);
+            await Task.Delay(1200); // Steam's child processes let go of the dlls a moment after it exits
+
+            var result = _unlocker.Uninstall(card.Mode);
+            await Task.Run(_steam.StartSteam); // either way: don't leave the user without Steam
+
+            _toast.Show(card.Title, result.Success
+                ? string.Format(Resources.Strings.Mode_Toast_Uninstalled, card.Title)
+                : string.Format(Resources.Strings.Plugin_Toast_UninstallFailed, result.Error), error: !result.Success);
+
+            await LoadAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+            IsProgressIndeterminate = false;
+        }
     }
 
     private async Task RunInstall(UnlockerMode mode)

@@ -255,6 +255,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Switch to this</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Reinstall {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Switch to {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Uninstall {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} was removed.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mode updated</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} is installed. Steam is restarting.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} is installed. Start Steam to use it.</value></data>

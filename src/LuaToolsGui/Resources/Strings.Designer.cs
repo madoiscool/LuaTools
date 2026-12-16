@@ -214,6 +214,8 @@ public static class Strings
     public static string Mode_Btn_Switch => Get(nameof(Mode_Btn_Switch));
     public static string Mode_Confirm_Reinstall => Get(nameof(Mode_Confirm_Reinstall));
     public static string Mode_Confirm_Switch => Get(nameof(Mode_Confirm_Switch));
+    public static string Mode_Confirm_Uninstall => Get(nameof(Mode_Confirm_Uninstall));
+    public static string Mode_Toast_Uninstalled => Get(nameof(Mode_Toast_Uninstalled));
     public static string Mode_Toast_Updated => Get(nameof(Mode_Toast_Updated));
     public static string Mode_Toast_Updated_Restarting => Get(nameof(Mode_Toast_Updated_Restarting));
     public static string Mode_Toast_Updated_Start => Get(nameof(Mode_Toast_Updated_Start));

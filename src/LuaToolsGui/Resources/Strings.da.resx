@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Skift til denne</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Geninstaller {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Skift til {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Afinstaller {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} er fjernet.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Tilstand opdateret</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} er installeret — Steam genstarter.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} er installeret. Start Steam for at bruge det.</value></data>

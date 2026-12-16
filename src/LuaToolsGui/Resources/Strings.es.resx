@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Cambiar a este</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>¿Reinstalar {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>¿Cambiar a {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>¿Desinstalar {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Se ha eliminado {0}.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Modo actualizado</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} está instalado: Steam se está reiniciando.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} está instalado. Inicia Steam para usarlo.</value></data>
