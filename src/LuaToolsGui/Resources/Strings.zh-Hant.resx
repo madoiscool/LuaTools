@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>切換到此項</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>重新安裝 {0}？</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>切換到 {0}？</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>解除安裝 {0}？</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>已移除 {0}。</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>模式已更新</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} 已安裝——Steam 正在重新啟動。</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} 已安裝。啟動 Steam 即可使用。</value></data>

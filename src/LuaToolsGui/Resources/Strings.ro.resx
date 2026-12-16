@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Comută la acesta</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Reinstalezi {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Comuți la {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Dezinstalezi {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} a fost eliminat.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mod actualizat</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} este instalat — Steam repornește.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} este instalat. Pornește Steam pentru a-l folosi.</value></data>

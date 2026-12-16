@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Hiernaar overschakelen</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>{0} opnieuw installeren?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Overschakelen naar {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>{0} verwijderen?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} is verwijderd.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Modus bijgewerkt</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} is geïnstalleerd — Steam wordt opnieuw gestart.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} is geïnstalleerd. Start Steam om het te gebruiken.</value></data>

@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Εναλλαγή σε αυτό</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Επανεγκατάσταση του {0};</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Εναλλαγή στο {0};</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Απεγκατάσταση του {0};</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>Το {0} αφαιρέθηκε.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Η λειτουργία ενημερώθηκε</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>Το {0} εγκαταστάθηκε — το Steam επανεκκινείται.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>Το {0} εγκαταστάθηκε. Εκκινήστε το Steam για να το χρησιμοποιήσετε.</value></data>

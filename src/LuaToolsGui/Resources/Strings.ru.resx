@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Переключиться на этот</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Переустановить {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Переключиться на {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Удалить {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} удалён.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Режим обновлён</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} установлен — Steam перезапускается.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} установлен. Запустите Steam, чтобы использовать его.</value></data>

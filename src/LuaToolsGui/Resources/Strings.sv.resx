@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Byt till denna</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Installera om {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Byt till {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Avinstallera {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} har tagits bort.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Läge uppdaterat</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} är installerat — Steam startar om.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} är installerat. Starta Steam för att använda det.</value></data>

@@ -206,6 +206,43 @@ public class UnlockerService(SteamService steam, SettingsService settings, Cache
         }
     }
 
+    // ── Uninstall ────────────────────────────────────────────────────
+
+    /// <summary>Delete a mode's files from the Steam root and deselect it. Steam must be closed. The
+    /// selection is kept if any file survives, so the card stays active and the user can retry.
+    /// opensteamtool.toml, the luas and cloud_redirect.dll stay: they do nothing without the mode, and a
+    /// later reinstall picks them up again.</summary>
+    public ModeInstallResult Uninstall(UnlockerMode mode)
+    {
+        string? root = steam.EffectivePath;
+        if (root is null || !steam.IsValid)
+            return ModeInstallResult.Fail(Resources.Strings.Err_SteamNotFound);
+
+        var failed = RemoveModeFiles(root, Def(mode).PlaceFiles);
+        if (failed.Count > 0)
+            return new ModeInstallResult(false, string.Format(Resources.Strings.Err_WriteFailedCount, failed.Count), failed);
+
+        settings.SelectedMode = null;
+        cache.OpenSteamToolsInstalledZipDigest = null;
+        cache.OpenSteamToolsInstalledVersion = null;
+        return ModeInstallResult.Ok();
+    }
+
+    /// <summary>Delete each file plus the .new/.old copies <see cref="InstallLoadedDll"/> leaves beside it.
+    /// Returns the names that couldn't be deleted.</summary>
+    internal static List<string> RemoveModeFiles(string root, IEnumerable<string> files)
+    {
+        var failed = new List<string>();
+        foreach (string file in files)
+            foreach (string path in (string[])[
+                Path.Combine(root, file), Path.Combine(root, file + ".new"), .. Directory.GetFiles(root, file + ".old*")])
+            {
+                try { File.Delete(path); } // no-op when absent
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { failed.Add(Path.GetFileName(path)); }
+            }
+        return failed;
+    }
+
     // ── First-run auto-detect ────────────────────────────────────────
 
     /// <summary>

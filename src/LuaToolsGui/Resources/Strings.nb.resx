@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Bytt til denne</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Installere {0} på nytt?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Bytte til {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Avinstallere {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} er fjernet.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Modus oppdatert</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} er installert — Steam starter på nytt.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} er installert. Start Steam for å bruke det.</value></data>

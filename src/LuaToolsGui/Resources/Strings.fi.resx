@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Vaihda tähän</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Asennetaanko {0} uudelleen?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Vaihdetaanko tilaan {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Poistetaanko {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} on poistettu.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Tila päivitetty</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} on asennettu — Steam käynnistyy uudelleen.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} on asennettu. Käynnistä Steam käyttääksesi sitä.</value></data>

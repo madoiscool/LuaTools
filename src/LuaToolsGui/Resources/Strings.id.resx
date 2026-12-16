@@ -226,6 +226,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>Beralih ke ini</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Pasang ulang {0}?</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Beralih ke {0}?</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>Copot pemasangan {0}?</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>{0} telah dihapus.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mode diperbarui</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} terpasang — Steam sedang dimulai ulang.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} terpasang. Jalankan Steam untuk menggunakannya.</value></data>

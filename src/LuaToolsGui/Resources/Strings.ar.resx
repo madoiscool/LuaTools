@@ -235,6 +235,8 @@
   <data name="Mode_Btn_Switch" xml:space="preserve"><value>التبديل إلى هذا</value></data>
   <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>إعادة تثبيت {0}؟</value></data>
   <data name="Mode_Confirm_Switch" xml:space="preserve"><value>التبديل إلى {0}؟</value></data>
+  <data name="Mode_Confirm_Uninstall" xml:space="preserve"><value>إلغاء تثبيت {0}؟</value></data>
+  <data name="Mode_Toast_Uninstalled" xml:space="preserve"><value>تمت إزالة {0}.</value></data>
   <data name="Mode_Toast_Updated" xml:space="preserve"><value>تم تحديث الوضع</value></data>
   <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>تم تثبيت {0} — يُعاد تشغيل Steam.</value></data>
   <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>تم تثبيت {0}. شغّل Steam لاستخدامه.</value></data>
