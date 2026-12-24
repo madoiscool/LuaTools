@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Otevřít</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Obnovit na automatické</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Automaticky aktualizovat hry (nezamykat manifesty)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instaluje bez připnutí verze, takže Steam udržuje hry aktuální. Vypněte pro uzamčení her na stažené verzi.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instaluje s nejnovějšími veřejnými manifesty, aby hry zůstaly aktuální. Vypněte, chcete-li zachovat verzi ze staženého lua.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Darovat dešifrovací klíče</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Sdílejte přebytečné dešifrovací klíče depotů Steamu, abyste rozšířili komunitní fond. Odesílají se pouze ověřené klíče — žádné údaje o účtu ani osobní data.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam nenalezen</value></data>
@@ -665,4 +665,10 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>To není klíč LuaCloud. Zkopíruj ho z lua.tools/cloud; začíná na lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Nejdřív se přihlas do LuaTools, nebo vlož klíč z lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud je nastaven. Restartuj Steam a synchronizace začne.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Přidáno {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Přidáno {0}, ale {1} manifest(ů) se nepodařilo stáhnout. Steam ho možná nebude moci nainstalovat.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Přidáno {0}, ale přihlaste se ke stažení manifestů, aby ho Steam mohl nainstalovat.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Přidáno {0}, ale nepodařilo se aktualizovat lua s připnutými manifesty: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Stahování manifestů · {0} z {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Přidáno {0}, ale nainstalovaný lua se nepodařilo přečíst pro ověření manifestů.</value></data>
 </root>

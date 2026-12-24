@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Άνοιγμα</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Επαναφορά σε αυτόματο</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Αυτόματη ενημέρωση παιχνιδιών (να μην κλειδώνονται τα manifest)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Εγκαθιστά χωρίς να καρφιτσώνει μια έκδοση, ώστε το Steam να κρατά τα παιχνίδια ενημερωμένα. Απενεργοποιήστε για να κλειδώσετε τα παιχνίδια στην έκδοση που κατεβάσατε.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Εγκαθιστά με τα πιο πρόσφατα δημόσια manifests ώστε τα παιχνίδια να μένουν ενημερωμένα. Απενεργοποιήστε για να κρατήσετε την έκδοση από το ληφθέν lua.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Δωρεά κλειδιών αποκρυπτογράφησης</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Μοιραστείτε τα περίσσια κλειδιά αποκρυπτογράφησης depot του Steam για να μεγαλώσετε το κοινό απόθεμα της κοινότητας. Αποστέλλονται μόνο επικυρωμένα κλειδιά — χωρίς στοιχεία λογαριασμού ή προσωπικά δεδομένα.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Το Steam δεν βρέθηκε</value></data>
@@ -665,4 +665,10 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Αυτό δεν είναι κλειδί LuaCloud. Αντίγραψέ το από το lua.tools/cloud· ξεκινά με lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Συνδέσου πρώτα στο LuaTools ή επικόλλησε το κλειδί σου από το lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>Το LuaCloud ρυθμίστηκε. Επανεκκίνησε το Steam για να ξεκινήσει ο συγχρονισμός.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Προστέθηκε {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Προστέθηκε {0}, αλλά δεν ήταν δυνατή η λήψη {1} manifest(s). Το Steam ενδέχεται να μην μπορεί να το εγκαταστήσει.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Προστέθηκε {0}, αλλά συνδεθείτε για να κατεβάσετε τα manifests ώστε να μπορεί το Steam να το εγκαταστήσει.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Προστέθηκε {0}, αλλά δεν ήταν δυνατή η ενημέρωση του lua με καρφίτσες manifest: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Λήψη manifests · {0} από {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Προστέθηκε {0}, αλλά δεν ήταν δυνατή η ανάγνωση του εγκατεστημένου lua για επαλήθευση των manifests.</value></data>
 </root>

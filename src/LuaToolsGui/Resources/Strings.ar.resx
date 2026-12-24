@@ -154,7 +154,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>فتح</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>إعادة التعيين إلى التلقائي</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>تحديث الألعاب تلقائيًا (عدم تثبيت الملفات)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>يثبّت دون تثبيت إصدار محدد، فيُبقي Steam الألعاب محدّثة. أوقفه لتثبيت الألعاب على الإصدار الذي نُزّل.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>يثبّت بأحدث الملفات التعريفية العامة لتبقى الألعاب محدّثة. أوقفه للاحتفاظ بالإصدار الموجود في ملف lua الذي تم تنزيله.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>التبرع بمفاتيح فك التشفير</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>شارك مفاتيح فك تشفير مستودعات Steam الفائضة لتوسيع مجمّع المجتمع. تُرسَل المفاتيح المُتحقَّق منها فقط — دون أي معلومات حساب أو بيانات شخصية.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>لم يُعثر على Steam</value></data>
@@ -691,4 +691,10 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>هذا ليس مفتاح LuaCloud. انسخه من lua.tools/cloud؛ يبدأ بـ lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>سجّل الدخول إلى LuaTools أولاً، أو الصق مفتاحك من lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>تم إعداد LuaCloud. أعد تشغيل Steam لبدء المزامنة.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>تمت إضافة {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>تمت إضافة {0}، لكن تعذّر تنزيل {1} من الملفات التعريفية. قد لا يتمكن Steam من تثبيته.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>تمت إضافة {0}، لكن سجّل الدخول لتنزيل الملفات التعريفية حتى يتمكن Steam من تثبيته.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>تمت إضافة {0}، لكن تعذّر تحديث ملف lua بتثبيتات الملفات التعريفية: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>جارٍ جلب الملفات التعريفية · {0} من {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>تمت إضافة {0}، لكن تعذّرت قراءة ملف lua المثبّت للتحقق من الملفات التعريفية.</value></data>
 </root>

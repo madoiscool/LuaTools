@@ -21,17 +21,22 @@ public partial class DropInstallViewModel : ObservableObject
     private readonly SteamAppListCache _appList;
     private readonly SteamAppInfoCache _appInfo;
     private readonly SteamDepotInfo _depotInfo;
+    private readonly LuaInstallabilityService _installability;
+    private readonly SettingsService _settings;
 
     /// <summary>Raised after a successful (non-cancelled) install so the page can refresh its library.</summary>
     public event Action? Installed;
 
     public DropInstallViewModel(LuaInstaller installer, SteamAppListCache appList,
-        SteamAppInfoCache appInfo, SteamDepotInfo depotInfo)
+        SteamAppInfoCache appInfo, SteamDepotInfo depotInfo,
+        LuaInstallabilityService installability, SettingsService settings)
     {
         _installer = installer;
         _appList = appList;
         _appInfo = appInfo;
         _depotInfo = depotInfo;
+        _installability = installability;
+        _settings = settings;
     }
 
     // Per-confirm steamcmd lookup: depot/DLC id → its real depot info (name/size/os/lang).
@@ -122,14 +127,14 @@ public partial class DropInstallViewModel : ObservableObject
                 long? appId = LuaInstaller.AppIdFromFileName(path);
                 if (appId is null) { _tally.Skipped.Add(Path.GetFileName(path)); continue; }
                 if (await ConfirmIfOverwriteAsync(path, appId.Value, isZip: false)) return; // paused
-                Apply(_installer.InstallLuaFile(path, appId.Value));
+                await ApplyLuaAsync(_installer.InstallLuaFile(path, appId.Value), appId.Value);
             }
             else // .zip
             {
                 long? appId = LuaInstaller.AppIdForZip(path);
                 if (appId is null) { _tally.Skipped.Add(Path.GetFileName(path)); continue; }
                 if (await ConfirmIfOverwriteAsync(path, appId.Value, isZip: true)) return; // paused
-                Apply(_installer.InstallZip(path, appId.Value));
+                await ApplyLuaAsync(_installer.InstallZip(path, appId.Value), appId.Value);
             }
         }
 
@@ -198,9 +203,10 @@ public partial class DropInstallViewModel : ObservableObject
         if (_pendingLua is { } p)
         {
             string ext = Path.GetExtension(p.luaPath);
-            Apply(ext.Equals(".zip", StringComparison.OrdinalIgnoreCase)
+            var result = ext.Equals(".zip", StringComparison.OrdinalIgnoreCase)
                 ? _installer.InstallZip(p.luaPath, p.appId)
-                : _installer.InstallLuaFile(p.luaPath, p.appId));
+                : _installer.InstallLuaFile(p.luaPath, p.appId);
+            await ApplyLuaAsync(result, p.appId);
         }
         _pendingLua = null;
         await ProcessQueueAsync(); // continue any remaining dropped files
@@ -221,6 +227,32 @@ public partial class DropInstallViewModel : ObservableObject
         _tally.Failed += r.Failed.Count;
         if (r.LuaInstalled) _tally.Luas++;
         _tally.Manifests += r.ManifestCount;
+    }
+
+    /// <summary>
+    /// Apply a lua/zip install and then make it installable in Steam (fetch manifests + keep pins
+    /// active). A manifest problem is reported in the result banner but never rolls back the lua.
+    /// </summary>
+    private async Task ApplyLuaAsync(InstallResult r, long appId)
+    {
+        Apply(r);
+        if (!r.LuaInstalled || r.Error is not null) return;
+        if (_installer.ReadInstalledLua(appId) is not { } installed) return;
+
+        bool preferPublic = r.BuildId is null && _settings.AutoUpdateApps;
+        var ensure = await _installability.EnsureInstallableAsync(appId, installed, preferPublic);
+        _tally.Manifests += ensure.ManifestsInstalled;
+
+        string name = NameFor(appId);
+        if (ensure.ParseFailed)
+            _tally.Errors.Add(string.Format(Resources.Strings.Add_Status_ManifestParseFailed, name));
+        else if (ensure.Error is not null)
+            _tally.Errors.Add(string.Format(Resources.Strings.Add_Status_ManifestWriteFailed, name, ensure.Error));
+        else if (ensure.NeedsSignIn)
+            _tally.Errors.Add(string.Format(Resources.Strings.Add_Status_ManifestSignIn, name));
+        else if (ensure.Failed.Count + ensure.Unresolved.Count > 0)
+            _tally.Errors.Add(string.Format(Resources.Strings.Add_Status_ManifestWarning, name,
+                ensure.Failed.Count + ensure.Unresolved.Count));
     }
 
     private void FinishBatch()

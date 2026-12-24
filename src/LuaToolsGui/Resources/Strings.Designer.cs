@@ -398,6 +398,12 @@ public static class Strings
     public static string Add_Status_InstallFailed => Get(nameof(Add_Status_InstallFailed));
     public static string Add_Status_AddedManifests => Get(nameof(Add_Status_AddedManifests));
     public static string Add_Status_AddedFetch => Get(nameof(Add_Status_AddedFetch));
+    public static string Add_Status_Added => Get(nameof(Add_Status_Added));
+    public static string Add_Status_ManifestWarning => Get(nameof(Add_Status_ManifestWarning));
+    public static string Add_Status_ManifestSignIn => Get(nameof(Add_Status_ManifestSignIn));
+    public static string Add_Status_ManifestWriteFailed => Get(nameof(Add_Status_ManifestWriteFailed));
+    public static string Add_Status_ManifestParseFailed => Get(nameof(Add_Status_ManifestParseFailed));
+    public static string Add_Status_FetchingManifests => Get(nameof(Add_Status_FetchingManifests));
     public static string Add_FastFetch => Get(nameof(Add_FastFetch));
     public static string Add_FastFetch_Hint => Get(nameof(Add_FastFetch_Hint));
     public static string Add_FastFetch_NoSource => Get(nameof(Add_FastFetch_NoSource));

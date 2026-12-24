@@ -24,6 +24,8 @@ public class ManifestJobFactory(
     ToastService toast,
     DepotDownloaderService depotTool,
     SteamDepotInfo depotInfo,
+    DepotManifestService depotManifests,
+    LuaInstallabilityService installability,
     SteamAutoCrackService sac,
     AppliedFixIndexService fixIndex)
 {
@@ -47,7 +49,7 @@ public class ManifestJobFactory(
             (_, progress, ct) => needsKey
                 ? hubcap.DownloadManifestAsync(appId.ToString(), settings.HubcapApiKey ?? "", progress, ct)
                 : api.DownloadManifestAsync(appId.ToString(), sourceName, gameName, progress, ct),
-            (file, _, _) => Task.FromResult(InstallManifest(file, appId, title)),
+            (file, item, ct) => InstallManifestAsync(file, item, appId, title, ct),
             confirm,
             onFinished,
             onReveal);
@@ -68,7 +70,7 @@ public class ManifestJobFactory(
             Resources.Strings.Downloads_Kind_Dlc,
             covers.GetLocalPath(appId),
             (_, progress, ct) => api.GenerateDlcAsync(appId.ToString(), baseAppId, gameName, progress, ct),
-            (file, _, _) => Task.FromResult(InstallManifest(file, appId, title)),
+            (file, item, ct) => InstallManifestAsync(file, item, appId, title, ct),
             ConfirmAsync: null,
             OnFinished: onFinished,
             OnReveal: onReveal);
@@ -251,9 +253,8 @@ public class ManifestJobFactory(
             var sized = await ResolveSharedAsync(selections[i], ct);
 
             // Resolve the manifest, fetching it into depotcache if Steam doesn't already have it. This is
-            // what lets a depot be downloaded at all when the game was added with "Auto Update Apps" on,
-            // which comments out the pins and skips the manifest files. Skipped for a depot already
-            // finished — its bytes are on disk and nothing will re-read the manifest.
+            // what lets a depot be downloaded at all when the game's manifests were never fetched.
+            // Skipped for a depot already finished — its bytes are on disk and nothing will re-read it.
             // `prep` (not the download-phase caption) is the step text here: EnsureManifestAsync appends
             // "· fetching manifest" to whatever it's given, so passing the other string would relabel the
             // row mid-pre-flight as though depots were already downloading.
@@ -418,72 +419,20 @@ public class ManifestJobFactory(
         DownloadItem item, DepotSelection sel, string step, CancellationToken ct)
     {
         // Already on disk (a previous run, a pinned install, or Steam's own copy): no request at all.
-        // ResolveManifestPath only accepts a file that actually parses as this depot's manifest.
         if (depotTool.ResolveManifestPath(sel.DepotId, sel.ManifestId!) is { } have) return have;
-
-        // Nothing usable — but something may still be sitting there under the right name. It has to go
-        // before the fetch, or InstallManifestFile will skip the copy and hand the bad file straight back.
-        depotTool.DiscardCachedManifest(sel.DepotId, sel.ManifestId!);
 
         if (!depotTool.CanFetchManifests)
             throw new DownloadAbortedException(Resources.Strings.Depot_Err_SignIn);
 
         OnUi(() => item.Detail = $"{step} · {Resources.Strings.Downloads_Depot_FetchingManifest}");
-
-        DownloadedFile staged;
         try
         {
-            staged = await api.DownloadDepotManifestAsync(sel.DepotId, sel.ManifestId!, null, ct);
-        }
-        catch (AuthException)
-        {
-            // Signed out between opening the picker and the download starting.
-            throw new DownloadAbortedException(Resources.Strings.Depot_Err_SignIn);
-        }
-
-        // The API is expected to serve raw manifest bytes, but has been observed returning them inside
-        // a ZIP (a single entry named "z"). Sniff rather than assume, exactly as InstallManifest does for
-        // lua/zip: writing the wrapper into depotcache yields a file SteamKit rejects with
-        // "Unrecognized magic value 4034B50" (0x04034B50 being the PK header), and it is sticky
-        // once written because InstallManifestFile skips an existing destination.
-        string unzipDir = Path.Combine(Path.GetDirectoryName(staged.FilePath)!, "mf_" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            string manifestFile = staged.FilePath;
-            if (IsZip(staged.FilePath))
-            {
-                Directory.CreateDirectory(unzipDir);
-                using var archive = ZipFile.OpenRead(staged.FilePath);
-                var entry = archive.Entries.FirstOrDefault(e => !string.IsNullOrEmpty(e.Name))
-                    ?? throw new DownloadAbortedException(Resources.Strings.Depot_Err_NoManifest);
-
-                // InstallManifestFile names the destination after this file, so it must already carry
-                // the <depot>_<manifest>.manifest name; the entry inside the zip is just called "z".
-                manifestFile = Path.Combine(unzipDir, $"{sel.DepotId}_{sel.ManifestId}.manifest");
-                entry.ExtractToFile(manifestFile, overwrite: true);
-            }
-
-            // Check BEFORE writing. A bad file that reaches depotcache is sticky, so every later run
-            // resolves it locally and fails identically with no way back short of deleting it by hand.
-            if (!IsSteamManifest(manifestFile))
-                throw new DownloadAbortedException(Resources.Strings.Depot_Err_NoManifest);
-
-            // Reuse the same depotcache write that manifest installs already use: it keeps the
-            // <depot>_<manifest>.manifest name, skips an identical existing file and stamps the mtime.
-            var result = installer.InstallManifestFile(manifestFile);
-            if (result.AnyFailed)
-                throw new DownloadAbortedException(result.Error ?? Resources.Strings.Depot_Err_NoManifest);
+            return await depotManifests.EnsureManifestAsync(sel.DepotId, sel.ManifestId!, null, ct);
         }
         finally
         {
-            DeleteStaged(staged.FilePath);
-            try { if (Directory.Exists(unzipDir)) Directory.Delete(unzipDir, recursive: true); } catch { }
+            OnUi(() => item.Detail = step);
         }
-
-        OnUi(() => item.Detail = step);
-
-        return depotTool.ResolveManifestPath(sel.DepotId, sel.ManifestId!)
-               ?? throw new DownloadAbortedException(Resources.Strings.Depot_Err_NoManifest);
     }
 
     /// <summary>Marshal an observable-property write onto the dispatcher (this runs on a worker).</summary>
@@ -494,13 +443,17 @@ public class ManifestJobFactory(
 
     /// <summary>
     /// Install a downloaded manifest/lua into Steam and turn the result into a user-facing message.
+    /// After the lua lands, <see cref="LuaInstallabilityService"/> makes sure every content depot has
+    /// an active manifest pin and a manifest in depotcache — without that Steam cannot install an app
+    /// the user doesn't own ("NO INTERNET CONNECTION").
     /// </summary>
     /// <remarks>
     /// The file is always staged as "&lt;appid&gt;.zip", but some sources return a BARE .lua with no zip
     /// wrapper. Unzipping that throws "End of Central Directory record could not be found", so the
     /// bytes are sniffed rather than the extension trusted.
     /// </remarks>
-    private JobResult InstallManifest(DownloadedFile file, long appId, string gameName)
+    private async Task<JobResult> InstallManifestAsync(
+        DownloadedFile file, DownloadItem item, long appId, string gameName, CancellationToken ct)
     {
         try
         {
@@ -513,13 +466,57 @@ public class ManifestJobFactory(
                 return new JobResult(false,
                     string.Format(Resources.Strings.Add_Status_InstallFailed, result.Failed.Count));
 
-            string message = result.ManifestCount > 0
-                ? string.Format(Resources.Strings.Add_Status_AddedManifests, gameName, result.ManifestCount)
-                : string.Format(Resources.Strings.Add_Status_AddedFetch, gameName);
+            int manifestCount = result.ManifestCount;
+            string? warning = null;
+            bool ok = true;
+            string? installedPath = installer.ReadInstalledLua(appId);
+
+            if (installedPath is not null && result.LuaInstalled)
+            {
+                var progress = new Progress<string>(s => OnUi(() => item.Detail = s));
+                bool preferPublic = result.BuildId is null && settings.AutoUpdateApps;
+                InstallabilityResult ensure;
+                try
+                {
+                    ensure = await installability.EnsureInstallableAsync(
+                        appId, installedPath, preferPublic, progress, ct);
+                }
+                finally
+                {
+                    OnUi(() => item.Detail = null);
+                }
+
+                manifestCount += ensure.ManifestsInstalled;
+                if (ensure.ParseFailed)
+                {
+                    ok = false;
+                    warning = string.Format(Resources.Strings.Add_Status_ManifestParseFailed, gameName);
+                }
+                else if (ensure.Error is not null)
+                {
+                    ok = false;
+                    warning = string.Format(Resources.Strings.Add_Status_ManifestWriteFailed, gameName, ensure.Error);
+                }
+                else if (ensure.NeedsSignIn)
+                {
+                    ok = false;
+                    warning = string.Format(Resources.Strings.Add_Status_ManifestSignIn, gameName);
+                }
+                else if (ensure.Failed.Count + ensure.Unresolved.Count > 0)
+                {
+                    ok = false;
+                    warning = string.Format(Resources.Strings.Add_Status_ManifestWarning, gameName,
+                        ensure.Failed.Count + ensure.Unresolved.Count);
+                }
+            }
+
+            string message = warning ?? (manifestCount > 0
+                ? string.Format(Resources.Strings.Add_Status_AddedManifests, gameName, manifestCount)
+                : string.Format(Resources.Strings.Add_Status_Added, gameName));
 
             // Where it LANDED, not where it was staged: file.FilePath is deleted by the finally below,
             // so returning it handed callers a path guaranteed not to exist.
-            return new JobResult(true, message, installer.ReadInstalledLua(appId));
+            return new JobResult(ok, message, installedPath);
         }
         finally
         {
@@ -542,8 +539,8 @@ public class ManifestJobFactory(
         {
             bool isZip = file.FileName.EndsWith(".zip", StringComparison.OrdinalIgnoreCase);
             var result = isZip
-                ? installer.InstallZip(file.FilePath, appId, forceLocked: true)
-                : installer.InstallLuaFile(file.FilePath, appId, forceLocked: true);
+                ? installer.InstallZip(file.FilePath, appId)
+                : installer.InstallLuaFile(file.FilePath, appId);
 
             if (result.AnyFailed)
             {
@@ -936,36 +933,8 @@ public class ManifestJobFactory(
     /// True if the file begins with the ZIP local-file-header magic (PK\x03\x04). A bare .lua (or any
     /// non-zip a source returned under a .zip name) returns false, so it installs as a loose lua.
     /// </summary>
-    public static bool IsZip(string path)
-    {
-        try
-        {
-            using var fs = File.OpenRead(path);
-            Span<byte> sig = stackalloc byte[4];
-            return fs.Read(sig) == 4 && sig[0] == 0x50 && sig[1] == 0x4B && sig[2] == 0x03 && sig[3] == 0x04;
-        }
-        catch { return false; }
-    }
-
-    /// <summary>
-    /// True if the file starts with Steam's depot-manifest magic (0x71F617D0, little-endian on disk).
-    /// A cheap guard against storing something that merely arrived under a .manifest name.
-    /// </summary>
-    private static bool IsSteamManifest(string path)
-    {
-        try
-        {
-            using var fs = File.OpenRead(path);
-            Span<byte> sig = stackalloc byte[4];
-            return fs.Read(sig) == 4 &&
-                   sig[0] == 0xD0 && sig[1] == 0x17 && sig[2] == 0xF6 && sig[3] == 0x71;
-        }
-        catch { return false; }
-    }
+    public static bool IsZip(string path) => FileSniff.IsZip(path);
 
     /// <summary>Best-effort delete of a staged download once it has been consumed.</summary>
-    public static void DeleteStaged(string path)
-    {
-        try { if (File.Exists(path)) File.Delete(path); } catch { /* best effort */ }
-    }
+    public static void DeleteStaged(string path) => FileSniff.DeleteStaged(path);
 }

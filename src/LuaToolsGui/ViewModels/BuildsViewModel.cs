@@ -12,8 +12,8 @@ namespace LuaToolsGui.ViewModels;
 
 /// <summary>
 /// One depot/DLC row in the Builds page's breakdown. Title = name or "Depot"; Meta = id · size · os ·
-/// lang. ManifestId is this lua's ACTIVE pin, CommentedManifestId a pin that exists but was commented
-/// out by "Auto Update Apps", and PublicManifestId what Steam currently ships.
+/// lang. ManifestId is this lua's ACTIVE pin, CommentedManifestId a pin that exists but is commented
+/// out, and PublicManifestId what Steam currently ships.
 /// </summary>
 public record DepotRow(
     long Id, string Title, string Meta, bool IsDlc, bool IsShared, string SteamDbUrl,
@@ -888,7 +888,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>, IGa
             {
                 // An ACTIVE pin means the user deliberately locked this build, so it wins outright and
                 // must never be silently upgraded. Otherwise take the build Steam ships today: a
-                // commented-out pin means "Auto Update Apps" is on, i.e. the user wants to track latest,
+                // commented-out pin means the depot is not pinned, i.e. the user wants to track latest,
                 // so downloading the build the lua originally shipped with would be the wrong version.
                 // The commented pin is a last resort only, for depots with no public manifest at all
                 // (beta-branch-only content), where it's the sole version we know of.

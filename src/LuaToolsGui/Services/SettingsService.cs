@@ -13,9 +13,10 @@ public class AppSettings
     public string? SelectedMode { get; set; }
 
     // ── Install behavior ─────────────────────────────────────────────
-    // When true (default), installs comment out setManifestid() lines and skip copying .manifest
-    // files, so games aren't pinned to a version and Steam keeps them updated. Nullable so we can
-    // tell "never set" (→ default ON) from an explicit user choice.
+    // When true (default), installs pin depots to the latest public manifests (and fetch them) so
+    // games stay updated. When false, the lua's own manifest pins are kept. Pins are always active:
+    // Steam cannot fetch manifests for an app the user doesn't own. Nullable so we can tell
+    // "never set" (→ default ON) from an explicit user choice.
     public bool? AutoUpdateApps { get; set; }
 
     // When true (default), donate spare Steam decryption keys to the community pool. Nullable so

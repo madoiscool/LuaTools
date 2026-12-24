@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Megnyitás</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Visszaállítás automatikusra</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Játékok automatikus frissítése (ne zárolja a manifesteket)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Verzió rögzítése nélkül telepít, így a Steam naprakészen tartja a játékokat. Kapcsold ki, hogy a játékokat a letöltött verzióra zárold.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>A legújabb nyilvános manifestekkel telepít, hogy a játékok naprakészek maradjanak. Kapcsold ki, hogy a letöltött lua verzióját megtartsd.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Visszafejtő kulcsok adományozása</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Oszd meg a felesleges Steam-depó visszafejtő kulcsaidat, hogy bővítsd a közösségi készletet. Csak ellenőrzött kulcsok kerülnek elküldésre — fiókadatok vagy személyes adatok nélkül.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>A Steam nem található</value></data>
@@ -665,4 +665,10 @@ Mégse - letöltés folytatása</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Ez nem LuaCloud-kulcs. Másold ki a lua.tools/cloud oldalról; lc_ előtaggal kezdődik.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Előbb jelentkezz be a LuaToolsba, vagy illeszd be a kulcsod a lua.tools/cloud oldalról.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>A LuaCloud beállítva. Indítsd újra a Steamet a szinkronizálás elindításához.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>{0} hozzáadva.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>{0} hozzáadva, de {1} manifest(ek) nem lettek letöltve. A Steam előfordulhat, hogy nem tudja telepíteni.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>{0} hozzáadva, de jelentkezz be a manifestek letöltéséhez, hogy a Steam telepíthesse.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>{0} hozzáadva, de a lua nem frissíthető a manifest-tűkkel: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Manifestek letöltése · {0} / {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>{0} hozzáadva, de a telepített lua nem olvasható a manifestek ellenőrzéséhez.</value></data>
 </root>

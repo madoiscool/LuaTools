@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Buka</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Setel ulang ke otomatis</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Perbarui gim secara otomatis (jangan kunci manifest)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Memasang tanpa menyematkan versi, sehingga Steam menjaga gim tetap diperbarui. Matikan untuk mengunci gim pada versi yang diunduh.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Memasang dengan manifes publik terbaru agar game tetap diperbarui. Matikan untuk mempertahankan versi dari lua yang diunduh.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Sumbangkan kunci dekripsi</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Bagikan kunci dekripsi depot Steam yang tidak terpakai untuk memperbesar kumpulan komunitas. Hanya kunci tervalidasi yang dikirim — tanpa info akun atau data pribadi.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam tidak ditemukan</value></data>
@@ -665,4 +665,10 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Itu bukan kunci LuaCloud. Salin dari lua.tools/cloud; kuncinya diawali lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Masuk ke LuaTools dulu, atau tempel kunci dari lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud sudah disiapkan. Mulai ulang Steam untuk mulai menyinkronkan.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>{0} ditambahkan.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>{0} ditambahkan, tetapi {1} manifes tidak dapat diunduh. Steam mungkin tidak dapat memasangnya.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>{0} ditambahkan, tetapi masuk untuk mengunduh manifes agar Steam dapat memasangnya.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>{0} ditambahkan, tetapi tidak dapat memperbarui lua dengan pin manifes: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Mengunduh manifes · {0} dari {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>{0} ditambahkan, tetapi lua yang terpasang tidak dapat dibaca untuk memverifikasi manifes.</value></data>
 </root>

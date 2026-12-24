@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Открыть</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Сбросить на авто</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Автообновление игр (не блокировать манифесты)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Устанавливает без фиксации версии, чтобы Steam обновлял игры. Отключите, чтобы зафиксировать игры на скачанной версии.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Устанавливает с последними публичными манифестами, чтобы игры оставались обновлёнными. Отключите, чтобы сохранить версию из скачанного lua.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Пожертвовать ключи расшифровки</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Поделитесь лишними ключами расшифровки депо Steam, чтобы пополнить общий пул сообщества. Отправляются только проверенные ключи — без данных аккаунта или личной информации.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam не найден</value></data>
@@ -665,4 +665,10 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Это не ключ LuaCloud. Скопируйте его с lua.tools/cloud; он начинается с lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Сначала войдите в LuaTools или вставьте ключ с lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud настроен. Перезапустите Steam, чтобы начать синхронизацию.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Добавлено {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Добавлено {0}, но не удалось загрузить манифестов: {1}. Steam может не суметь установить игру.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Добавлено {0}, но войдите в аккаунт, чтобы загрузить манифесты и Steam смог установить игру.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Добавлено {0}, но не удалось обновить lua с привязками манифестов: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Загрузка манифестов · {0} из {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Добавлено {0}, но не удалось прочитать установленный lua для проверки манифестов.</value></data>
 </root>

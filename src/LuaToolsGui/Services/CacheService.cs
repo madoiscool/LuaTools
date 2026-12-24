@@ -63,10 +63,21 @@ public class CacheData
 /// </summary>
 public class CacheService
 {
-    private static readonly string Dir =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LuaToolsGui");
-    private static readonly string FilePath = Path.Combine(Dir, "cache.json");
-    private static readonly string TmpPath = FilePath + ".tmp";
+    private readonly string _dir;
+    private readonly string _filePath;
+    private readonly string _tmpPath;
+
+    public CacheService() : this(Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LuaToolsGui")) { }
+
+    /// <summary>Test seam: keep cache bookkeeping inside a throwaway folder.</summary>
+    internal CacheService(string root)
+    {
+        _dir = root;
+        _filePath = Path.Combine(root, "cache.json");
+        _tmpPath = _filePath + ".tmp";
+        Load();
+    }
 
     /// <summary>
     /// Serializes every read-modify-write of the cache.
@@ -82,8 +93,6 @@ public class CacheService
     private readonly object _gate = new();
 
     private CacheData _cache = new();
-
-    public CacheService() => Load();
 
     /// <summary>OpenSteamTools: the release tag last installed (for the up-to-date check).</summary>
     public string? OpenSteamToolsInstalledVersion
@@ -239,8 +248,8 @@ public class CacheService
     {
         try
         {
-            if (File.Exists(FilePath))
-                _cache = JsonSerializer.Deserialize<CacheData>(File.ReadAllText(FilePath)) ?? new CacheData();
+            if (File.Exists(_filePath))
+                _cache = JsonSerializer.Deserialize<CacheData>(File.ReadAllText(_filePath)) ?? new CacheData();
         }
         catch
         {
@@ -273,18 +282,18 @@ public class CacheService
             && _cache.SteamAutoCrackCheckedAtMs == 0;
         if (empty)
         {
-            try { if (File.Exists(FilePath)) File.Delete(FilePath); } catch { /* best effort */ }
+            try { if (File.Exists(_filePath)) File.Delete(_filePath); } catch { /* best effort */ }
             return;
         }
 
-        Directory.CreateDirectory(Dir);
+        Directory.CreateDirectory(_dir);
 
         // Write-then-move, the same shape SettingsService uses. A bare WriteAllText that is interrupted
         // (crash, power loss, or a second writer) leaves truncated JSON, and Load() answers that by
         // resetting to an empty cache — silently discarding everything, including the permanent
         // DonatedAppIds list. File.Move over an existing file is atomic on NTFS.
         string json = JsonSerializer.Serialize(_cache, new JsonSerializerOptions { WriteIndented = true });
-        File.WriteAllText(TmpPath, json);
-        File.Move(TmpPath, FilePath, overwrite: true);
+        File.WriteAllText(_tmpPath, json);
+        File.Move(_tmpPath, _filePath, overwrite: true);
     }
 }

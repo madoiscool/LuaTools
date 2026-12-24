@@ -8,8 +8,16 @@ namespace LuaToolsGui.Services;
 /// Resolves the Steam install location: auto-detected from the registry, or a user override.
 /// Detection confirms the folder actually contains steam.exe.
 /// </summary>
-public class SteamService(SettingsService settings)
+public class SteamService
 {
+    private readonly SettingsService? _settings;
+    private readonly string? _testPath;
+
+    public SteamService(SettingsService settings) => _settings = settings;
+
+    /// <summary>Test seam: point at a throwaway Steam folder instead of the registry/settings.</summary>
+    internal SteamService(string? effectivePath) => _testPath = effectivePath;
+
     // Known 64-bit Steam registry locations, in priority order.
     private static readonly (RegistryHive Hive, RegistryView View, string SubKey, string Value)[] RegistryLocations =
     [
@@ -26,12 +34,13 @@ public class SteamService(SettingsService settings)
     {
         get
         {
-            string? overridePath = settings.SteamPathOverride;
+            if (_testPath is not null) return Normalize(_testPath);
+            string? overridePath = _settings?.SteamPathOverride;
             return !string.IsNullOrWhiteSpace(overridePath) ? Normalize(overridePath) : AutoDetectedPath;
         }
     }
 
-    public bool IsOverridden => !string.IsNullOrWhiteSpace(settings.SteamPathOverride);
+    public bool IsOverridden => _testPath is not null || !string.IsNullOrWhiteSpace(_settings?.SteamPathOverride);
 
     /// <summary>
     /// The Steam client's UI language ("english", "schinese", "brazilian", ...), or null if unreadable.

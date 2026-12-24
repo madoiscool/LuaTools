@@ -20,83 +20,90 @@ public partial class App : Application
     public App()
     {
         _host = Host.CreateDefaultBuilder()
-            .ConfigureServices(services =>
-            {
-                services.AddSingleton<SettingsService>();
-                services.AddSingleton<CacheService>();
-                services.AddSingleton<SteamService>();
-                services.AddSingleton<SteamAppListCache>();
-                services.AddSingleton<SteamAppInfoCache>();
-                services.AddSingleton<CoverCache>();
-                services.AddSingleton<ToastService>();
-                services.AddSingleton<SteamDepotInfo>();
-                services.AddSingleton<LuaVault>();
-                services.AddSingleton<LuaGameList>();
-                services.AddSingleton<Services.AppInfo.LaunchModStore>();
-                services.AddSingleton<Services.AppInfo.LaunchOptionsService>();
-                services.AddSingleton<LuaInstaller>();
-                services.AddSingleton<SteamLibraryService>();
-                services.AddSingleton<DonateKeysService>();
-                services.AddSingleton<AnalyticsService>();
-                services.AddSingleton<GithubProxy>();
-                services.AddSingleton<HardwareAppIdService>();
-                services.AddSingleton<SteamlessService>();
-                services.AddSingleton<SteamAutoCrackService>();
-                services.AddSingleton<CloudRedirectService>();
-                services.AddSingleton<DepotDownloaderService>();
-                services.AddSingleton<DepotCacheMigrationService>();
-                services.AddSingleton<AppliedFixIndexService>();
-                services.AddSingleton<Services.GameData.StatsHelperClient>();
-                services.AddSingleton<Services.GameData.GameStatsService>();
-                services.AddSingleton<Services.GameData.PlaytimeService>();
-                services.AddSingleton<Services.GameData.AchievementIconCache>();
-                services.AddSingleton<UnlockerService>();
-                services.AddSingleton<PluginInstallerService>();
-                services.AddTransient<DropInstallViewModel>(); // one per page (Home, Add)
-                services.AddSingleton<AuthService>();
-                services.AddSingleton<LuaToolsApiClient>();
-                services.AddSingleton<HubcapService>();
-                services.AddSingleton<UpdateService>();
-                // Central download queue. Singleton + hosted service (same pattern as HttpServerService
-                // below): the hosted lifetime runs the scheduler pump, and view models resolve the same
-                // instance to enqueue and observe.
-                services.AddSingleton<Services.Downloads.DownloadQueue>();
-                services.AddHostedService(sp => sp.GetRequiredService<Services.Downloads.DownloadQueue>());
-                services.AddSingleton<Services.Downloads.ManifestJobFactory>();
-                // Hook loader infrastructure
-                services.AddSingleton<PluginAddService>();
-                services.AddSingleton<HttpServerService>();
-                services.AddHostedService(sp => sp.GetRequiredService<HttpServerService>());
-                // Also resolvable as a plain singleton (not just IHostedService) so PluginInstallerService
-                // can call ReloadPluginFilesAsync() after install/uninstall. Same pattern as HttpServerService.
-                services.AddSingleton<CefInjectorService>();
-                services.AddHostedService(sp => sp.GetRequiredService<CefInjectorService>());
-                services.AddSingleton<DownloadViewModel>();
-                services.AddSingleton<SettingsViewModel>();
-                services.AddSingleton<ManageViewModel>();
-                services.AddSingleton<BuildsViewModel>();
-                services.AddTransient<LaunchOptionsViewModel>(); // one per dialog
-                services.AddSingleton<HomeViewModel>();
-                services.AddSingleton<ModeViewModel>();
-                services.AddSingleton<FixesViewModel>();
-                services.AddSingleton<GameToolsViewModel>();
-                services.AddSingleton<DownloadsViewModel>();
-                services.AddSingleton<PluginViewModel>();
-                services.AddSingleton<OnboardingViewModel>();
-                services.AddSingleton<MainViewModel>();
-                // Pages resolved by NavigationView via the DI service provider.
-                services.AddSingleton<HomeView>();
-                services.AddSingleton<DownloadView>();
-                services.AddSingleton<DownloadsView>();
-                services.AddSingleton<ManageView>();
-                services.AddSingleton<BuildsView>();
-                services.AddSingleton<ModeView>();
-                services.AddSingleton<FixesView>();
-                services.AddSingleton<PluginView>();
-                services.AddSingleton<SettingsView>();
-                services.AddSingleton<MainWindow>();
-            })
+            .ConfigureServices(ConfigureServices)
             .Build();
+    }
+
+    /// <summary>All app services. Extracted so a test can build the same graph and catch a missing
+    /// registration before startup does.</summary>
+    internal static void ConfigureServices(IServiceCollection services)
+    {
+        services.AddSingleton<SettingsService>();
+        services.AddSingleton<CacheService>();
+        services.AddSingleton<SteamService>();
+        services.AddSingleton<SteamAppListCache>();
+        services.AddSingleton<SteamAppInfoCache>();
+        services.AddSingleton<CoverCache>();
+        services.AddSingleton<ToastService>();
+        services.AddSingleton<SteamDepotInfo>();
+        services.AddSingleton<LuaVault>();
+        services.AddSingleton<LuaGameList>();
+        services.AddSingleton<Services.AppInfo.LaunchModStore>();
+        services.AddSingleton<Services.AppInfo.LaunchOptionsService>();
+        services.AddSingleton<LuaInstaller>();
+        services.AddSingleton<DepotManifestService>();
+        services.AddSingleton<IManifestFetcher>(sp => sp.GetRequiredService<DepotManifestService>());
+        services.AddSingleton<LuaInstallabilityService>();
+        services.AddSingleton<SteamLibraryService>();
+        services.AddSingleton<DonateKeysService>();
+        services.AddSingleton<AnalyticsService>();
+        services.AddSingleton<GithubProxy>();
+        services.AddSingleton<HardwareAppIdService>();
+        services.AddSingleton<SteamlessService>();
+        services.AddSingleton<SteamAutoCrackService>();
+        services.AddSingleton<CloudRedirectService>();
+        services.AddSingleton<DepotDownloaderService>();
+        services.AddSingleton<DepotCacheMigrationService>();
+        services.AddSingleton<AppliedFixIndexService>();
+        services.AddSingleton<Services.GameData.StatsHelperClient>();
+        services.AddSingleton<Services.GameData.GameStatsService>();
+        services.AddSingleton<Services.GameData.PlaytimeService>();
+        services.AddSingleton<Services.GameData.AchievementIconCache>();
+        services.AddSingleton<UnlockerService>();
+        services.AddSingleton<PluginInstallerService>();
+        services.AddTransient<DropInstallViewModel>(); // one per page (Home, Add)
+        services.AddSingleton<AuthService>();
+        services.AddSingleton<LuaToolsApiClient>();
+        services.AddSingleton<HubcapService>();
+        services.AddSingleton<UpdateService>();
+        // Central download queue. Singleton + hosted service (same pattern as HttpServerService
+        // below): the hosted lifetime runs the scheduler pump, and view models resolve the same
+        // instance to enqueue and observe.
+        services.AddSingleton<Services.Downloads.DownloadQueue>();
+        services.AddHostedService(sp => sp.GetRequiredService<Services.Downloads.DownloadQueue>());
+        services.AddSingleton<Services.Downloads.ManifestJobFactory>();
+        // Hook loader infrastructure
+        services.AddSingleton<PluginAddService>();
+        services.AddSingleton<HttpServerService>();
+        services.AddHostedService(sp => sp.GetRequiredService<HttpServerService>());
+        // Also resolvable as a plain singleton (not just IHostedService) so PluginInstallerService
+        // can call ReloadPluginFilesAsync() after install/uninstall. Same pattern as HttpServerService.
+        services.AddSingleton<CefInjectorService>();
+        services.AddHostedService(sp => sp.GetRequiredService<CefInjectorService>());
+        services.AddSingleton<DownloadViewModel>();
+        services.AddSingleton<SettingsViewModel>();
+        services.AddSingleton<ManageViewModel>();
+        services.AddSingleton<BuildsViewModel>();
+        services.AddTransient<LaunchOptionsViewModel>(); // one per dialog
+        services.AddSingleton<HomeViewModel>();
+        services.AddSingleton<ModeViewModel>();
+        services.AddSingleton<FixesViewModel>();
+        services.AddSingleton<GameToolsViewModel>();
+        services.AddSingleton<DownloadsViewModel>();
+        services.AddSingleton<PluginViewModel>();
+        services.AddSingleton<OnboardingViewModel>();
+        services.AddSingleton<MainViewModel>();
+        // Pages resolved by NavigationView via the DI service provider.
+        services.AddSingleton<HomeView>();
+        services.AddSingleton<DownloadView>();
+        services.AddSingleton<DownloadsView>();
+        services.AddSingleton<ManageView>();
+        services.AddSingleton<BuildsView>();
+        services.AddSingleton<ModeView>();
+        services.AddSingleton<FixesView>();
+        services.AddSingleton<PluginView>();
+        services.AddSingleton<SettingsView>();
+        services.AddSingleton<MainWindow>();
     }
 
     private UpdateService Updates => _host.Services.GetRequiredService<UpdateService>();

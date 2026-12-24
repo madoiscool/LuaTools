@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Deschide</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Resetează la automat</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Actualizează automat jocurile (nu bloca manifestele)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instalează fără a fixa o versiune, astfel încât Steam să mențină jocurile actualizate. Dezactivează pentru a bloca jocurile pe versiunea descărcată.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instalează cu cele mai recente manifeste publice pentru ca jocurile să rămână actualizate. Dezactivează pentru a păstra versiunea din lua descărcat.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Donează chei de decriptare</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Partajează cheile de decriptare ale depozitelor Steam pe care nu le folosești pentru a mări fondul comunității. Se trimit doar chei validate — fără informații despre cont sau date personale.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam nu a fost găsit</value></data>
@@ -665,4 +665,10 @@ Anulare - continuă descărcarea</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Aceasta nu este o cheie LuaCloud. Copiaz-o de pe lua.tools/cloud; începe cu lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Conectează-te mai întâi la LuaTools sau lipește cheia de pe lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud este configurat. Repornește Steam pentru a începe sincronizarea.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Adăugat {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Adăugat {0}, dar {1} manifest(e) nu au putut fi descărcate. Este posibil ca Steam să nu îl poată instala.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Adăugat {0}, dar autentifică-te pentru a descărca manifestele ca Steam să îl poată instala.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Adăugat {0}, dar nu s-a putut actualiza lua cu fixările de manifest: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Se descarcă manifestele · {0} din {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Adăugat {0}, dar lua instalat nu a putut fi citit pentru a verifica manifestele.</value></data>
 </root>

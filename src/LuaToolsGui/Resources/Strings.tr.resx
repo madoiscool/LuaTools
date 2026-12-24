@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Aç</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Otomatiğe sıfırla</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Uygulamaları otomatik güncelle (manifestoları kilitleme)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Bir sürümü sabitlemeden kurar, böylece Steam oyunları güncel tutar. Oyunları indirilen sürüme kilitlemek için kapatın.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Oyunların güncel kalması için en son genel manifestlerle yükler. İndirilen lua'daki sürümü korumak için kapatın.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Şifre çözme anahtarları bağışla</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Topluluk havuzunu büyütmek için fazlalık Steam depo şifre çözme anahtarlarını paylaşın. Yalnızca doğrulanmış anahtarlar gönderilir — hesap bilgisi veya kişisel veri içermez.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam bulunamadı</value></data>
@@ -665,4 +665,10 @@ Hayır - durdur ama dosyaları koru
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Bu bir LuaCloud anahtarı değil. lua.tools/cloud adresinden kopyala; lc_ ile başlar.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Önce LuaTools'a giriş yap veya anahtarını lua.tools/cloud adresinden yapıştır.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud kuruldu. Eşitlemeyi başlatmak için Steam'i yeniden başlat.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>{0} eklendi.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>{0} eklendi, ancak {1} manifest indirilemedi. Steam bunu yükleyemeyebilir.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>{0} eklendi, ancak Steam'in yükleyebilmesi için manifestleri indirmek üzere giriş yapın.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>{0} eklendi, ancak lua manifest sabitlemeleriyle güncellenemedi: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Manifestler indiriliyor · {0}/{1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>{0} eklendi, ancak manifestleri doğrulamak için yüklenen lua okunamadı.</value></data>
 </root>
