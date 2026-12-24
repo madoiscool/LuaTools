@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Otwórz</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Przywróć automatyczne</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Automatycznie aktualizuj gry (nie blokuj manifestów)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instaluje bez przypinania wersji, dzięki czemu Steam aktualizuje gry. Wyłącz, aby zablokować gry na pobranej wersji.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instaluje z najnowszymi publicznymi manifestami, aby gry były aktualne. Wyłącz, aby zachować wersję z pobranego lua.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Przekaż klucze deszyfrujące</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Udostępnij zbędne klucze deszyfrujące depotów Steam, aby powiększyć pulę społeczności. Wysyłane są tylko zweryfikowane klucze — bez informacji o koncie ani danych osobowych.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Nie znaleziono Steam</value></data>
@@ -665,4 +665,10 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>To nie jest klucz LuaCloud. Skopiuj go z lua.tools/cloud; zaczyna się od lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Najpierw zaloguj się do LuaTools albo wklej klucz z lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud jest skonfigurowany. Uruchom ponownie Steam, aby rozpocząć synchronizację.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Dodano {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Dodano {0}, ale nie udało się pobrać {1} manifest(ów). Steam może nie być w stanie go zainstalować.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Dodano {0}, ale zaloguj się, aby pobrać manifesty, żeby Steam mógł go zainstalować.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Dodano {0}, ale nie udało się zaktualizować lua o przypięcia manifestów: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Pobieranie manifestów · {0} z {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Dodano {0}, ale nie udało się odczytać zainstalowanego lua, aby zweryfikować manifesty.</value></data>
 </root>

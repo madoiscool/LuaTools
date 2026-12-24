@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>開く</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>自動にリセット</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>アプリを自動更新（マニフェストをロックしない）</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>バージョンを固定せずにインストールするため、Steamがゲームを最新の状態に保ちます。オフにすると、ゲームをダウンロードしたバージョンに固定します。</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>最新の公開マニフェストでインストールし、ゲームを最新の状態に保ちます。オフにすると、ダウンロードした lua のバージョンを保持します。</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>復号鍵を寄付</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>余ったSteamのデポ復号鍵を共有して、コミュニティのプールを拡大しましょう。送信されるのは検証済みの鍵のみで、アカウント情報や個人データは含まれません。</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steamが見つかりません</value></data>
@@ -665,4 +665,10 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>LuaCloud キーではありません。lua.tools/cloud からコピーしてください（lc_ で始まります）。</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>先に LuaTools にサインインするか、lua.tools/cloud からキーを貼り付けてください。</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud の設定が完了しました。Steam を再起動すると同期が始まります。</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>{0} を追加しました。</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>{0} を追加しましたが、マニフェスト {1} 件をダウンロードできませんでした。Steam でインストールできない可能性があります。</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>{0} を追加しましたが、Steam でインストールできるようマニフェストをダウンロードするにはサインインしてください。</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>{0} を追加しましたが、マニフェストの固定で lua を更新できませんでした：{1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>マニフェストを取得中 · {0}/{1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>{0} を追加しましたが、マニフェストを確認するためにインストール済みの lua を読み取れませんでした。</value></data>
 </root>

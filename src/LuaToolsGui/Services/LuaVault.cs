@@ -259,10 +259,9 @@ public class LuaVault
     // ── Writes ──────────────────────────────────────────────────────
 
     /// <summary>
-    /// Store a lua file as a variant. <paramref name="luaPath"/> must be the ORIGINAL file (the staged
-    /// download or extracted zip entry), NOT what ends up in stplug-in: an install with "Auto Update
-    /// Apps" on comments every setManifestid out, and a build variant without its pins is worthless.
-    /// Re-capturing identical bytes is a no-op that returns the existing variant (content-addressed).
+    /// Store a lua file as a variant. <paramref name="luaPath"/> is the installed file (pins intact);
+    /// a build variant without its pins is worthless. Re-capturing identical bytes is a no-op that
+    /// returns the existing variant (content-addressed).
     /// </summary>
     public LuaVariant? Capture(long appId, string luaPath, string kind, string? buildId = null, string? source = null)
     {
@@ -423,9 +422,8 @@ public class LuaVault
     }
 
     /// <summary>
-    /// Make a stored variant the one Steam uses. Copies the bytes VERBATIM. Deliberately NOT through
-    /// <see cref="LuaInstaller"/>, whose "Auto Update Apps" transform comments out setManifestid lines.
-    /// Running that here would un-pin the very build the user just chose.
+    /// Make a stored variant the one Steam uses. Copies the bytes VERBATIM, keeping the build's
+    /// manifest pins exactly as stored.
     /// </summary>
     public bool Apply(long appId, LuaVariant variant)
     {

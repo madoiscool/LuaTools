@@ -5,7 +5,8 @@ using System.Text.RegularExpressions;
 namespace LuaToolsGui.Services;
 
 /// <summary>Outcome of installing a downloaded artifact into Steam.</summary>
-public record InstallResult(bool LuaInstalled, int ManifestCount, IReadOnlyList<string> Failed, string? Error)
+public record InstallResult(bool LuaInstalled, int ManifestCount, IReadOnlyList<string> Failed, string? Error,
+    string? BuildId = null)
 {
     public bool AnyFailed => Failed.Count > 0 || Error is not null;
     public static InstallResult Fail(string error) => new(false, 0, [], error);
@@ -18,14 +19,14 @@ public record InstallResult(bool LuaInstalled, int ManifestCount, IReadOnlyList<
 /// Note the asymmetry, it is not a typo: stplug-in is under config (it is SteamTools'), depotcache is
 /// NOT (it is Steam's own, a sibling of steamapps). See <c>SteamService.DepotCacheDir</c>.
 ///
-/// When the "Auto Update Apps" setting is on (default), setManifestid() lines in the lua are
-/// commented out so the app isn't pinned to a version and Steam keeps it updated. When off, the
-/// lua is installed as-is (manifest pins intact). Manifest files are copied either way.
+/// Manifest pins are ALWAYS kept. Commenting them out (the old "Auto Update Apps" behaviour) left
+/// Steam with no manifest for an app the user doesn't own, so it tried to fetch one from Steam and
+/// failed with "NO INTERNET CONNECTION". <see cref="LuaInstallabilityService"/> now fetches the
+/// manifests and keeps the pins active; "Auto Update Apps" chooses the latest public manifest instead
+/// of the lua's pinned version.
 /// </summary>
-public partial class LuaInstaller(SteamService steam, SettingsService settings, CacheService cache, LuaVault vault)
+public partial class LuaInstaller(SteamService steam, CacheService cache, LuaVault vault)
 {
-    private bool AutoUpdate => settings.AutoUpdateApps;
-
     /// <summary>Raised (with the appid) whenever a lua is successfully installed, via any path (plugin,
     /// drag-drop, Add page, Fixes). The UI subscribes to refresh the library live. May fire on a
     /// background thread, so handlers must marshal to the UI thread.</summary>
@@ -45,13 +46,6 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
         var m = BuildIdRegex().Match(Path.GetFileNameWithoutExtension(path));
         return m.Success ? m.Groups[1].Value : null;
     }
-
-    /// <summary>
-    /// A lua named &lt;appid&gt;_&lt;buildid&gt;.lua must keep its manifest pins, even with "Auto Update Apps"
-    /// on. Those pins ARE the build. Installing it de-pinned would hand the user whatever version Steam
-    /// ships today while calling it the build they picked. Same reasoning as a Denuvo fix's forceLocked.
-    /// </summary>
-    private static bool KeepPinsFor(string? buildId, bool forceLocked) => forceLocked || buildId is not null;
 
     /// <summary>
     /// Store what was just written to stplug-in. Called with the INSTALLED file (not the staged source) so
@@ -89,40 +83,10 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
         catch { /* a subscriber blowing up must never fail an install */ }
     }
 
-    // setManifestid(depot, "manifestid", ...). Pins a depot to a fixed version. Commenting it out
-    // (and skipping the .manifest) lets Steam fetch the latest, so the app auto-updates.
-    [GeneratedRegex(@"^(\s*)(setManifestid\s*\()", RegexOptions.IgnoreCase)]
-    private static partial Regex SetManifestLineRegex();
-
-    /// <summary>Comment out every (uncommented) setManifestid line so the app isn't version-pinned.</summary>
-    private static string CommentOutManifestPins(string lua)
+    /// <summary>Write a lua to <paramref name="dest"/> verbatim (pins intact) and stamp its mtime.</summary>
+    private static void WriteLua(string sourceLuaPath, string dest)
     {
-        var lines = lua.Split('\n');
-        for (int i = 0; i < lines.Length; i++)
-        {
-            string trimmed = lines[i].TrimStart();
-            if (trimmed.StartsWith("--")) continue; // already commented
-            // Preserve the original leading whitespace, insert "-- " before setManifestid.
-            lines[i] = SetManifestLineRegex().Replace(lines[i], "$1-- $2");
-        }
-        return string.Join('\n', lines);
-    }
-
-    /// <summary>
-    /// Write a lua to <paramref name="dest"/>. Comments out manifest pins when AutoUpdate is on, UNLESS
-    /// <paramref name="forceLocked"/> is set (Denuvo fixes must stay version-pinned → keep setManifestid).
-    /// </summary>
-    private void WriteLua(string sourceLuaPath, string dest, bool forceLocked = false)
-    {
-        if (AutoUpdate && !forceLocked)
-        {
-            string lua = File.ReadAllText(sourceLuaPath);
-            File.WriteAllText(dest, CommentOutManifestPins(lua));
-        }
-        else
-        {
-            File.Copy(sourceLuaPath, dest, overwrite: true);
-        }
+        File.Copy(sourceLuaPath, dest, overwrite: true);
         StampNow(dest);
     }
 
@@ -136,9 +100,9 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     }
 
     /// <summary>Copy a bare &lt;appid&gt;.lua into stplug-in (overwrites). Used for DLC unlocks.
-    /// <paramref name="forceLocked"/> keeps manifest pins (for Denuvo fixes). The build id is read from
-    /// <paramref name="luaPath"/>'s own name, so a &lt;appid&gt;_&lt;buildid&gt;.lua is vaulted as that build.</summary>
-    public InstallResult InstallLua(string luaPath, long appId, bool forceLocked = false, string? source = null)
+    /// The build id is read from <paramref name="luaPath"/>'s own name, so a
+    /// &lt;appid&gt;_&lt;buildid&gt;.lua is vaulted as that build.</summary>
+    public InstallResult InstallLua(string luaPath, long appId, string? source = null)
     {
         string? dir = steam.StPlugInDir;
         if (dir is null) return InstallResult.Fail(Resources.Strings.Err_SteamNotFound);
@@ -149,10 +113,10 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
             string dest = Path.Combine(dir, $"{appId}.lua");
             string? buildId = BuildIdFromFileName(luaPath);
 
-            WriteLua(luaPath, dest, KeepPinsFor(buildId, forceLocked));
+            WriteLua(luaPath, dest);
             CaptureInstalled(appId, dest, buildId, source); // exactly what Steam now reads → the active build
             RecordLoaded(appId);
-            return new InstallResult(LuaInstalled: true, ManifestCount: 0, Failed: [], Error: null);
+            return new InstallResult(LuaInstalled: true, ManifestCount: 0, Failed: [], Error: null, BuildId: buildId);
         }
         catch (Exception ex)
         {
@@ -233,8 +197,8 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     /// Install a loose .lua file by its filename appid (&lt;appid&gt;.lua → stplug-in). The .lua at
     /// <paramref name="luaPath"/> may have any name; it's copied as &lt;appid&gt;.lua.
     /// </summary>
-    public InstallResult InstallLuaFile(string luaPath, long appId, bool forceLocked = false, string? source = null) =>
-        InstallLua(luaPath, appId, forceLocked, source);
+    public InstallResult InstallLuaFile(string luaPath, long appId, string? source = null) =>
+        InstallLua(luaPath, appId, source);
 
     /// <summary>Copy a loose .manifest into depotcache, keeping its (depot_manifest).manifest name.</summary>
     public InstallResult InstallManifestFile(string manifestPath)
@@ -263,9 +227,8 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
     /// <summary>
     /// Extract a manifest zip into Steam: the .lua → stplug-in (renamed to &lt;appid&gt;.lua),
     /// every *.manifest → depotcache. Zips may carry no manifests. That's fine. Best-effort.
-    /// <paramref name="forceLocked"/> keeps manifest pins (for Denuvo fixes).
     /// </summary>
-    public InstallResult InstallZip(string zipPath, long appId, bool forceLocked = false, string? source = null)
+    public InstallResult InstallZip(string zipPath, long appId, string? source = null)
     {
         string? plugDir = steam.StPlugInDir;
         string? depotDir = steam.DepotCacheDir;
@@ -277,6 +240,7 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
         catch (Exception ex) { return InstallResult.Fail(string.Format(Resources.Strings.Err_OpenDownloadFailed, ex.Message)); }
 
         bool luaInstalled = false;
+        string? luaBuildId = null;
         int manifestCount = 0;
         var failed = new List<string>();
 
@@ -312,7 +276,7 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
                 {
                     if (isLua)
                     {
-                        // Extract to a temp file, then write the (possibly manifest-stripped) lua.
+                        // Extract to a temp file, then write the lua verbatim (pins intact).
                         string tmp = Path.Combine(Path.GetTempPath(), $"luatools_{Guid.NewGuid():N}.lua");
                         try
                         {
@@ -321,9 +285,10 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
                             // has already been flattened to <appid>.lua above, so it can't be read from there.
                             string? buildId = BuildIdFromFileName(name);
 
-                            WriteLua(tmp, dest, KeepPinsFor(buildId, forceLocked));
+                            WriteLua(tmp, dest);
                             CaptureInstalled(appId, dest, buildId, source);
                             luaInstalled = true;
+                            luaBuildId = buildId;
                             RecordLoaded(appId);
                         }
                         finally { try { File.Delete(tmp); } catch { /* best effort */ } }
@@ -342,6 +307,6 @@ public partial class LuaInstaller(SteamService steam, SettingsService settings, 
             }
         }
 
-        return new InstallResult(luaInstalled, manifestCount, failed, Error: null);
+        return new InstallResult(luaInstalled, manifestCount, failed, Error: null, BuildId: luaBuildId);
     }
 }

@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Åpne</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Tilbakestill til automatisk</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Oppdater spill automatisk (ikke lås manifester)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installerer uten å feste en versjon, slik at Steam holder spillene oppdatert. Slå av for å låse spillene til den nedlastede versjonen.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installerer med de nyeste offentlige manifestene slik at spillene holder seg oppdaterte. Slå av for å beholde versjonen fra den nedlastede luaen.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Doner dekrypteringsnøkler</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Del overflødige Steam-depotdekrypteringsnøkler for å utvide fellesskapets pool. Bare validerte nøkler sendes — ingen kontoinformasjon eller personlige data.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam ble ikke funnet</value></data>
@@ -665,4 +665,10 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Det er ikke en LuaCloud-nøkkel. Kopier den fra lua.tools/cloud; den starter med lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Logg inn på LuaTools først, eller lim inn nøkkelen fra lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud er satt opp. Start Steam på nytt for å begynne å synkronisere.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>La til {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>La til {0}, men {1} manifest(er) kunne ikke lastes ned. Steam kan kanskje ikke installere det.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>La til {0}, men logg inn for å laste ned manifester slik at Steam kan installere det.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>La til {0}, men kunne ikke oppdatere lua med manifest-pinner: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Laster ned manifester · {0} av {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>La til {0}, men kunne ikke lese den installerte luaen for å bekrefte manifestene.</value></data>
 </root>

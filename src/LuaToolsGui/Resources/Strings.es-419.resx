@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Abrir</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Restablecer a automático</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Actualizar apps automáticamente (no bloquear manifiestos)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instala sin fijar una versión, para que Steam mantenga los juegos actualizados. Desactívalo para bloquear los juegos en la versión descargada.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instala con los manifiestos públicos más recientes para que los juegos se mantengan actualizados. Desactívalo para conservar la versión del lua descargado.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Donar claves de descifrado</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Comparte las claves de descifrado de depósitos de Steam que te sobren para ampliar el grupo comunitario. Solo se envían claves validadas: sin información de cuenta ni datos personales.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam no encontrado</value></data>
@@ -665,4 +665,10 @@ Cancelar: seguir descargando</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Esa no es una clave de LuaCloud. Cópiala de lua.tools/cloud; empieza con lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Inicia sesión en LuaTools primero o pega tu clave de lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud quedó configurado. Reinicia Steam para empezar a sincronizar.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Se agregó {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Se agregó {0}, pero no se pudieron descargar {1} manifiesto(s). Es posible que Steam no pueda instalarlo.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Se agregó {0}, pero inicia sesión para descargar los manifiestos y que Steam pueda instalarlo.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Se agregó {0}, pero no se pudo actualizar el lua con los manifiestos fijados: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Descargando manifiestos · {0} de {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Se agregó {0}, pero no se pudo leer el lua instalado para verificar los manifiestos.</value></data>
 </root>

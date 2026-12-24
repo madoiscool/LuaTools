@@ -302,8 +302,8 @@ public partial class DepotDownloaderService(
 
     /// <summary>
     /// The depotcache path for a depot at a given manifest version, or null when Steam doesn't have it.
-    /// A game added with "Auto Update Apps" on has its pins commented out and its manifests skipped, so
-    /// this is genuinely absent for many installs — callers must check BEFORE queueing, not mid-run.
+    /// A game whose manifests were never fetched (an older install, or a source that shipped none) has
+    /// no file here, so callers must check BEFORE queueing, not mid-run.
     /// </summary>
     public string? ResolveManifestPath(long depotId, string manifestId)
     {

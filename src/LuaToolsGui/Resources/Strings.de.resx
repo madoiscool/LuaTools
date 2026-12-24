@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Öffnen</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Auf Automatisch zurücksetzen</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Apps automatisch aktualisieren (Manifeste nicht sperren)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installiert ohne eine Version festzulegen, sodass Steam Spiele aktuell hält. Deaktivieren, um Spiele auf die heruntergeladene Version festzulegen.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installiert mit den neuesten öffentlichen Manifesten, sodass Spiele aktuell bleiben. Deaktivieren, um die Version aus der heruntergeladenen Lua zu behalten.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Entschlüsselungsschlüssel spenden</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Teile überschüssige Steam-Depot-Entschlüsselungsschlüssel, um den Community-Pool zu vergrößern. Es werden nur validierte Schlüssel gesendet — keine Kontoinformationen oder persönlichen Daten.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam nicht gefunden</value></data>
@@ -665,4 +665,10 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Das ist kein LuaCloud-Schlüssel. Kopiere ihn von lua.tools/cloud; er beginnt mit lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Melde dich zuerst bei LuaTools an oder füge deinen Schlüssel von lua.tools/cloud ein.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud ist eingerichtet. Starte Steam neu, um mit dem Synchronisieren zu beginnen.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>{0} hinzugefügt.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>{0} hinzugefügt, aber {1} Manifest(e) konnten nicht heruntergeladen werden. Steam kann es möglicherweise nicht installieren.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>{0} hinzugefügt, aber melde dich an, um Manifeste herunterzuladen, damit Steam es installieren kann.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>{0} hinzugefügt, aber die Lua konnte nicht mit Manifest-Pins aktualisiert werden: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Manifeste werden geladen · {0} von {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>{0} hinzugefügt, aber die installierte Lua konnte nicht gelesen werden, um die Manifeste zu prüfen.</value></data>
 </root>

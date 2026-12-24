@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Отваряне</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Връщане към автоматично</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Автоматично обновяване на игрите (не заключвай манифестите)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Инсталира без да фиксира версия, така че Steam да поддържа игрите актуални. Изключете, за да заключите игрите към изтеглената версия.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Инсталира с най-новите публични манифести, за да остават игрите актуални. Изключете, за да запазите версията от изтегления lua.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Дарете ключове за декриптиране</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Споделете излишните ключове за декриптиране на депа на Steam, за да разширите общия фонд на общността. Изпращат се само валидирани ключове — без данни за акаунт или лична информация.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam не е намерен</value></data>
@@ -665,4 +665,10 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Това не е ключ за LuaCloud. Копирайте го от lua.tools/cloud; започва с lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Първо влезте в LuaTools или поставете ключа си от lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud е настроен. Рестартирайте Steam, за да започне синхронизацията.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Добавено {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Добавено {0}, но {1} манифест(а) не можаха да бъдат изтеглени. Steam може да не успее да го инсталира.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Добавено {0}, но влезте в профила си, за да изтеглите манифестите, за да може Steam да го инсталира.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Добавено {0}, но lua файлът не можа да бъде обновен с фиксации на манифестите: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Изтегляне на манифести · {0} от {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Добавено {0}, но инсталираният lua не можа да бъде прочетен, за да се проверят манифестите.</value></data>
 </root>

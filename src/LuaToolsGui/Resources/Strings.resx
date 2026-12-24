@@ -154,7 +154,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Reset to auto</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Auto Update Apps (Don't Lock Manifests)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installs without pinning a version, so Steam keeps games updated. Turn off to lock games to the downloaded version.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installs with the latest public manifests so games stay up to date. Turn off to keep the version from the downloaded lua.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Donate Decryption Keys</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Share spare Steam depot decryption keys to grow the community pool. Only validated keys are sent, never account info or personal data.</value></data>
   <data name="Settings_Section_Startup" xml:space="preserve"><value>STARTUP</value></data>
@@ -450,6 +450,12 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Couldn't install {0} file(s). Close Steam (or use Restart Steam) and try again.</value></data>
   <data name="Add_Status_AddedManifests" xml:space="preserve"><value>Added {0}: lua + {1} manifest(s).</value></data>
   <data name="Add_Status_AddedFetch" xml:space="preserve"><value>Added {0}. Steam will fetch manifests.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Added {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Added {0}, but {1} manifest(s) couldn't be downloaded. Steam may not be able to install it.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Added {0}, but sign in to download manifests so Steam can install it.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Added {0}, but couldn't update the lua with manifest pins: {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Added {0}, but couldn't read the installed lua to verify its manifests.</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Fetching manifests · {0} of {1}</value></data>
   <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
   <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Auto-download from the first available source</value></data>
   <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>No available sources found for this game</value></data>

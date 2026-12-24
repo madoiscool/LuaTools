@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Avaa</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Palauta automaattiseksi</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Päivitä pelit automaattisesti (älä lukitse manifesteja)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Asentaa kiinnittämättä versiota, joten Steam pitää pelit ajan tasalla. Poista käytöstä lukitaksesi pelit ladattuun versioon.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Asentaa uusimmilla julkisilla manifesteilla, jotta pelit pysyvät ajan tasalla. Poista käytöstä säilyttääksesi ladatun luan version.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Lahjoita salauksenpurkuavaimia</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Jaa ylimääräiset Steamin depo-salauksenpurkuavaimet kasvattaaksesi yhteisön varantoa. Vain vahvistetut avaimet lähetetään — ei tilitietoja tai henkilötietoja.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steamia ei löytynyt</value></data>
@@ -665,4 +665,10 @@ Peruuta - jatka lataamista</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Tämä ei ole LuaCloud-avain. Kopioi se osoitteesta lua.tools/cloud; se alkaa lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Kirjaudu ensin LuaToolsiin tai liitä avaimesi osoitteesta lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud on määritetty. Käynnistä Steam uudelleen aloittaaksesi synkronoinnin.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Lisätty {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Lisätty {0}, mutta {1} manifestia ei voitu ladata. Steam ei ehkä pysty asentamaan sitä.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Lisätty {0}, mutta kirjaudu sisään ladataksesi manifestit, jotta Steam voi asentaa sen.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Lisätty {0}, mutta luaa ei voitu päivittää manifest-tunnisteilla: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Ladataan manifesteja · {0}/{1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Lisätty {0}, mutta asennettua luaa ei voitu lukea manifestien vahvistamiseksi.</value></data>
 </root>

@@ -61,7 +61,7 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private string? _steamWarning;
 
     // ── Install behavior ────────────────────────────────────────────
-    /// <summary>Auto Update Apps (Don't Lock Manifests). Persisted via SettingsService.</summary>
+    /// <summary>Auto Update Apps (use the latest public manifests). Persisted via SettingsService.</summary>
     [ObservableProperty] private bool _autoUpdateApps;
 
     partial void OnAutoUpdateAppsChanged(bool value) => _settings.AutoUpdateApps = value;

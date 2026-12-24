@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Apri</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Ripristina automatico</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Aggiorna app automaticamente (non bloccare i manifest)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installa senza fissare una versione, così Steam mantiene i giochi aggiornati. Disattiva per bloccare i giochi sulla versione scaricata.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installa con i manifest pubblici più recenti affinché i giochi restino aggiornati. Disattiva per mantenere la versione del lua scaricato.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Dona chiavi di decrittazione</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Condividi le chiavi di decrittazione dei depot Steam in eccesso per ampliare il pool della comunità. Vengono inviate solo le chiavi validate, senza informazioni dell'account o dati personali.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam non trovato</value></data>
@@ -665,4 +665,10 @@ Annulla - continua a scaricare</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Questa non è una chiave LuaCloud. Copiala da lua.tools/cloud; inizia con lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Accedi prima a LuaTools, oppure incolla la tua chiave da lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud è configurato. Riavvia Steam per iniziare la sincronizzazione.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>{0} aggiunto.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>{0} aggiunto, ma non è stato possibile scaricare {1} manifest. Steam potrebbe non riuscire a installarlo.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>{0} aggiunto, ma accedi per scaricare i manifest in modo che Steam possa installarlo.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>{0} aggiunto, ma non è stato possibile aggiornare il lua con i pin dei manifest: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Download dei manifest · {0} di {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>{0} aggiunto, ma non è stato possibile leggere il lua installato per verificare i manifest.</value></data>
 </root>

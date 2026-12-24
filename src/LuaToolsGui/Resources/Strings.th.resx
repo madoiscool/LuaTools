@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>เปิด</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>รีเซ็ตเป็นอัตโนมัติ</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>อัปเดตเกมอัตโนมัติ (ไม่ล็อก manifest)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>ติดตั้งโดยไม่ตรึงเวอร์ชัน เพื่อให้ Steam อัปเดตเกมอยู่เสมอ ปิดเพื่อล็อกเกมไว้ที่เวอร์ชันที่ดาวน์โหลด</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>ติดตั้งด้วย manifest สาธารณะล่าสุดเพื่อให้เกมได้รับการอัปเดต ปิดเพื่อเก็บเวอร์ชันจาก lua ที่ดาวน์โหลด</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>บริจาคคีย์ถอดรหัส</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>แบ่งปันคีย์ถอดรหัส depot ของ Steam ที่เหลือเพื่อขยายคลังของชุมชน จะส่งเฉพาะคีย์ที่ตรวจสอบแล้วเท่านั้น — ไม่มีข้อมูลบัญชีหรือข้อมูลส่วนตัว</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>ไม่พบ Steam</value></data>
@@ -665,4 +665,10 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>นี่ไม่ใช่คีย์ LuaCloud คัดลอกจาก lua.tools/cloud คีย์จะขึ้นต้นด้วย lc_</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>เข้าสู่ระบบ LuaTools ก่อน หรือวางคีย์จาก lua.tools/cloud</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>ตั้งค่า LuaCloud แล้ว รีสตาร์ต Steam เพื่อเริ่มซิงค์</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>เพิ่ม {0} แล้ว</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>เพิ่ม {0} แล้ว แต่ดาวน์โหลด manifest ไม่ได้ {1} รายการ Steam อาจไม่สามารถติดตั้งได้</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>เพิ่ม {0} แล้ว แต่โปรดลงชื่อเข้าใช้เพื่อดาวน์โหลด manifest เพื่อให้ Steam สามารถติดตั้งได้</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>เพิ่ม {0} แล้ว แต่ไม่สามารถอัปเดต lua ด้วยการปักหมุด manifest ได้: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>กำลังดาวน์โหลด manifest · {0} จาก {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>เพิ่ม {0} แล้ว แต่ไม่สามารถอ่าน lua ที่ติดตั้งเพื่อตรวจสอบ manifest ได้</value></data>
 </root>

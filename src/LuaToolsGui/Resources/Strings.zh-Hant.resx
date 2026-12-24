@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>開啟</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>重設為自動</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>自動更新遊戲（不鎖定資訊清單）</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>安裝時不固定版本，讓 Steam 保持遊戲更新。關閉後會將遊戲鎖定在已下載的版本。</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>使用最新的公開清單安裝，讓遊戲保持更新。關閉後將保留已下載 lua 中的版本。</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>捐贈解密金鑰</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>分享多餘的 Steam 倉庫解密金鑰以擴充社群金鑰池。僅傳送已驗證的金鑰——不含帳戶資訊或個人資料。</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>找不到 Steam</value></data>
@@ -665,4 +665,10 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>這不是 LuaCloud 金鑰。請從 lua.tools/cloud 複製，它以 lc_ 開頭。</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>請先登入 LuaTools，或從 lua.tools/cloud 貼上你的金鑰。</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud 已設定完成。重新啟動 Steam 即可開始同步。</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>已新增 {0}。</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>已新增 {0}，但有 {1} 個清單無法下載。Steam 可能無法安裝。</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>已新增 {0}，但請登入以下載清單，以便 Steam 可以安裝。</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>已新增 {0}，但無法以清單固定更新 lua：{1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>正在取得清單 · {0}/{1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>已新增 {0}，但無法讀取已安裝的 lua 以驗證清單。</value></data>
 </root>

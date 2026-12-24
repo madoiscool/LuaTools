@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Mở</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Đặt lại về tự động</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Tự động cập nhật trò chơi (không khóa manifest)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Cài đặt mà không ghim một phiên bản, để Steam luôn cập nhật trò chơi. Tắt để khóa trò chơi ở phiên bản đã tải.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Cài đặt với manifest công khai mới nhất để trò chơi luôn được cập nhật. Tắt để giữ phiên bản từ lua đã tải.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Quyên góp khóa giải mã</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Chia sẻ các khóa giải mã depot Steam dư thừa để mở rộng kho chung của cộng đồng. Chỉ những khóa đã xác thực mới được gửi — không có thông tin tài khoản hay dữ liệu cá nhân.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Không tìm thấy Steam</value></data>
@@ -665,4 +665,10 @@ Hủy - tiếp tục tải</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Đây không phải khóa LuaCloud. Hãy sao chép từ lua.tools/cloud; khóa bắt đầu bằng lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Hãy đăng nhập LuaTools trước, hoặc dán khóa từ lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>Đã thiết lập LuaCloud. Khởi động lại Steam để bắt đầu đồng bộ.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Đã thêm {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Đã thêm {0}, nhưng không thể tải {1} manifest. Steam có thể không cài đặt được.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Đã thêm {0}, nhưng hãy đăng nhập để tải manifest để Steam có thể cài đặt.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Đã thêm {0}, nhưng không thể cập nhật lua với ghim manifest: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>Đang tải manifest · {0}/{1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Đã thêm {0}, nhưng không thể đọc lua đã cài đặt để xác minh manifest.</value></data>
 </root>

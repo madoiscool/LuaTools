@@ -7,9 +7,8 @@ namespace LuaToolsGui.Services;
 /// One depot/app entry declared in a lua file via addappid / setManifestid.
 /// <para>
 /// <paramref name="ManifestId"/> is an ACTIVE version pin. <paramref name="CommentedManifestId"/> is a
-/// pin that exists in the file but is commented out, which is the normal state after an install with
-/// the "Auto Update Apps" setting on (see <see cref="LuaInstaller"/>). The two must stay distinct: a
-/// commented pin means "Steam keeps this updated", not "pinned to this manifest".
+/// pin that exists in the file but is commented out (older installs, or a lua edited by hand/another
+/// tool). The two must stay distinct: a commented pin means "not pinned to this manifest".
 /// </para>
 /// </summary>
 /// <param name="Key">
@@ -99,10 +98,15 @@ public static partial class LuaFileParser
 
     public static LuaContents? Parse(string filePath, long appIdFromName)
     {
+        try { return ParseText(File.ReadAllText(filePath), appIdFromName); }
+        catch { return null; } // unreadable / malformed. Caller shows "couldn't read"
+    }
+
+    /// <summary>Parse lua text that is already in memory (the installer's post-install pin rewrite).</summary>
+    public static LuaContents? ParseText(string text, long appIdFromName)
+    {
         try
         {
-            string text = File.ReadAllText(filePath);
-
             // An id can appear twice: addappid(id) then addappid(id, 1, "key"). Merge so a key from
             // ANY occurrence counts (keeping first-seen order), otherwise the keyless line wins and
             // we'd wrongly report the depot/DLC as "not in lua".
@@ -111,7 +115,7 @@ public static partial class LuaFileParser
             var commentById = new Dictionary<long, string>();
             var manifests = new Dictionary<long, string>();          // active pins
             var sizes = new Dictionary<long, long>();                // setManifestid's 3rd arg
-            var commentedManifests = new Dictionary<long, string>(); // pins disabled by Auto Update
+            var commentedManifests = new Dictionary<long, string>(); // pins present but commented out
             var disabledOrder = new List<long>();                    // addappid lines commented out
             var disabledKeyById = new Dictionary<long, string?>();
             // Match one line at a time: a single-line regex can't span lines, so each addappid stays
@@ -124,7 +128,7 @@ public static partial class LuaFileParser
 
                 // Manifest pins are collected from BOTH commented and uncommented lines, into separate
                 // buckets. Scanning the whole file text at once (as this used to) can't tell them apart,
-                // so a lua whose pins were commented out by "Auto Update Apps" still looked pinned.
+                // so a lua whose pins were commented out still looked pinned.
                 var pin = SetManifestRegex().Match(line);
                 if (pin.Success && long.TryParse(pin.Groups[1].Value, out long depot))
                 {

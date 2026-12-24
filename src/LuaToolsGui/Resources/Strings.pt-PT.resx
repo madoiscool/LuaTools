@@ -152,7 +152,7 @@
   <data name="Settings_Open" xml:space="preserve"><value>Abrir</value></data>
   <data name="Settings_ResetToAuto" xml:space="preserve"><value>Repor para automático</value></data>
   <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Atualizar aplicações automaticamente (não bloquear manifestos)</value></data>
-  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instala sem fixar uma versão, para que o Steam mantenha os jogos atualizados. Desative para fixar os jogos na versão transferida.</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instala com os manifestos públicos mais recentes para manter os jogos atualizados. Desative para manter a versão do lua transferido.</value></data>
   <data name="Settings_DonateKeys" xml:space="preserve"><value>Doar chaves de desencriptação</value></data>
   <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Partilhe as chaves de desencriptação de depósito do Steam que sobrarem para aumentar o conjunto da comunidade. Apenas chaves validadas são enviadas — sem informações de conta ou dados pessoais.</value></data>
   <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam não encontrado</value></data>
@@ -665,4 +665,10 @@ Cancelar - continuar a transferir</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Isso não é uma chave do LuaCloud. Copia-a de lua.tools/cloud; começa por lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Inicia sessão no LuaTools primeiro ou cola a tua chave de lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>O LuaCloud está configurado. Reinicia o Steam para começar a sincronizar.</value></data>
+  <data name="Add_Status_Added" xml:space="preserve"><value>Adicionado {0}.</value></data>
+  <data name="Add_Status_ManifestWarning" xml:space="preserve"><value>Adicionado {0}, mas não foi possível transferir {1} manifesto(s). O Steam pode não conseguir instalá-lo.</value></data>
+  <data name="Add_Status_ManifestSignIn" xml:space="preserve"><value>Adicionado {0}, mas inicie sessão para transferir os manifestos para que o Steam o possa instalar.</value></data>
+  <data name="Add_Status_ManifestWriteFailed" xml:space="preserve"><value>Adicionado {0}, mas não foi possível atualizar o lua com os manifestos fixados: {1}</value></data>
+  <data name="Add_Status_FetchingManifests" xml:space="preserve"><value>A transferir manifestos · {0} de {1}</value></data>
+  <data name="Add_Status_ManifestParseFailed" xml:space="preserve"><value>Adicionado {0}, mas não foi possível ler o lua instalado para verificar os manifestos.</value></data>
 </root>
