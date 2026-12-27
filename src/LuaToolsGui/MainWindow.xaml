@@ -8,142 +8,107 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:LuaToolsGui.ViewModels"
     xmlns:views="clr-namespace:LuaToolsGui.Views"
-    Title="LuaTools"
-    Icon="icon.ico"
-    Width="1180"
-    Height="780"
-    MinWidth="820"
-    MinHeight="620"
-    WindowState="Maximized"
+    Title="LuaTools" Icon="icon.ico" Width="1180" Height="780"
+    MinWidth="900" MinHeight="620" WindowState="Maximized"
     d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
-    WindowBackdropType="None"
-    WindowCornerPreference="DoNotRound"
-    Background="#17191C"
-    TextElement.FontFamily="Segoe UI"
-    WindowStartupLocation="CenterScreen"
-    mc:Ignorable="d">
+    WindowBackdropType="None" WindowCornerPreference="DoNotRound"
+    Background="#202124" TextElement.FontFamily="Segoe UI"
+    WindowStartupLocation="CenterScreen" mc:Ignorable="d">
 
-    <!-- Full-window LuaPixel desktop shell: no floating app card or nested desktop frame. -->
-    <Grid Background="#17191C">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="42" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="34" />
-        </Grid.RowDefinitions>
+    <Grid Background="#202124">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="42"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 
-        <!-- Persistent OS-style top panel -->
-        <Border Grid.Row="0" Background="#111315" BorderBrush="#343A40" BorderThickness="0,0,0,1">
-            <Grid Margin="18,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="◆" Foreground="#C5CCD3" FontSize="14" Margin="0,0,10,0" />
-                    <TextBlock Text="LUA DESKTOP" Foreground="#ECEFF1" FontSize="11" FontWeight="Bold" />
-                    <TextBlock Text="  /  LuaTools Workspace" Foreground="#929BA5" FontSize="11" Margin="14,0,0,0" />
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="7" Height="7" Fill="#79B89A" Margin="0,0,7,0" />
-                    <TextBlock Text="READY" Foreground="#AEB6BF" FontSize="10" FontWeight="SemiBold" />
-                </StackPanel>
-            </Grid>
+        <!-- Desktop launcher rail -->
+        <Border Grid.Row="0" Background="#191A1D" BorderBrush="#45474B" BorderThickness="0,0,1,0">
+            <StackPanel Margin="7,14,7,8">
+                <Button Click="DesktopStore_Click" ToolTip="Store" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Margin="0,0,0,14" Padding="4">
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="StoreMicrosoft24" FontSize="21"/><TextBlock Text="STORE" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                </Button>
+                <Button Click="DesktopLibrary_Click" ToolTip="Library" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Library24" FontSize="21"/><TextBlock Text="LIBRARY" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                </Button>
+                <Button Click="DesktopSettings_Click" ToolTip="Settings" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Settings24" FontSize="21"/><TextBlock Text="SETTINGS" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                </Button>
+                <Button Click="DesktopSetup_Click" ToolTip="Setup / Tools" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Wrench24" FontSize="21"/><TextBlock Text="SETUP" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                </Button>
+                <Button Click="DesktopDownloads_Click" ToolTip="Downloads" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Cloud24" FontSize="21"/><TextBlock Text="CLOUD" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                </Button>
+                <Button Click="DesktopFixes_Click" ToolTip="Fixes" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="WrenchScrewdriver24" FontSize="21"/><TextBlock Text="FIXES" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                </Button>
+            </StackPanel>
         </Border>
 
-        <!-- The application now occupies the whole workspace. Navigation and pages are no longer
-             trapped inside a small floating window in the middle of a fake desktop. -->
-        <Grid Grid.Row="1" Background="#17191C">
-            <Grid x:Name="AppContent">
-                                            <ui:NavigationView
-                                x:Name="RootNavigation"
-                                IsBackButtonVisible="Collapsed"
-                                IsPaneToggleVisible="False"
-                                OpenPaneLength="174"
-                                PaneDisplayMode="Left"
-                                Background="#17191C"
-                                Foreground="#ECEFF1"
-                                BorderBrush="#3B4148">
-                                <ui:NavigationView.MenuItems>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Home24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Add}" TargetPageType="{x:Type views:DownloadView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Add24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Manage}" TargetPageType="{x:Type views:ManageView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Games24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_GameTools}" TargetPageType="{x:Type views:BuildsView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Toolbox24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Mode}" TargetPageType="{x:Type views:ModeView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Options24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Fixes}" TargetPageType="{x:Type views:FixesView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="ShieldTask24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="Plugin" TargetPageType="{x:Type views:PluginView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="PuzzlePiece24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                </ui:NavigationView.MenuItems>
-
-                                <ui:NavigationView.FooterMenuItems>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_RestartSteam}" Click="RestartSteam_Click">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="ArrowClockwise24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Downloads}" TargetPageType="{x:Type views:DownloadsView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="ArrowDownload24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                    <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Settings}" TargetPageType="{x:Type views:SettingsView}">
-                                        <ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Settings24" /></ui:NavigationViewItem.Icon>
-                                    </ui:NavigationViewItem>
-                                </ui:NavigationView.FooterMenuItems>
-
-                                <ui:NavigationView.PaneFooter>
-                                    <StackPanel>
-                                        <StackPanel Margin="10,4,10,8" Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
-                                            <ui:Button HorizontalAlignment="Stretch" Appearance="Primary"
-                                                       Command="{Binding SignInCommand}"
-                                                       Content="{x:Static res:Strings.Nav_SignInDiscord}"
-                                                       Icon="{ui:SymbolIcon Person24}"
-                                                       Visibility="{Binding IsSigningIn, Converter={StaticResource InverseBoolToVis}}" />
-                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal"
-                                                        Visibility="{Binding IsSigningIn, Converter={StaticResource BoolToVis}}">
-                                                <ui:ProgressRing Width="16" Height="16" IsIndeterminate="True" />
-                                                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11.5"
-                                                           Foreground="#AEB6BF" Text="{x:Static res:Strings.Nav_WaitingForBrowser}" />
-                                            </StackPanel>
-                                            <TextBlock Margin="2,8,0,0" FontSize="11.5" Foreground="#D97777"
-                                                       Text="{Binding SignInError}" TextWrapping="Wrap"
-                                                       Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}" />
+        <!-- Desktop canvas and floating application window -->
+        <Grid Grid.Column="1" Margin="18,18,18,14">
+            <Border Background="#292B2F" BorderBrush="#777B82" BorderThickness="1" CornerRadius="2">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Border Background="#34363B" BorderBrush="#777B82" BorderThickness="0,0,0,1">
+                        <Grid Margin="14,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="◆" FontSize="11" Foreground="#E2E2E2" Margin="0,0,9,0"/>
+                                <TextBlock Text="LUA DESKTOP" FontSize="10" FontWeight="Bold" Foreground="#F0F0F0"/>
+                                <TextBlock Text="  /  WORKSPACE" FontSize="9" Foreground="#B6B8BC" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="—   □   ×" FontSize="13" Foreground="#E4E4E4"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <Grid Grid.Row="1" Background="#222427">
+                        <ui:NavigationView x:Name="RootNavigation"
+                            IsBackButtonVisible="Collapsed" IsPaneToggleVisible="False"
+                            OpenPaneLength="174" PaneDisplayMode="Left"
+                            Background="#222427" Foreground="#ECEFF1" BorderBrush="#45474B">
+                            <ui:NavigationView.MenuItems>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Home24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Add}" TargetPageType="{x:Type views:DownloadView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Add24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Manage}" TargetPageType="{x:Type views:ManageView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Games24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_GameTools}" TargetPageType="{x:Type views:BuildsView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Toolbox24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Mode}" TargetPageType="{x:Type views:ModeView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Options24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Fixes}" TargetPageType="{x:Type views:FixesView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="ShieldTask24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="Plugin" TargetPageType="{x:Type views:PluginView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="PuzzlePiece24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                            </ui:NavigationView.MenuItems>
+                            <ui:NavigationView.FooterMenuItems>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_RestartSteam}" Click="RestartSteam_Click"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="ArrowClockwise24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Downloads}" TargetPageType="{x:Type views:DownloadsView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="ArrowDownload24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                                <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Settings}" TargetPageType="{x:Type views:SettingsView}"><ui:NavigationViewItem.Icon><ui:SymbolIcon Symbol="Settings24"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                            </ui:NavigationView.FooterMenuItems>
+                            <ui:NavigationView.PaneFooter>
+                                <StackPanel>
+                                    <StackPanel Margin="10,4,10,8" Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
+                                        <ui:Button HorizontalAlignment="Stretch" Appearance="Primary" Command="{Binding SignInCommand}" Content="{x:Static res:Strings.Nav_SignInDiscord}" Icon="{ui:SymbolIcon Person24}" Visibility="{Binding IsSigningIn, Converter={StaticResource InverseBoolToVis}}"/>
+                                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Visibility="{Binding IsSigningIn, Converter={StaticResource BoolToVis}}">
+                                            <ui:ProgressRing Width="16" Height="16" IsIndeterminate="True"/>
+                                            <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11.5" Foreground="#AEB6BF" Text="{x:Static res:Strings.Nav_WaitingForBrowser}"/>
                                         </StackPanel>
-                                        <TextBlock Margin="12,0,10,8" FontSize="11" Foreground="#8E979F"
-                                                   Text="{Binding FooterStatus}" TextTrimming="CharacterEllipsis"
-                                                   ToolTip="{Binding FooterStatus}" />
+                                        <TextBlock Margin="2,8,0,0" FontSize="11.5" Foreground="#D97777" Text="{Binding SignInError}" TextWrapping="Wrap" Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}"/>
                                     </StackPanel>
-                                </ui:NavigationView.PaneFooter>
-                            </ui:NavigationView>
-                <ui:SnackbarPresenter x:Name="RootSnackbar" Margin="0,0,24,18"
-                                      HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-            </Grid>
-            <views:OnboardingView DataContext="{Binding Onboarding}"
-                                              Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
+                                    <TextBlock Margin="12,0,10,8" FontSize="11" Foreground="#8E979F" Text="{Binding FooterStatus}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FooterStatus}"/>
+                                </StackPanel>
+                            </ui:NavigationView.PaneFooter>
+                        </ui:NavigationView>
+                        <ui:SnackbarPresenter x:Name="RootSnackbar" Margin="0,0,24,18" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <views:OnboardingView DataContext="{Binding Onboarding}" Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}"/>
         </Grid>
 
-        <!-- Minimal persistent status dock -->
-        <Border Grid.Row="2" Background="#111315" BorderBrush="#343A40" BorderThickness="0,1,0,0">
-            <Grid Margin="18,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="◆" Foreground="#C5CCD3" FontSize="11" Margin="0,0,8,0" />
-                    <TextBlock Text="LuaTools" Foreground="#ECEFF1" FontSize="10" FontWeight="SemiBold" />
-                    <TextBlock Text="  •  PIXEL DESKTOP" Foreground="#7F8993" FontSize="9" Margin="10,0,0,0" />
-                </StackPanel>
-                <TextBlock Grid.Column="1" Text="WORKSPACE" Foreground="#7F8993"
-                           FontSize="9" VerticalAlignment="Center" />
+        <!-- Pixel desktop taskbar -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Bottom" Height="42" Background="#17181B" BorderBrush="#55585E" BorderThickness="0,1,0,0">
+            <Grid Margin="8,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Button Content="START" Click="DesktopHome_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="#303238" Foreground="#F0F0F0" BorderBrush="#686B72" FontSize="10"/>
+                <Button Grid.Column="1" Content="STORE" Click="DesktopStore_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="#303238" Foreground="#F0F0F0" BorderBrush="#686B72" FontSize="10"/>
+                <Button Grid.Column="2" Content="LIBRARY" Click="DesktopLibrary_Click" Padding="12,3" VerticalAlignment="Center" Background="#303238" Foreground="#F0F0F0" BorderBrush="#686B72" FontSize="10"/>
+                <TextBlock Grid.Column="4" Text="LUA DESKTOP  •  READY" Foreground="#B7B9BE" FontSize="9" VerticalAlignment="Center" Margin="0,0,8,0"/>
             </Grid>
         </Border>
     </Grid>
