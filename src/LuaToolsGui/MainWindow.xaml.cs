@@ -3,6 +3,7 @@ using LuaToolsGui.Services;
 using LuaToolsGui.ViewModels;
 using LuaToolsGui.Views;
 using Microsoft.Extensions.DependencyInjection;
+using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 
 namespace LuaToolsGui;
