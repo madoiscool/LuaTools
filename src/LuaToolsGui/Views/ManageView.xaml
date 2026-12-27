@@ -72,8 +72,8 @@
             Grid.Row="2"
             Margin="0,10,0,0"
             Padding="14"
-            Background="#F0E9F8"
-            BorderBrush="#C7B7D9"
+            Background="{DynamicResource PixelSurfaceBrush}"
+            BorderBrush="{DynamicResource PixelSurfaceHoverBrush}"
             BorderThickness="1"
             CornerRadius="3"
             Visibility="{Binding IsFilterPanelOpen, Converter={StaticResource BoolToVis}}">
@@ -87,27 +87,27 @@
 
                     <WrapPanel Orientation="Horizontal">
                         <StackPanel Margin="0,0,16,8">
-                            <TextBlock FontSize="11" Foreground="#756985" Text="{x:Static res:Strings.Manage_Filter_Type}" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource PixelMutedTextBrush}" Text="{x:Static res:Strings.Manage_Filter_Type}" />
                             <ComboBox MinWidth="120" ItemTemplate="{StaticResource FilterOptionTemplate}" ItemsSource="{Binding TypeOptions}" SelectedItem="{Binding SelectedType}" />
                         </StackPanel>
                         <StackPanel Margin="0,0,16,8">
-                            <TextBlock FontSize="11" Foreground="#756985" Text="{x:Static res:Strings.Manage_Filter_Genre}" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource PixelMutedTextBrush}" Text="{x:Static res:Strings.Manage_Filter_Genre}" />
                             <ComboBox MinWidth="140" ItemTemplate="{StaticResource FilterOptionTemplate}" ItemsSource="{Binding GenreOptions}" SelectedItem="{Binding SelectedGenre}" />
                         </StackPanel>
                         <StackPanel Margin="0,0,16,8">
-                            <TextBlock FontSize="11" Foreground="#756985" Text="{x:Static res:Strings.Manage_Filter_Year}" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource PixelMutedTextBrush}" Text="{x:Static res:Strings.Manage_Filter_Year}" />
                             <ComboBox MinWidth="90" ItemTemplate="{StaticResource FilterOptionTemplate}" ItemsSource="{Binding YearOptions}" SelectedItem="{Binding SelectedYear}" />
                         </StackPanel>
                         <StackPanel Margin="0,0,16,8">
-                            <TextBlock FontSize="11" Foreground="#756985" Text="{x:Static res:Strings.Manage_Filter_Price}" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource PixelMutedTextBrush}" Text="{x:Static res:Strings.Manage_Filter_Price}" />
                             <ComboBox MinWidth="90" ItemTemplate="{StaticResource FilterOptionTemplate}" ItemsSource="{Binding PriceOptions}" SelectedItem="{Binding SelectedPrice}" />
                         </StackPanel>
                         <StackPanel Margin="0,0,16,8">
-                            <TextBlock FontSize="11" Foreground="#756985" Text="{x:Static res:Strings.Manage_Filter_Content}" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource PixelMutedTextBrush}" Text="{x:Static res:Strings.Manage_Filter_Content}" />
                             <ComboBox MinWidth="120" ItemTemplate="{StaticResource FilterOptionTemplate}" ItemsSource="{Binding ContentOptions}" SelectedItem="{Binding SelectedContent}" />
                         </StackPanel>
                         <StackPanel Margin="0,0,16,8">
-                            <TextBlock FontSize="11" Foreground="#756985" Text="{x:Static res:Strings.Manage_Filter_SortBy}" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource PixelMutedTextBrush}" Text="{x:Static res:Strings.Manage_Filter_SortBy}" />
                             <ComboBox MinWidth="150" ItemTemplate="{StaticResource FilterOptionTemplate}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" />
                         </StackPanel>
                     </WrapPanel>
@@ -138,7 +138,7 @@
                         Margin="8,0,0,0"
                         VerticalAlignment="Center"
                         FontSize="11.5"
-                        Foreground="#756985"
+                        Foreground="{DynamicResource PixelMutedTextBrush}"
                         Text="{Binding FilterPendingText}" />
                 </StackPanel>
             </StackPanel>
@@ -171,8 +171,8 @@
                         Width="248"
                         Height="208"
                         Margin="0,0,12,12"
-                        Background="#F0E9F8"
-                        BorderBrush="#C7B7D9"
+                        Background="{DynamicResource PixelSurfaceBrush}"
+                        BorderBrush="{DynamicResource PixelSurfaceHoverBrush}"
                         BorderThickness="1"
                         Cursor="Hand"
                         CornerRadius="3"
@@ -306,7 +306,7 @@
                                 <TextBlock
                                     Margin="0,4,0,0"
                                     FontSize="11.5"
-                                    Foreground="#756985"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
                                 <TextBlock
                                     Margin="0,2,0,0"
@@ -337,7 +337,7 @@
                 Margin="10,0,0,0"
                 VerticalAlignment="Center"
                 FontSize="13"
-                Foreground="#756985"
+                Foreground="{DynamicResource PixelMutedTextBrush}"
                 Text="{x:Static res:Strings.Manage_LoadingGames}" />
         </StackPanel>
 
@@ -357,7 +357,7 @@
                 Margin="0,10,0,0"
                 HorizontalAlignment="Center"
                 FontSize="13"
-                Foreground="#756985"
+                Foreground="{DynamicResource PixelMutedTextBrush}"
                 Text="{Binding EmptyMessage}"
                 TextAlignment="Center"
                 TextWrapping="Wrap" />
@@ -370,8 +370,8 @@
             Padding="8,8,12,8"
             HorizontalAlignment="Center"
             VerticalAlignment="Bottom"
-            Background="#F0E9F8"
-            BorderBrush="#B8A8CA"
+            Background="{DynamicResource PixelSurfaceBrush}"
+            BorderBrush="{DynamicResource PixelBorderBrush}"
             BorderThickness="1"
             CornerRadius="12"
             Visibility="{Binding IsSelecting, Converter={StaticResource BoolToVis}}">
@@ -388,7 +388,7 @@
                     VerticalAlignment="Center"
                     FontSize="13"
                     FontWeight="SemiBold"
-                    Foreground="#30243F"
+                    Foreground="{DynamicResource PixelTextBrush}"
                     Text="{Binding SelectionLabel}" />
                 <ui:Button
                     Margin="0,0,8,0"
@@ -442,7 +442,7 @@
                                 <TextBlock
                                     Margin="6,0"
                                     VerticalAlignment="Center"
-                                    Foreground="#756985"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Text="…">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
@@ -507,7 +507,7 @@
                     Margin="0,0,8,0"
                     VerticalAlignment="Center"
                     FontSize="11.5"
-                    Foreground="#756985"
+                    Foreground="{DynamicResource PixelMutedTextBrush}"
                     Text="{x:Static res:Strings.Manage_ResultsPerPage}" />
                 <ComboBox
                     MinWidth="72"
@@ -529,7 +529,7 @@
             <Border
                 Width="380"
                 HorizontalAlignment="Right"
-                Background="#F0E9F8"
+                Background="{DynamicResource PixelSurfaceBrush}"
                 BorderBrush="#22FFFFFF"
                 BorderThickness="1,0,0,0">
                 <Grid Margin="20" DataContext="{Binding SelectedTile}">
@@ -580,20 +580,20 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock
                                     FontSize="12"
-                                    Foreground="#756985"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
                                 <ui:SymbolIcon
                                     Margin="6,0,0,0"
                                     VerticalAlignment="Center"
                                     FontSize="12"
-                                    Foreground="#756985"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Symbol="Copy24" />
                             </StackPanel>
                         </Button>
                         <TextBlock
                             Margin="0,2,0,0"
                             FontSize="12"
-                            Foreground="#756985"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{Binding AddedReleaseLabel}" />
                     </StackPanel>
 
@@ -624,12 +624,12 @@
                             <TextBlock
                                 FontSize="13"
                                 FontWeight="SemiBold"
-                                Foreground="#30243F"
+                                Foreground="{DynamicResource PixelTextBrush}"
                                 Text="{x:Static res:Strings.Manage_AboutHeader}" />
                             <TextBlock
                                 Margin="0,6,0,0"
                                 FontSize="12"
-                                Foreground="#756985"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 LineHeight="17"
                                 Text="{Binding ShortDescription}"
                                 TextWrapping="Wrap"
@@ -644,12 +644,12 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock
                                     FontSize="11.5"
-                                    Foreground="#756985"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Text="{x:Static res:Strings.Manage_Info_Developer}" />
                                 <TextBlock
                                     Grid.Column="1"
                                     FontSize="11.5"
-                                    Foreground="#30243F"
+                                    Foreground="{DynamicResource PixelTextBrush}"
                                     Text="{Binding DeveloperLabel}"
                                     TextWrapping="Wrap" />
                             </Grid>
@@ -660,12 +660,12 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock
                                     FontSize="11.5"
-                                    Foreground="#756985"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Text="{x:Static res:Strings.Manage_Info_Publisher}" />
                                 <TextBlock
                                     Grid.Column="1"
                                     FontSize="11.5"
-                                    Foreground="#30243F"
+                                    Foreground="{DynamicResource PixelTextBrush}"
                                     Text="{Binding PublisherLabel}"
                                     TextWrapping="Wrap" />
                             </Grid>
@@ -685,7 +685,7 @@
                                         <Border
                                             Margin="0,0,6,6"
                                             Padding="7,2"
-                                            Background="#B8A8CA"
+                                            Background="{DynamicResource PixelBorderBrush}"
                                             CornerRadius="2">
                                             <TextBlock
                                                 FontSize="10.5"
@@ -705,7 +705,7 @@
                             Margin="0,0,0,8"
                             FontSize="13"
                             FontWeight="SemiBold"
-                            Foreground="#30243F"
+                            Foreground="{DynamicResource PixelTextBrush}"
                             Text="{x:Static res:Strings.Manage_ActionsHeader}" />
 
                         <!-- Steamless progress (only while running) -->
