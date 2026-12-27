@@ -28,12 +28,12 @@
                             x:Name="Bd"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="6">
+                            CornerRadius="2">
                             <ContentPresenter HorizontalAlignment="Stretch" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF" />
+                                <Setter TargetName="Bd" Property="Background" Value="#2B3544" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -107,13 +107,13 @@
                                 Margin="6,0,0,0"
                                 Padding="5,1"
                                 VerticalAlignment="Center"
-                                Background="#2a2440"
+                                Background="#273548"
                                 CornerRadius="4"
                                 Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                 <TextBlock
                                     FontSize="9.5"
                                     FontWeight="SemiBold"
-                                    Foreground="#c4b5fd"
+                                    Foreground="#AFC0D5"
                                     Text="DLC" />
                             </Border>
                             <Border
@@ -267,7 +267,7 @@
                                 x:Name="Bar"
                                 Height="2"
                                 VerticalAlignment="Bottom"
-                                Background="#a78bfa"
+                                Background="#91A9C7"
                                 CornerRadius="1"
                                 Visibility="Hidden" />
                         </Grid>
@@ -292,7 +292,7 @@
                     <ControlTemplate TargetType="TabControl">
                         <DockPanel>
                             <Border
-                                BorderBrush="#1FFFFFFF"
+                                BorderBrush="#303B4B"
                                 BorderThickness="0,0,0,1"
                                 DockPanel.Dock="Top">
                                 <!-- WrapPanel, not TabPanel: TabPanel sizes each tab without its margin and
@@ -444,10 +444,10 @@
                         Grid.Row="0"
                         Margin="0,12,0,0"
                         Padding="12"
-                        Background="#0DFFFFFF"
-                        BorderBrush="#1FFFFFFF"
+                        Background="#171E29"
+                        BorderBrush="#303B4B"
                         BorderThickness="1"
-                        CornerRadius="8">
+                        CornerRadius="3">
                         <StackPanel>
                             <TextBlock
                                 FontSize="12"
@@ -780,7 +780,7 @@
                                             Margin="0,0,0,6"
                                             Padding="10,8"
                                             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                                            CornerRadius="6">
+                                            CornerRadius="2">
                                             <StackPanel>
                                                 <CheckBox
                                                     IsChecked="{Binding IsSelected, Mode=TwoWay}"
@@ -805,13 +805,13 @@
                                                                 Margin="6,0,0,0"
                                                                 Padding="5,1"
                                                                 VerticalAlignment="Center"
-                                                                Background="#2a2440"
+                                                                Background="#273548"
                                                                 CornerRadius="4"
                                                                 Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                                                 <TextBlock
                                                                     FontSize="9.5"
                                                                     FontWeight="SemiBold"
-                                                                    Foreground="#c4b5fd"
+                                                                    Foreground="#AFC0D5"
                                                                     Text="DLC" />
                                                             </Border>
                                                             <Border
@@ -1050,7 +1050,7 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Background="#14FFFFFF">
+                                            <Border Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Background="#2B3544">
                                                 <Image Source="{Binding IconPath, Converter={StaticResource ImagePathToSource}}" />
                                             </Border>
                                             <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
@@ -1076,7 +1076,7 @@
                                                 <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
                                                     <TextBlock
                                                         Margin="0,0,10,0"
-                                                        Foreground="#a78bfa"
+                                                        Foreground="#91A9C7"
                                                         Style="{StaticResource Hint}"
                                                         Text="{x:Static res:Strings.GameTools_Hidden}"
                                                         Visibility="{Binding Info.Hidden, Converter={StaticResource BoolToVis}}" />
@@ -1211,10 +1211,10 @@
                                 Margin="0,12,0,0"
                                 Padding="12,8"
                                 VerticalAlignment="Top"
-                                Background="#0DFFFFFF"
-                                BorderBrush="#1FFFFFFF"
+                                Background="#171E29"
+                                BorderBrush="#303B4B"
                                 BorderThickness="1"
-                                CornerRadius="8"
+                                CornerRadius="3"
                                 Visibility="{Binding HasLaunchOverrides, Converter={StaticResource BoolToVis}}">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <ItemsControl ItemsSource="{Binding LaunchOverrides}">
