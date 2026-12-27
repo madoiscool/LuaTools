@@ -39,8 +39,8 @@
                         <Border
                             Margin="0,0,0,10"
                             Padding="12,10"
-                            Background="#151D2A"
-                            BorderBrush="#33445B"
+                            Background="#32162C"
+                            BorderBrush="#452041"
                             BorderThickness="1"
                             CornerRadius="3">
                             <Grid>
