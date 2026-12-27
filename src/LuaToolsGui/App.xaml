@@ -13,6 +13,9 @@
             </ResourceDictionary.MergedDictionaries>
 
             <SolidColorBrush x:Key="PixelBackgroundBrush" Color="#BEB0D8" />
+            <SolidColorBrush x:Key="PixelSidebarBrush" Color="#BEB0D8" />
+            <SolidColorBrush x:Key="PixelWindowTitleBarBrush" Color="#F0E9F8" />
+            <SolidColorBrush x:Key="PixelTaskbarBrush" Color="#BEB0D8" />
             <!-- LuaPixel monochrome charcoal palette and pixel-desktop surface tokens -->
             <SolidColorBrush x:Key="PixelDesktopBrush" Color="#BEB0D8" />
             <SolidColorBrush x:Key="PixelSurfaceBrush" Color="#F0E9F8" />
