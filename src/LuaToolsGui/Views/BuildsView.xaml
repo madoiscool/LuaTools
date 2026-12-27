@@ -33,7 +33,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#2B3544" />
+                                <Setter TargetName="Bd" Property="Background" Value="#29394E" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -107,8 +107,8 @@
                                 Margin="6,0,0,0"
                                 Padding="5,1"
                                 VerticalAlignment="Center"
-                                Background="#273548"
-                                CornerRadius="4"
+                                Background="#26364A"
+                                CornerRadius="2"
                                 Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                 <TextBlock
                                     FontSize="9.5"
@@ -122,7 +122,7 @@
                                 Padding="5,1"
                                 VerticalAlignment="Center"
                                 Background="#3a3320"
-                                CornerRadius="4"
+                                CornerRadius="2"
                                 Visibility="{Binding IsShared, Converter={StaticResource BoolToVis}}">
                                 <TextBlock
                                     FontSize="9.5"
@@ -209,7 +209,7 @@
                     Padding="6,1"
                     VerticalAlignment="Center"
                     Background="#1e3a2a"
-                    CornerRadius="4"
+                    CornerRadius="2"
                     Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
                     <TextBlock
                         FontSize="9.5"
@@ -292,7 +292,7 @@
                     <ControlTemplate TargetType="TabControl">
                         <DockPanel>
                             <Border
-                                BorderBrush="#303B4B"
+                                BorderBrush="#33445B"
                                 BorderThickness="0,0,0,1"
                                 DockPanel.Dock="Top">
                                 <!-- WrapPanel, not TabPanel: TabPanel sizes each tab without its margin and
@@ -444,8 +444,8 @@
                         Grid.Row="0"
                         Margin="0,12,0,0"
                         Padding="12"
-                        Background="#171E29"
-                        BorderBrush="#303B4B"
+                        Background="#151D2A"
+                        BorderBrush="#33445B"
                         BorderThickness="1"
                         CornerRadius="3">
                         <StackPanel>
@@ -805,8 +805,8 @@
                                                                 Margin="6,0,0,0"
                                                                 Padding="5,1"
                                                                 VerticalAlignment="Center"
-                                                                Background="#273548"
-                                                                CornerRadius="4"
+                                                                Background="#26364A"
+                                                                CornerRadius="2"
                                                                 Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                                                 <TextBlock
                                                                     FontSize="9.5"
@@ -820,7 +820,7 @@
                                                                 Padding="5,1"
                                                                 VerticalAlignment="Center"
                                                                 Background="#3a3320"
-                                                                CornerRadius="4"
+                                                                CornerRadius="2"
                                                                 Visibility="{Binding IsShared, Converter={StaticResource BoolToVis}}">
                                                                 <TextBlock
                                                                     FontSize="9.5"
@@ -1050,7 +1050,7 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Background="#2B3544">
+                                            <Border Width="44" Height="44" CornerRadius="2" ClipToBounds="True" Background="#29394E">
                                                 <Image Source="{Binding IconPath, Converter={StaticResource ImagePathToSource}}" />
                                             </Border>
                                             <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
@@ -1211,8 +1211,8 @@
                                 Margin="0,12,0,0"
                                 Padding="12,8"
                                 VerticalAlignment="Top"
-                                Background="#171E29"
-                                BorderBrush="#303B4B"
+                                Background="#151D2A"
+                                BorderBrush="#33445B"
                                 BorderThickness="1"
                                 CornerRadius="3"
                                 Visibility="{Binding HasLaunchOverrides, Converter={StaticResource BoolToVis}}">
