@@ -30,12 +30,12 @@
             <SolidColorBrush x:Key="PixelWarningBrush" Color="#C5A46D" />
 
             <Style TargetType="{x:Type TextBlock}">
-                <Setter Property="Foreground" Value="{StaticResource PixelTextBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PixelTextBrush}" />
                 <Setter Property="FontFamily" Value="Segoe UI" />
             </Style>
             <Style TargetType="{x:Type GroupBox}">
                 <Setter Property="Foreground" Value="{StaticResource PixelTextBrush}" />
-                <Setter Property="BorderBrush" Value="{StaticResource PixelBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PixelBorderBrush}" />
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="Padding" Value="10" />
             </Style>
