@@ -31,10 +31,10 @@
                 <Border
                     Margin="0,18,0,0"
                     Padding="18"
-                    Background="#0DFFFFFF"
-                    BorderBrush="#1FFFFFFF"
+                    Background="#171E29"
+                    BorderBrush="#303B4B"
                     BorderThickness="1"
-                    CornerRadius="10">
+                    CornerRadius="3">
                     <StackPanel>
 
                         <StackPanel Orientation="Horizontal">
@@ -58,7 +58,7 @@
                                 <TextBlock
                                     FontSize="10.5"
                                     FontWeight="SemiBold"
-                                    Foreground="#c4b5fd"
+                                    Foreground="#AFC0D5"
                                     Text="{x:Static res:Strings.Plugin_Status_Installed}" />
                             </Border>
                             <Border
@@ -129,7 +129,7 @@
                             Margin="0,14,0,0"
                             Padding="10,8"
                             Background="#141a78bf"
-                            CornerRadius="6"
+                            CornerRadius="2"
                             Visibility="{Binding MillenniumCoexisting, Converter={StaticResource BoolToVis}}">
                             <TextBlock
                                 FontSize="11.5"
@@ -209,8 +209,8 @@
                         <Style x:Key="FeatureRow" TargetType="Border">
                             <Setter Property="Margin" Value="0,0,0,8" />
                             <Setter Property="Padding" Value="14,12" />
-                            <Setter Property="Background" Value="#0DFFFFFF" />
-                            <Setter Property="BorderBrush" Value="#1FFFFFFF" />
+                            <Setter Property="Background" Value="#171E29" />
+                            <Setter Property="BorderBrush" Value="#303B4B" />
                             <Setter Property="BorderThickness" Value="1" />
                             <Setter Property="CornerRadius" Value="10" />
                         </Style>
@@ -218,8 +218,8 @@
 
                     <Border Style="{StaticResource FeatureRow}">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="8">
-                                <ui:SymbolIcon FontSize="18" Foreground="#a78bfa" Symbol="AddCircle24" />
+                            <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="3">
+                                <ui:SymbolIcon FontSize="18" Foreground="#91A9C7" Symbol="AddCircle24" />
                             </Border>
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#c9ced6" Text="{x:Static res:Strings.Plugin_Feature_StoreButton}" TextWrapping="Wrap" />
                         </StackPanel>
@@ -227,8 +227,8 @@
 
                     <Border Style="{StaticResource FeatureRow}">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="8">
-                                <ui:SymbolIcon FontSize="18" Foreground="#a78bfa" Symbol="ArrowSync24" />
+                            <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="3">
+                                <ui:SymbolIcon FontSize="18" Foreground="#91A9C7" Symbol="ArrowSync24" />
                             </Border>
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#c9ced6" Text="{x:Static res:Strings.Plugin_Feature_AutoUpdate}" TextWrapping="Wrap" />
                         </StackPanel>
@@ -236,8 +236,8 @@
 
                     <Border Style="{StaticResource FeatureRow}">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="8">
-                                <ui:SymbolIcon FontSize="18" Foreground="#a78bfa" Symbol="PuzzlePiece24" />
+                            <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="3">
+                                <ui:SymbolIcon FontSize="18" Foreground="#91A9C7" Symbol="PuzzlePiece24" />
                             </Border>
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#c9ced6" Text="{x:Static res:Strings.Plugin_Feature_Millennium}" TextWrapping="Wrap" />
                         </StackPanel>
