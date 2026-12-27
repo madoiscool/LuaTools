@@ -57,7 +57,7 @@
 
     <Grid>
     <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
-        <StackPanel MaxWidth="760" Margin="8,16,16,24">
+        <StackPanel MaxWidth="1180" Margin="18,18,18,28">
 
             <!-- Greeting -->
             <TextBlock
