@@ -12,19 +12,19 @@
                 <ui:ControlsDictionary />
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="PixelBackgroundBrush" Color="#BEB0D8" />
+            <SolidColorBrush x:Key="PixelBackgroundBrush" Color="{DynamicResource PixelDesktopBrush}" />
             <!-- LuaPixel monochrome charcoal palette and pixel-desktop surface tokens -->
-            <SolidColorBrush x:Key="PixelDesktopBrush" Color="#BEB0D8" />
-            <SolidColorBrush x:Key="PixelSurfaceBrush" Color="#F0E9F8" />
-            <SolidColorBrush x:Key="PixelSurfaceHoverBrush" Color="#C7B7D9" />
-            <SolidColorBrush x:Key="PixelSectionBrush" Color="#F0E9F8" />
-            <SolidColorBrush x:Key="PixelInputBrush" Color="#F7F2FC" />
-            <SolidColorBrush x:Key="PixelTextBrush" Color="#30243F" />
-            <SolidColorBrush x:Key="PixelMutedTextBrush" Color="#756985" />
-            <SolidColorBrush x:Key="PixelBorderBrush" Color="#B8A8CA" />
-            <SolidColorBrush x:Key="PixelAccentBrush" Color="#8B78A7" />
-            <SolidColorBrush x:Key="PixelAccentHoverBrush" Color="#756985" />
-            <SolidColorBrush x:Key="PixelShadowBrush" Color="#65577C" />
+            <SolidColorBrush x:Key="PixelDesktopBrush" Color="{DynamicResource PixelDesktopBrush}" />
+            <SolidColorBrush x:Key="PixelSurfaceBrush" Color="{DynamicResource PixelSurfaceBrush}" />
+            <SolidColorBrush x:Key="PixelSurfaceHoverBrush" Color="{DynamicResource PixelSurfaceHoverBrush}" />
+            <SolidColorBrush x:Key="PixelSectionBrush" Color="{DynamicResource PixelSurfaceBrush}" />
+            <SolidColorBrush x:Key="PixelInputBrush" Color="{DynamicResource PixelInputBrush}" />
+            <SolidColorBrush x:Key="PixelTextBrush" Color="{DynamicResource PixelTextBrush}" />
+            <SolidColorBrush x:Key="PixelMutedTextBrush" Color="{DynamicResource PixelMutedTextBrush}" />
+            <SolidColorBrush x:Key="PixelBorderBrush" Color="{DynamicResource PixelBorderBrush}" />
+            <SolidColorBrush x:Key="PixelAccentBrush" Color="{DynamicResource PixelAccentBrush}" />
+            <SolidColorBrush x:Key="PixelAccentHoverBrush" Color="{DynamicResource PixelMutedTextBrush}" />
+            <SolidColorBrush x:Key="PixelShadowBrush" Color="{DynamicResource PixelShadowBrush}" />
             <SolidColorBrush x:Key="PixelErrorBrush" Color="#D97777" />
             <SolidColorBrush x:Key="PixelSuccessBrush" Color="#79B89A" />
             <SolidColorBrush x:Key="PixelWarningBrush" Color="#C5A46D" />
@@ -34,7 +34,7 @@
                 <Setter Property="FontFamily" Value="Segoe UI" />
             </Style>
             <Style TargetType="{x:Type GroupBox}">
-                <Setter Property="Foreground" Value="{StaticResource PixelTextBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PixelTextBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource PixelBorderBrush}" />
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="Padding" Value="10" />
