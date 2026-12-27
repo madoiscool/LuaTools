@@ -149,6 +149,12 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void DesktopSettings_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         => RootNavigation.Navigate(typeof(SettingsView));
 
+
+    private void DesktopStore_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(DownloadView));
+    private void DesktopSetup_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(BuildsView));
+    private void DesktopDownloads_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(DownloadsView));
+    private void DesktopFixes_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(FixesView));
+
     // "Restart Steam" is an action, not a page: run the command, don't leave it selected.
     private void RestartSteam_Click(object sender, RoutedEventArgs e)
     {
