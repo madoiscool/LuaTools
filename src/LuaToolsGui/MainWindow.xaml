@@ -58,7 +58,7 @@
                 IsPaneToggleVisible="False"
                 OpenPaneLength="190"
                 PaneDisplayMode="Left"
-                Background="#111925"
+                Background="Transparent"
                 Foreground="#D7DEE8"
                 BorderBrush="#26364A">
                 <ui:NavigationView.MenuItems>
