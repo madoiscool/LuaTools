@@ -140,13 +140,13 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     public void NavigateToMode() => RootNavigation.Navigate(typeof(ModeView));
 
     // Desktop shortcut handlers
-    private void DesktopHome_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    private void DesktopHome_Click(object sender, RoutedEventArgs e)
         => RootNavigation.Navigate(typeof(HomeView));
 
-    private void DesktopLibrary_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    private void DesktopLibrary_Click(object sender, RoutedEventArgs e)
         => RootNavigation.Navigate(typeof(ManageView));
 
-    private void DesktopSettings_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    private void DesktopSettings_Click(object sender, RoutedEventArgs e)
         => RootNavigation.Navigate(typeof(SettingsView));
 
 
