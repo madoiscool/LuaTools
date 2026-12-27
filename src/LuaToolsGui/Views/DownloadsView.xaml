@@ -21,7 +21,7 @@
                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
-                CornerRadius="8">
+                CornerRadius="3">
 
                 <Border.Tag>
                     <Binding Path="DataContext" RelativeSource="{RelativeSource AncestorType=UserControl}" />
@@ -321,7 +321,7 @@
                 <Border
                     Padding="20"
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    CornerRadius="8"
+                    CornerRadius="3"
                     Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}">
                     <TextBlock
                         HorizontalAlignment="Center"
@@ -354,7 +354,7 @@
                 </Grid>
                 <Border
                     Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                    CornerRadius="8"
+                    CornerRadius="3"
                     Visibility="{Binding HasHistory, Converter={StaticResource BoolToVis}}">
                     <ItemsControl ItemTemplate="{StaticResource HistoryItemTemplate}" ItemsSource="{Binding Queue.History}" />
                 </Border>
