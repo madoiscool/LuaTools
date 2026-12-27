@@ -24,12 +24,12 @@
             SnapsToDevicePixels="True">
             <Border.Style>
                 <Style TargetType="Border">
-                    <Setter Property="Background" Value="#0AFFFFFF" />
-                    <Setter Property="BorderBrush" Value="#28FFFFFF" />
+                    <Setter Property="Background" Value="#111925" />
+                    <Setter Property="BorderBrush" Value="#29394E" />
                     <Setter Property="BorderThickness" Value="1.4" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsDragOver}" Value="True">
-                            <Setter Property="Background" Value="#207c3aed" />
+                            <Setter Property="Background" Value="#26364A" />
                             <Setter Property="BorderBrush" Value="#91A9C7" />
                         </DataTrigger>
                     </Style.Triggers>
