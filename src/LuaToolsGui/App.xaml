@@ -12,6 +12,22 @@
                 <ui:ControlsDictionary />
             </ResourceDictionary.MergedDictionaries>
 
+            <DrawingBrush x:Key="PixelBackgroundBrush" TileMode="Tile" Viewport="0,0,12,12" ViewportUnits="Absolute">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="#10141D">
+                            <GeometryDrawing.Geometry>
+                                <RectangleGeometry Rect="0,0,12,12" />
+                            </GeometryDrawing.Geometry>
+                        </GeometryDrawing>
+                        <GeometryDrawing Brush="#26364A">
+                            <GeometryDrawing.Geometry>
+                                <EllipseGeometry Center="2,2" RadiusX="0.65" RadiusY="0.65" />
+                            </GeometryDrawing.Geometry>
+                        </GeometryDrawing>
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
             <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
             <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
             <local:StatusToBrushConverter x:Key="StatusToBrush" />
