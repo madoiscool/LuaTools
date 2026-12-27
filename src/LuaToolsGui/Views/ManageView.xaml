@@ -72,8 +72,8 @@
             Grid.Row="2"
             Margin="0,10,0,0"
             Padding="14"
-            Background="#32162C"
-            BorderBrush="#452041"
+            Background="#292D32"
+            BorderBrush="#3B4148"
             BorderThickness="1"
             CornerRadius="3"
             Visibility="{Binding IsFilterPanelOpen, Converter={StaticResource BoolToVis}}">
@@ -171,8 +171,8 @@
                         Width="248"
                         Height="208"
                         Margin="0,0,12,12"
-                        Background="#32162C"
-                        BorderBrush="#452041"
+                        Background="#292D32"
+                        BorderBrush="#3B4148"
                         BorderThickness="1"
                         Cursor="Hand"
                         CornerRadius="3"
@@ -370,8 +370,8 @@
             Padding="8,8,12,8"
             HorizontalAlignment="Center"
             VerticalAlignment="Bottom"
-            Background="#32162C"
-            BorderBrush="#E5A0B8"
+            Background="#292D32"
+            BorderBrush="#737D87"
             BorderThickness="1"
             CornerRadius="12"
             Visibility="{Binding IsSelecting, Converter={StaticResource BoolToVis}}">
@@ -529,7 +529,7 @@
             <Border
                 Width="380"
                 HorizontalAlignment="Right"
-                Background="#32162C"
+                Background="#292D32"
                 BorderBrush="#22FFFFFF"
                 BorderThickness="1,0,0,0">
                 <Grid Margin="20" DataContext="{Binding SelectedTile}">
@@ -685,12 +685,12 @@
                                         <Border
                                             Margin="0,0,6,6"
                                             Padding="7,2"
-                                            Background="#E5A0B8"
+                                            Background="#737D87"
                                             CornerRadius="2">
                                             <TextBlock
                                                 FontSize="10.5"
                                                 FontWeight="SemiBold"
-                                                Foreground="#C49AAD"
+                                                Foreground="#AEB6BF"
                                                 Text="{Binding}" />
                                         </Border>
                                     </DataTemplate>
