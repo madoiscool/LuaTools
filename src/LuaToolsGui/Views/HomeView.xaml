@@ -21,12 +21,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="B" Padding="16,14" Background="#171E29" BorderBrush="#2B3544" BorderThickness="1" CornerRadius="10">
+                        <Border x:Name="B" Padding="16,14" Background="#151D2A" BorderBrush="#29394E" BorderThickness="1" CornerRadius="3">
                             <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="#202B39" />
+                                <Setter TargetName="B" Property="Background" Value="#1D2B3D" />
                                 <Setter TargetName="B" Property="BorderBrush" Value="#46566B" />
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -41,12 +41,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="B" Padding="6,5" Background="Transparent" CornerRadius="6">
+                        <Border x:Name="B" Padding="6,5" Background="Transparent" CornerRadius="2">
                             <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="#2B3544" />
+                                <Setter TargetName="B" Property="Background" Value="#29394E" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -112,10 +112,10 @@
             <Border
                 Margin="0,12,0,0"
                 Padding="10,8"
-                Background="#171E29"
-                BorderBrush="#2B3544"
+                Background="#151D2A"
+                BorderBrush="#29394E"
                 BorderThickness="1"
-                CornerRadius="10">
+                CornerRadius="3">
                 <StackPanel>
                     <!-- Steam → Settings -->
                     <Button Command="{Binding OpenSettingsCommand}" Style="{StaticResource StatusRowButton}">
@@ -151,7 +151,7 @@
                         </Grid>
                     </Button>
 
-                    <Separator Margin="0,10" Background="#2B3544" />
+                    <Separator Margin="0,10" Background="#29394E" />
 
                     <!-- Account → Settings -->
                     <Button Command="{Binding OpenSettingsCommand}" Style="{StaticResource StatusRowButton}">
@@ -176,7 +176,7 @@
                         </Grid>
                     </Button>
 
-                    <Separator Margin="0,10" Background="#2B3544" />
+                    <Separator Margin="0,10" Background="#29394E" />
 
                     <!-- Active mode → Mode -->
                     <Button Command="{Binding OpenModeCommand}" Style="{StaticResource StatusRowButton}">
@@ -233,10 +233,10 @@
                                         <Border
                                             x:Name="Card"
                                             Width="170"
-                                            Background="#171E29"
-                                            BorderBrush="#2B3544"
+                                            Background="#151D2A"
+                                            BorderBrush="#29394E"
                                             BorderThickness="1"
-                                            CornerRadius="10">
+                                            CornerRadius="3">
                                             <StackPanel>
                                                 <Border
                                                     Height="80"
@@ -255,7 +255,7 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Card" Property="Background" Value="#202B39" />
+                                                <Setter TargetName="Card" Property="Background" Value="#1D2B3D" />
                                                 <Setter TargetName="Card" Property="BorderBrush" Value="#46566B" />
                                             </Trigger>
                                         </ControlTemplate.Triggers>
