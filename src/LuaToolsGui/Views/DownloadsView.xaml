@@ -57,7 +57,7 @@
                         Margin="0,0,12,0"
                         VerticalAlignment="Top"
                         Background="{DynamicResource ControlFillColorDefaultBrush}"
-                        CornerRadius="4">
+                        CornerRadius="2">
                         <Image
                             Source="{Binding CoverPath, Converter={StaticResource ImagePathToSource}}"
                             Stretch="UniformToFill" />
@@ -92,7 +92,7 @@
                             Padding="8,3"
                             HorizontalAlignment="Left"
                             Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
-                            CornerRadius="4"
+                            CornerRadius="2"
                             Visibility="{Binding NeedsAction, Converter={StaticResource BoolToVis}}">
                             <TextBlock
                                 FontSize="11"
