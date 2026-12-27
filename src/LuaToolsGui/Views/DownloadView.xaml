@@ -31,7 +31,7 @@
                             x:Name="Bd"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="6">
+                            CornerRadius="2">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -54,8 +54,8 @@
                                     Margin="8,1,0,0"
                                     Padding="5,1"
                                     VerticalAlignment="Top"
-                                    Background="#273548"
-                                    CornerRadius="4"
+                                    Background="#26364A"
+                                    CornerRadius="2"
                                     Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
                                         FontSize="9.5"
@@ -69,7 +69,7 @@
                                     Padding="5,1"
                                     VerticalAlignment="Top"
                                     Background="#3a3320"
-                                    CornerRadius="4"
+                                    CornerRadius="2"
                                     Visibility="{Binding IsShared, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
                                         FontSize="9.5"
@@ -81,7 +81,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#2B3544" />
+                                <Setter TargetName="Bd" Property="Background" Value="#29394E" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -106,10 +106,10 @@
                     <ControlTemplate TargetType="Button">
                         <Border
                             x:Name="Bd"
-                            Background="#171E29"
-                            BorderBrush="#2B3544"
+                            Background="#151D2A"
+                            BorderBrush="#29394E"
                             BorderThickness="1"
-                            CornerRadius="8">
+                            CornerRadius="3">
                             <StackPanel>
                                 <Border CornerRadius="7,7,0,0">
                                     <Image
@@ -162,10 +162,10 @@
             <!-- Autocomplete results -->
             <Border
                 Margin="0,6,0,0"
-                Background="#14141c"
-                BorderBrush="#2B3544"
+                Background="#111925"
+                BorderBrush="#29394E"
                 BorderThickness="1"
-                CornerRadius="10"
+                CornerRadius="3"
                 Visibility="{Binding IsResultsOpen, Converter={StaticResource BoolToVis}}">
                 <ItemsControl ItemsSource="{Binding SearchResults}">
                     <ItemsControl.ItemTemplate>
@@ -187,7 +187,7 @@
                                     <Border
                                         Width="60"
                                         Height="28"
-                                        CornerRadius="4">
+                                        CornerRadius="2">
                                         <Border.Background>
                                             <ImageBrush ImageSource="{Binding Icon}" Stretch="UniformToFill" />
                                         </Border.Background>
@@ -274,10 +274,10 @@
             <!-- Game info card -->
             <Border
                 Margin="0,14,0,0"
-                Background="#171E29"
+                Background="#151D2A"
                 BorderBrush="#12FFFFFF"
                 BorderThickness="1"
-                CornerRadius="8"
+                CornerRadius="3"
                 Visibility="{Binding HasDetails, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                     <Border
@@ -298,7 +298,7 @@
                                 Background="#26a78bfa"
                                 BorderBrush="#40a78bfa"
                                 BorderThickness="1"
-                                CornerRadius="4"
+                                CornerRadius="2"
                                 Visibility="{Binding Details.IsDlc, Converter={StaticResource BoolToVis}}">
                                 <TextBlock
                                     FontSize="10.5"
@@ -377,7 +377,7 @@
             <Border
                 Margin="0,12,0,0"
                 Padding="12,9"
-                CornerRadius="8"
+                CornerRadius="3"
                 Visibility="{Binding HasInstallResult, Converter={StaticResource BoolToVis}}">
                 <Border.Style>
                     <Style TargetType="Border">
@@ -443,7 +443,7 @@
                             Background="#08FFFFFF"
                             BorderBrush="#12FFFFFF"
                             BorderThickness="1"
-                            CornerRadius="8">
+                            CornerRadius="3">
                             <StackPanel>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -479,7 +479,7 @@
                                             Background="#1422c55e"
                                             BorderBrush="#3022c55e"
                                             BorderThickness="1"
-                                            CornerRadius="4"
+                                            CornerRadius="2"
                                             Visibility="{Binding StatsText, Converter={StaticResource NullToCollapsed}}">
                                             <TextBlock
                                                 FontSize="11"
@@ -491,7 +491,7 @@
                                             Margin="4,0,0,0"
                                             Padding="5,1"
                                             Background="#20f59e0b"
-                                            CornerRadius="4"
+                                            CornerRadius="2"
                                             Visibility="{Binding IsSupporter, Converter={StaticResource BoolToVis}}">
                                             <StackPanel Orientation="Horizontal">
                                                 <ui:SymbolIcon
@@ -515,7 +515,7 @@
                                         Padding="6,2"
                                         VerticalAlignment="Center"
                                         BorderThickness="1"
-                                        CornerRadius="4"
+                                        CornerRadius="2"
                                         Visibility="{Binding ShowStatus, Converter={StaticResource BoolToVis}}">
                                         <Border.BorderBrush>
                                             <Binding Converter="{StaticResource StatusToBrush}" Path="Status" />
@@ -607,7 +607,7 @@
                         Background="#08FFFFFF"
                         BorderBrush="#12FFFFFF"
                         BorderThickness="1"
-                        CornerRadius="8">
+                        CornerRadius="3">
                         <StackPanel HorizontalAlignment="Center">
                             <TextBlock
                                 HorizontalAlignment="Center"
@@ -627,7 +627,7 @@
                         Background="#08FFFFFF"
                         BorderBrush="#12FFFFFF"
                         BorderThickness="1"
-                        CornerRadius="8">
+                        CornerRadius="3">
                         <StackPanel HorizontalAlignment="Center">
                             <TextBlock
                                 HorizontalAlignment="Center"
@@ -647,7 +647,7 @@
                         Background="#08FFFFFF"
                         BorderBrush="#12FFFFFF"
                         BorderThickness="1"
-                        CornerRadius="8">
+                        CornerRadius="3">
                         <StackPanel HorizontalAlignment="Center">
                             <TextBlock
                                 HorizontalAlignment="Center"
@@ -682,7 +682,7 @@
                                 Margin="0,0,0,5"
                                 Padding="10,6"
                                 BorderThickness="1"
-                                CornerRadius="6">
+                                CornerRadius="2">
                                 <Border.Style>
                                     <Style TargetType="Border">
                                         <Setter Property="Background" Value="#0Ff97316" />
@@ -770,7 +770,7 @@
             Margin="24"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#1c1c22"
+            Background="#151D2A"
             BorderBrush="#46566B"
             BorderThickness="1"
             CornerRadius="12">
