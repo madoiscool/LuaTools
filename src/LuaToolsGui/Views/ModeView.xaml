@@ -53,8 +53,8 @@
                             <Border
                                 Margin="0,0,0,12"
                                 Padding="18"
-                                Background="#151D2A"
-                                BorderBrush="#33445B"
+                                Background="#32162C"
+                                BorderBrush="#452041"
                                 BorderThickness="1"
                                 CornerRadius="3">
                                 <Grid>
@@ -66,7 +66,7 @@
                                         <StackPanel Orientation="Horizontal">
                                             <ui:SymbolIcon
                                                 VerticalAlignment="Center"
-                                                Foreground="#91A9C7"
+                                                Foreground="#C49AAD"
                                                 Symbol="Wrench24" />
                                             <TextBlock
                                                 Margin="10,0,0,0"
@@ -109,14 +109,14 @@
                                                     <ui:SymbolIcon
                                                         VerticalAlignment="Center"
                                                         FontSize="10"
-                                                        Foreground="#91AFCF"
+                                                        Foreground="#C49AAD"
                                                         Symbol="Star24" />
                                                     <TextBlock
                                                         Margin="4,0,0,0"
                                                         VerticalAlignment="Center"
                                                         FontSize="10.5"
                                                         FontWeight="SemiBold"
-                                                        Foreground="#91AFCF"
+                                                        Foreground="#C49AAD"
                                                         Text="{x:Static res:Strings.Mode_Recommended}" />
                                                 </StackPanel>
                                             </Border>
@@ -125,21 +125,21 @@
                                                 Margin="6,0,0,0"
                                                 Padding="7,2"
                                                 VerticalAlignment="Center"
-                                                Background="#26364A"
+                                                Background="#E5A0B8"
                                                 CornerRadius="2"
                                                 Visibility="{Binding SupportsCloudRedirect, Converter={StaticResource BoolToVis}}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <ui:SymbolIcon
                                                         VerticalAlignment="Center"
                                                         FontSize="10"
-                                                        Foreground="#AFC0D5"
+                                                        Foreground="#C49AAD"
                                                         Symbol="Cloud24" />
                                                     <TextBlock
                                                         Margin="4,0,0,0"
                                                         VerticalAlignment="Center"
                                                         FontSize="10.5"
                                                         FontWeight="SemiBold"
-                                                        Foreground="#AFC0D5"
+                                                        Foreground="#C49AAD"
                                                         Text="{x:Static res:Strings.Mode_CloudRedirectSupport}" />
                                                 </StackPanel>
                                             </Border>
@@ -147,7 +147,7 @@
                                         <TextBlock
                                             Margin="0,6,0,0"
                                             FontSize="12"
-                                            Foreground="#7c8593"
+                                            Foreground="#8A5A74"
                                             Text="{Binding Description}"
                                             TextWrapping="Wrap" />
                                         <TextBlock
@@ -183,15 +183,15 @@
         <StackPanel Grid.Row="1" MaxWidth="760" Margin="8,0,16,16">
 
                 <!-- Divider between the scrolling mode cards and the docked add-on. -->
-                <Border Height="1" Margin="0,0,0,14" Background="#33445B" />
+                <Border Height="1" Margin="0,0,0,14" Background="#452041" />
 
                 <!-- CloudRedirect add-on: a feature of the BST build. Locked (dimmed, buttons
                       disabled) unless BetterSteamTools is the active mode. -->
                 <Border
                     Margin="0,0,0,0"
                     Padding="18"
-                    Background="#151D2A"
-                    BorderBrush="#33445B"
+                    Background="#32162C"
+                    BorderBrush="#452041"
                     BorderThickness="1"
                     CornerRadius="3">
                     <Border.Style>
@@ -212,7 +212,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <ui:SymbolIcon
                                     VerticalAlignment="Center"
-                                    Foreground="#38bdf8"
+                                    Foreground="#F38BA8"
                                     Symbol="Cloud24" />
                                 <TextBlock
                                     Margin="10,0,0,0"
@@ -224,7 +224,7 @@
                             <TextBlock
                                 Margin="0,6,0,0"
                                 FontSize="12"
-                                Foreground="#7c8593"
+                                Foreground="#8A5A74"
                                 Text="{x:Static res:Strings.Mode_CloudRedirect_AddonDesc}"
                                 TextWrapping="Wrap" />
                             <TextBlock
@@ -295,8 +295,8 @@
                 Padding="20"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="#151D2A"
-                BorderBrush="#46566B"
+                Background="#32162C"
+                BorderBrush="#E5A0B8"
                 BorderThickness="1"
                 CornerRadius="12">
                 <StackPanel>
@@ -341,15 +341,15 @@
                 Padding="20"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="#151D2A"
-                BorderBrush="#46566B"
+                Background="#32162C"
+                BorderBrush="#E5A0B8"
                 BorderThickness="1"
                 CornerRadius="12">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon
                             VerticalAlignment="Center"
-                            Foreground="#38bdf8"
+                            Foreground="#F38BA8"
                             Symbol="CloudArrowUp24" />
                         <TextBlock
                             Margin="10,0,0,0"
@@ -371,7 +371,7 @@
                         TextWrapping="Wrap">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="#a5b4fc" />
+                                <Setter Property="Foreground" Value="#F38BA8" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding LuaCloudError}" Value="True">
                                         <Setter Property="Foreground" Value="#f87171" />
