@@ -15,12 +15,12 @@
             <DrawingBrush x:Key="PixelBackgroundBrush" TileMode="Tile" Viewport="0,0,12,12" ViewportUnits="Absolute">
                 <DrawingBrush.Drawing>
                     <DrawingGroup>
-                        <GeometryDrawing Brush="#10141D">
+                        <GeometryDrawing Brush="#190A1C">
                             <GeometryDrawing.Geometry>
                                 <RectangleGeometry Rect="0,0,12,12" />
                             </GeometryDrawing.Geometry>
                         </GeometryDrawing>
-                        <GeometryDrawing Brush="#26364A">
+                        <GeometryDrawing Brush="#E5A0B8">
                             <GeometryDrawing.Geometry>
                                 <EllipseGeometry Center="2,2" RadiusX="0.65" RadiusY="0.65" />
                             </GeometryDrawing.Geometry>
@@ -28,7 +28,33 @@
                     </DrawingGroup>
                 </DrawingBrush.Drawing>
             </DrawingBrush>
-            <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+            <!-- LuaPixel dark red palette and pixel-desktop surface tokens -->
+            <SolidColorBrush x:Key="PixelDesktopBrush" Color="#190A1C" />
+            <SolidColorBrush x:Key="PixelSurfaceBrush" Color="#32162C" />
+            <SolidColorBrush x:Key="PixelSurfaceHoverBrush" Color="#452041" />
+            <SolidColorBrush x:Key="PixelSectionBrush" Color="#301A33" />
+            <SolidColorBrush x:Key="PixelInputBrush" Color="#2A1228" />
+            <SolidColorBrush x:Key="PixelTextBrush" Color="#F7DFE9" />
+            <SolidColorBrush x:Key="PixelMutedTextBrush" Color="#C49AAD" />
+            <SolidColorBrush x:Key="PixelBorderBrush" Color="#E5A0B8" />
+            <SolidColorBrush x:Key="PixelAccentBrush" Color="#F38BA8" />
+            <SolidColorBrush x:Key="PixelAccentHoverBrush" Color="#CF768F" />
+            <SolidColorBrush x:Key="PixelShadowBrush" Color="#0D0518" />
+            <SolidColorBrush x:Key="PixelErrorBrush" Color="#FF6B81" />
+            <SolidColorBrush x:Key="PixelSuccessBrush" Color="#4FD18B" />
+            <SolidColorBrush x:Key="PixelWarningBrush" Color="#E8A33D" />
+
+            <Style TargetType="{x:Type TextBlock}">
+                <Setter Property="Foreground" Value="{StaticResource PixelTextBrush}" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+            </Style>
+            <Style TargetType="{x:Type GroupBox}">
+                <Setter Property="Foreground" Value="{StaticResource PixelTextBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource PixelBorderBrush}" />
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="Padding" Value="10" />
+            </Style>
+            <Style TargetType="{x:Type local:InverseBoolToVisibilityConverter}" x:Key="InverseBoolToVis" />
             <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
             <local:StatusToBrushConverter x:Key="StatusToBrush" />
             <local:ImagePathToSourceConverter x:Key="ImagePathToSource" />
