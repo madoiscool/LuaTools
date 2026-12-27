@@ -85,8 +85,8 @@
             <!-- Entry list + list actions -->
             <Border
                 Padding="8"
-                Background="#32162C"
-                BorderBrush="#452041"
+                Background="#292D32"
+                BorderBrush="#3B4148"
                 BorderThickness="1"
                 CornerRadius="3">
                 <Grid>
