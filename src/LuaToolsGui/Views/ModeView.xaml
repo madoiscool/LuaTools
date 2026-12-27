@@ -53,10 +53,10 @@
                             <Border
                                 Margin="0,0,0,12"
                                 Padding="18"
-                                Background="#171E29"
-                                BorderBrush="#303B4B"
+                                Background="#151D2A"
+                                BorderBrush="#33445B"
                                 BorderThickness="1"
-                                CornerRadius="10">
+                                CornerRadius="3">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -80,7 +80,7 @@
                                                 Padding="7,2"
                                                 VerticalAlignment="Center"
                                                 Background="#2022c55e"
-                                                CornerRadius="4"
+                                                CornerRadius="2"
                                                 Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <ui:SymbolIcon
@@ -103,7 +103,7 @@
                                                 Padding="7,2"
                                                 VerticalAlignment="Center"
                                                 Background="#202563eb"
-                                                CornerRadius="4"
+                                                CornerRadius="2"
                                                 Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVis}}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <ui:SymbolIcon
@@ -125,8 +125,8 @@
                                                 Margin="6,0,0,0"
                                                 Padding="7,2"
                                                 VerticalAlignment="Center"
-                                                Background="#207c3aed"
-                                                CornerRadius="4"
+                                                Background="#26364A"
+                                                CornerRadius="2"
                                                 Visibility="{Binding SupportsCloudRedirect, Converter={StaticResource BoolToVis}}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <ui:SymbolIcon
@@ -183,17 +183,17 @@
         <StackPanel Grid.Row="1" MaxWidth="760" Margin="8,0,16,16">
 
                 <!-- Divider between the scrolling mode cards and the docked add-on. -->
-                <Border Height="1" Margin="0,0,0,14" Background="#303B4B" />
+                <Border Height="1" Margin="0,0,0,14" Background="#33445B" />
 
                 <!-- CloudRedirect add-on: a feature of the BST build. Locked (dimmed, buttons
                       disabled) unless BetterSteamTools is the active mode. -->
                 <Border
                     Margin="0,0,0,0"
                     Padding="18"
-                    Background="#171E29"
-                    BorderBrush="#303B4B"
+                    Background="#151D2A"
+                    BorderBrush="#33445B"
                     BorderThickness="1"
-                    CornerRadius="10">
+                    CornerRadius="3">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Style.Triggers>
@@ -295,7 +295,7 @@
                 Padding="20"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="#1c1c22"
+                Background="#151D2A"
                 BorderBrush="#46566B"
                 BorderThickness="1"
                 CornerRadius="12">
@@ -341,7 +341,7 @@
                 Padding="20"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
-                Background="#1c1c22"
+                Background="#151D2A"
                 BorderBrush="#46566B"
                 BorderThickness="1"
                 CornerRadius="12">
