@@ -29,7 +29,7 @@
             Padding="30,32"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#1c1c22"
+            Background="#151D2A"
             BorderBrush="#46566B"
             BorderThickness="1"
             CornerRadius="14">
@@ -88,7 +88,7 @@
                     Text="{x:Static res:Strings.Onboarding_SignedIn}"
                     Visibility="{Binding IsSignedIn, Converter={StaticResource BoolToVis}}" />
 
-                <Border Height="1" Margin="0,24,0,0" Background="#303B4B" />
+                <Border Height="1" Margin="0,24,0,0" Background="#33445B" />
 
                 <!-- Apply recommended settings -->
                 <Grid Margin="0,24,0,0">
