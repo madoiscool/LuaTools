@@ -12,7 +12,7 @@
                 <ui:ControlsDictionary />
             </ResourceDictionary.MergedDictionaries>
 
-            <SolidColorBrush x:Key="PixelBackgroundBrush" Color="#17191C" />rawingBrush>
+            <SolidColorBrush x:Key="PixelBackgroundBrush" Color="#17191C" />
             <!-- LuaPixel monochrome charcoal palette and pixel-desktop surface tokens -->
             <SolidColorBrush x:Key="PixelDesktopBrush" Color="#17191C" />
             <SolidColorBrush x:Key="PixelSurfaceBrush" Color="#292D32" />
