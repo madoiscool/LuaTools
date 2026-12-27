@@ -24,7 +24,7 @@
             <Setter Property="Margin" Value="0,24,0,8" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#9ca3af" />
+            <Setter Property="Foreground" Value="{DynamicResource PixelMutedTextBrush}" />
         </Style>
         <!-- Thin divider between rows inside a card. -->
         <Style x:Key="RowDivider" TargetType="Border">
@@ -46,7 +46,7 @@
             <Border Style="{StaticResource SettingsCard}">
                 <StackPanel Margin="14,12">
                     <TextBlock FontSize="13" FontWeight="SemiBold" Text="Color theme" />
-                    <TextBlock Margin="0,4,0,10" FontSize="12" Foreground="#6b7280"
+                    <TextBlock Margin="0,4,0,10" FontSize="12" Foreground="{DynamicResource PixelMutedTextBrush}"
                                Text="Changes the desktop, taskbar, window frames and supported page surfaces. Your choice is saved." />
                     <ComboBox x:Name="ThemePicker" SelectedIndex="0" SelectionChanged="ThemePicker_SelectionChanged"
                               Padding="8" MinWidth="220" HorizontalAlignment="Left">
@@ -94,7 +94,7 @@
                             Text="{Binding DisplayName}" />
                         <TextBlock
                             FontSize="12"
-                            Foreground="#6b7280"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{Binding Email}" />
                     </StackPanel>
                         <ui:Button
@@ -126,7 +126,7 @@
                                     <TextBlock
                                         Margin="0,2,0,0"
                                         FontSize="12"
-                                        Foreground="#9ca3af"
+                                        Foreground="{DynamicResource PixelMutedTextBrush}"
                                         Text="{x:Static res:Strings.Settings_BotLink_Body}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
@@ -185,7 +185,7 @@
                                     <ui:SymbolIcon
                                         Margin="0,0,8,0"
                                         FontSize="16"
-                                        Foreground="#AEB6BF"
+                                        Foreground="{DynamicResource PixelMutedTextBrush}"
                                         Symbol="Info24" />
                                     <TextBlock
                                         VerticalAlignment="Center"
@@ -214,7 +214,7 @@
                                     Text="{x:Static res:Strings.Settings_BrowsingAsGuest}" />
                                 <TextBlock
                                     FontSize="12"
-                                    Foreground="#6b7280"
+                                    Foreground="{DynamicResource PixelMutedTextBrush}"
                                     Text="{x:Static res:Strings.Settings_GuestHint}" />
                             </StackPanel>
                             <ui:Button
@@ -230,7 +230,7 @@
                         <TextBlock
                             Margin="0,12,0,0"
                             FontSize="12"
-                            Foreground="#9ca3af"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{x:Static res:Strings.Settings_BotCode_Hint}" />
                         <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
                             <ui:TextBox
@@ -313,7 +313,7 @@
                         <TextBlock
                             Margin="0,4,0,0"
                             FontSize="12"
-                            Foreground="#6b7280"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{x:Static res:Strings.Settings_HubcapKey_Hint}"
                             TextWrapping="Wrap" />
                         <Grid Margin="0,8,0,0">
@@ -346,9 +346,9 @@
                         <TextBlock
                             Margin="0,8,0,0"
                             FontSize="12"
-                            Foreground="#6b7280">
+                            Foreground="{DynamicResource PixelMutedTextBrush}">
                             <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                            <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="#AEB6BF">hubcapmanifest.com</Hyperlink>
+                            <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="{DynamicResource PixelMutedTextBrush}">hubcapmanifest.com</Hyperlink>
                         </TextBlock>
                     </StackPanel>
                 </StackPanel>
@@ -372,7 +372,7 @@
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontSize="12"
-                                Foreground="#6b7280"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Settings_AutoUpdateApps_Hint}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -397,7 +397,7 @@
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontSize="12"
-                                Foreground="#6b7280"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Add_FastFetch_Hint}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -430,7 +430,7 @@
                         <TextBlock
                             Margin="0,8,0,0"
                             FontSize="12"
-                            Foreground="#6b7280"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{x:Static res:Strings.Settings_Language_Hint}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -451,7 +451,7 @@
                         <TextBlock
                             Margin="0,8,0,0"
                             FontSize="12"
-                            Foreground="#6b7280"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{x:Static res:Strings.Settings_Dns_Hint}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -497,7 +497,7 @@
                     <TextBlock
                         Margin="0,8,0,0"
                         FontSize="12"
-                        Foreground="#6b7280"
+                        Foreground="{DynamicResource PixelMutedTextBrush}"
                         Text="{Binding SteamSource}" />
                     <TextBlock
                         Margin="0,6,0,0"
@@ -527,7 +527,7 @@
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontSize="12"
-                                Foreground="#6b7280"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Settings_StartWithWindows_Hint}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -552,7 +552,7 @@
                             <TextBlock
                                 Margin="0,4,0,0"
                                 FontSize="12"
-                                Foreground="#6b7280"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Settings_MinimizeToTray_Hint}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
@@ -581,7 +581,7 @@
                         <TextBlock
                             Margin="0,4,0,0"
                             FontSize="12"
-                            Foreground="#6b7280"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{x:Static res:Strings.Settings_DonateKeys_Hint}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -609,7 +609,7 @@
                         <TextBlock
                             Margin="0,4,0,0"
                             FontSize="12"
-                            Foreground="#6b7280"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{Binding UpdateStatus}"
                             TextWrapping="Wrap"
                             Visibility="{Binding UpdateStatus, Converter={StaticResource NullToCollapsed}}" />
