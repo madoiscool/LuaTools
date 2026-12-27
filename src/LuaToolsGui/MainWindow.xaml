@@ -142,13 +142,13 @@
                                 Margin="8,0,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="11.5"
-                                Foreground="#9ca3af"
+                                Foreground="#C49AAD"
                                 Text="{x:Static res:Strings.Nav_WaitingForBrowser}" />
                         </StackPanel>
                         <TextBlock
                             Margin="2,8,0,0"
                             FontSize="11.5"
-                            Foreground="#f87171"
+                            Foreground="#FF6B81"
                             Text="{Binding SignInError}"
                             TextWrapping="Wrap"
                             Visibility="{Binding SignInError, Converter={StaticResource NullToCollapsed}}" />
@@ -158,7 +158,7 @@
                     <TextBlock
                         Margin="12,0,10,8"
                         FontSize="11"
-                        Foreground="#6b7280"
+                        Foreground="#8A5A74"
                         Text="{Binding FooterStatus}"
                         TextTrimming="CharacterEllipsis"
                         ToolTip="{Binding FooterStatus}" />
