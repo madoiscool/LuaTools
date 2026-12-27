@@ -24,7 +24,7 @@
    </StackPanel>
   </Border>
   <Grid Grid.Column="1" ClipToBounds="True">
-   <Grid.Background><DrawingBrush TileMode="Tile" Viewport="0,0,18,18" ViewportUnits="Absolute"><DrawingBrush.Drawing><GeometryDrawing Brush="#BEB0D8"><GeometryDrawing.Geometry><GeometryGroup><RectangleGeometry Rect="0,0,18,18"/><EllipseGeometry Center="3,3" RadiusX="0.7" RadiusY="0.7"/></GeometryGroup></GeometryDrawing.Geometry></GeometryDrawing></DrawingBrush.Drawing></DrawingBrush></Grid.Background>
+   <Grid.Background><DrawingBrush TileMode="Tile" Viewport="0,0,18,18" ViewportUnits="Absolute"><DrawingBrush.Drawing><DrawingGroup><GeometryDrawing Brush="#BEB0D8"><GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,18,18"/></GeometryDrawing.Geometry></GeometryDrawing><GeometryDrawing Brush="#A99AC4"><GeometryDrawing.Geometry><EllipseGeometry Center="3,3" RadiusX="0.7" RadiusY="0.7"/></GeometryDrawing.Geometry></GeometryDrawing></DrawingGroup></DrawingBrush.Drawing></DrawingBrush></Grid.Background>
    <Canvas x:Name="DesktopCanvas" ClipToBounds="True">
     <Border x:Name="StoreWindow" Canvas.Left="18" Canvas.Top="24" Width="560" Height="390" MinWidth="430" MinHeight="280" Background="#E9E0F5" BorderBrush="#65577C" BorderThickness="1" Panel.ZIndex="2">
      <Grid><Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition Height="*"/></Grid.RowDefinitions>
