@@ -16,12 +16,13 @@
     MinHeight="560"
     d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
     ExtendsContentIntoTitleBar="True"
-    WindowBackdropType="Mica"
-    WindowCornerPreference="Round"
+    WindowBackdropType="None"
+    WindowCornerPreference="Square"
+    Background="#10141D"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Background="#10141D">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -33,7 +34,7 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1" Background="#10141D">
             <!-- App content (nav rail + toasts). Blurred while the first-run welcome overlay is open. -->
             <Grid x:Name="AppContent">
                 <Grid.Style>
@@ -55,7 +56,8 @@
                 IsBackButtonVisible="Collapsed"
                 IsPaneToggleVisible="False"
                 OpenPaneLength="190"
-                PaneDisplayMode="Left">
+                PaneDisplayMode="Left"
+                Background="#141A24">
                 <ui:NavigationView.MenuItems>
                     <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}">
                         <ui:NavigationViewItem.Icon>
