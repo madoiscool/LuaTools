@@ -2,6 +2,8 @@
 using LuaToolsGui.Services;
 using LuaToolsGui.ViewModels;
 using LuaToolsGui.Views;
+using Microsoft.Extensions.DependencyInjection;
+using System.Windows.Controls.Primitives;
 
 namespace LuaToolsGui;
 
@@ -10,22 +12,26 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private readonly SettingsService _settings;
     private System.Windows.Forms.NotifyIcon? _trayIcon;
     private bool _reallyExiting; // true once the user picks tray "Exit". Lets the close go through
+    private readonly IServiceProvider _services;
+    private readonly Dictionary<string, Rect> _restoreBounds = new();
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings)
     {
         _settings = settings;
+        _services = services;
         InitializeComponent();
         DataContext = viewModel;
 
-        // NavigationView resolves page instances (DownloadView/SettingsView) from DI.
-        RootNavigation.SetServiceProvider(services);
+        StoreHost.Content = services.GetRequiredService<DownloadView>();
+        LibraryHost.Content = services.GetRequiredService<ManageView>();
 
         InitializeTrayIcon();
         Closing += OnWindowClosing;
 
         Loaded += async (_, _) =>
         {
-            RootNavigation.Navigate(typeof(HomeView));
+            StoreWindow.Visibility = Visibility.Visible;
+            LibraryWindow.Visibility = Visibility.Visible;
             try { await viewModel.InitializeAsync(); }
             catch { /* auth restore failed (e.g. offline). UI still loads as guest */ }
         };
@@ -115,45 +121,104 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             error ? System.Windows.Forms.ToolTipIcon.Error : System.Windows.Forms.ToolTipIcon.Info);
     }
 
-    /// <summary>Switch to the Add page (used by the Manage page's "Update" action).</summary>
-    public void NavigateToAdd() => RootNavigation.Navigate(typeof(DownloadView));
+    private void ShowPage(Type pageType)
+    {
+        LibraryHost.Content = _services.GetRequiredService(pageType);
+        LibraryWindow.Visibility = Visibility.Visible;
+        FocusWindow(LibraryWindow);
+    }
 
-    /// <summary>Switch to Downloads (used when an item needs the user to resolve something).</summary>
-    public void NavigateToDownloads() => RootNavigation.Navigate(typeof(DownloadsView));
+    public void NavigateToAdd() => ShowPage(typeof(DownloadView));
+    public void NavigateToDownloads() => ShowPage(typeof(DownloadsView));
+    public void NavigateToManage() => ShowPage(typeof(ManageView));
+    public void NavigateToBuilds() => ShowPage(typeof(BuildsView));
+    public void NavigateToSettings() => ShowPage(typeof(SettingsView));
+    public void NavigateToFixes() => ShowPage(typeof(FixesView));
+    public void NavigateToPlugin() => ShowPage(typeof(PluginView));
+    public void NavigateToMode() => ShowPage(typeof(ModeView));
 
-    /// <summary>Switch to Manage (used by Home's "recently added" cards). Caller opens the detail.</summary>
-    public void NavigateToManage() => RootNavigation.Navigate(typeof(ManageView));
+    private Border GetWindow(string name) => name == "Store" ? StoreWindow : LibraryWindow;
 
-    /// <summary>Switch to Builds (used by the Manage flyout's "Manage Build"). Caller selects the game.</summary>
-    public void NavigateToBuilds() => RootNavigation.Navigate(typeof(BuildsView));
+    private void FocusWindow(Border window)
+    {
+        Canvas.SetZIndex(StoreWindow, window == StoreWindow ? 10 : 2);
+        Canvas.SetZIndex(LibraryWindow, window == LibraryWindow ? 10 : 2);
+    }
 
-    /// <summary>Switch to Settings (used when a guest hits a protected action).</summary>
-    public void NavigateToSettings() => RootNavigation.Navigate(typeof(SettingsView));
+    private void Window_DragDelta(object sender, DragDeltaEventArgs e)
+    {
+        if (sender is not Thumb { Tag: string name }) return;
+        var window = GetWindow(name);
+        FocusWindow(window);
+        Canvas.SetLeft(window, Math.Max(0, Canvas.GetLeft(window) + e.HorizontalChange));
+        Canvas.SetTop(window, Math.Max(0, Canvas.GetTop(window) + e.VerticalChange));
+    }
 
-    /// <summary>Switch to Fixes (used by the protocol handler to open a specific game's fixes).</summary>
-    public void NavigateToFixes() => RootNavigation.Navigate(typeof(FixesView));
+    private void Window_ResizeDelta(object sender, DragDeltaEventArgs e)
+    {
+        if (sender is not Thumb { Tag: string name }) return;
+        var window = GetWindow(name);
+        window.Width = Math.Max(window.MinWidth, window.ActualWidth + e.HorizontalChange);
+        window.Height = Math.Max(window.MinHeight, window.ActualHeight + e.VerticalChange);
+        FocusWindow(window);
+    }
 
-    /// <summary>Switch to Plugin (used by Home's "Plugin Status" tile).</summary>
-    public void NavigateToPlugin() => RootNavigation.Navigate(typeof(PluginView));
+    private void Window_Minimize_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string name }) GetWindow(name).Visibility = Visibility.Collapsed;
+    }
 
-    /// <summary>Switch to Mode (used by Home's mode status row).</summary>
-    public void NavigateToMode() => RootNavigation.Navigate(typeof(ModeView));
+    private void Window_Close_Click(object sender, RoutedEventArgs e) => Window_Minimize_Click(sender, e);
 
-    // Desktop shortcut handlers
+    private void Window_Maximize_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: string name }) return;
+        var window = GetWindow(name);
+        if (!_restoreBounds.ContainsKey(name))
+        {
+            _restoreBounds[name] = new Rect(Canvas.GetLeft(window), Canvas.GetTop(window), window.Width, window.Height);
+            Canvas.SetLeft(window, 8);
+            Canvas.SetTop(window, 8);
+            window.Width = Math.Max(500, DesktopCanvas.ActualWidth - 16);
+            window.Height = Math.Max(350, DesktopCanvas.ActualHeight - 16);
+        }
+        else
+        {
+            var rect = _restoreBounds[name];
+            Canvas.SetLeft(window, rect.X);
+            Canvas.SetTop(window, rect.Y);
+            window.Width = rect.Width;
+            window.Height = rect.Height;
+            _restoreBounds.Remove(name);
+        }
+        FocusWindow(window);
+    }
+
     private void DesktopHome_Click(object sender, RoutedEventArgs e)
-        => RootNavigation.Navigate(typeof(HomeView));
+    {
+        StoreWindow.Visibility = Visibility.Visible;
+        LibraryWindow.Visibility = Visibility.Visible;
+        FocusWindow(LibraryWindow);
+    }
+
+    private void DesktopStore_Click(object sender, RoutedEventArgs e)
+    {
+        StoreHost.Content = _services.GetRequiredService<DownloadView>();
+        StoreWindow.Visibility = Visibility.Visible;
+        FocusWindow(StoreWindow);
+    }
 
     private void DesktopLibrary_Click(object sender, RoutedEventArgs e)
-        => RootNavigation.Navigate(typeof(ManageView));
+    {
+        LibraryHost.Content = _services.GetRequiredService<ManageView>();
+        LibraryWindow.Visibility = Visibility.Visible;
+        FocusWindow(LibraryWindow);
+    }
 
-    private void DesktopSettings_Click(object sender, RoutedEventArgs e)
-        => RootNavigation.Navigate(typeof(SettingsView));
-
-
-    private void DesktopStore_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(DownloadView));
-    private void DesktopSetup_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(BuildsView));
-    private void DesktopDownloads_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(DownloadsView));
-    private void DesktopFixes_Click(object sender, RoutedEventArgs e) => RootNavigation.Navigate(typeof(FixesView));
+    private void DesktopSettings_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(SettingsView));
+    private void DesktopSetup_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(BuildsView));
+    private void DesktopDownloads_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(DownloadsView));
+    private void DesktopFixes_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(FixesView));
 
     // "Restart Steam" is an action, not a page: run the command, don't leave it selected.
     private void RestartSteam_Click(object sender, RoutedEventArgs e)
