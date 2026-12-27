@@ -41,6 +41,23 @@
                 FontWeight="Bold"
                 Text="{x:Static res:Strings.Settings_Title}" />
 
+            <!-- Desktop appearance -->
+            <TextBlock Style="{StaticResource SectionHeader}" Text="DESKTOP APPEARANCE" />
+            <Border Style="{StaticResource SettingsCard}">
+                <StackPanel Margin="14,12">
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="Color theme" />
+                    <TextBlock Margin="0,4,0,10" FontSize="12" Foreground="#6b7280"
+                               Text="Changes the desktop, taskbar, window frames and supported page surfaces. Your choice is saved." />
+                    <ComboBox x:Name="ThemePicker" SelectedIndex="0" SelectionChanged="ThemePicker_SelectionChanged"
+                              Padding="8" MinWidth="220" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="LuaPixel Lavender" Tag="Lavender" />
+                        <ComboBoxItem Content="Black / Charcoal" Tag="Charcoal" />
+                        <ComboBoxItem Content="Midnight Blue" Tag="Midnight" />
+                        <ComboBoxItem Content="Mint" Tag="Mint" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
             <!-- Account -->
             <TextBlock
                 Margin="0,20,0,8"
