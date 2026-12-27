@@ -72,10 +72,10 @@
             Grid.Row="2"
             Margin="0,10,0,0"
             Padding="14"
-            Background="#171E29"
-            BorderBrush="#303B4B"
+            Background="#151D2A"
+            BorderBrush="#33445B"
             BorderThickness="1"
-            CornerRadius="8"
+            CornerRadius="3"
             Visibility="{Binding IsFilterPanelOpen, Converter={StaticResource BoolToVis}}">
             <StackPanel>
                 <!-- Dropdown row (left) + Clear button (right) -->
@@ -171,11 +171,11 @@
                         Width="248"
                         Height="208"
                         Margin="0,0,12,12"
-                        Background="#171E29"
-                        BorderBrush="#2B3544"
+                        Background="#151D2A"
+                        BorderBrush="#29394E"
                         BorderThickness="1"
                         Cursor="Hand"
-                        CornerRadius="10"
+                        CornerRadius="3"
                         DataContextChanged="Tile_DataContextChanged"
                         Loaded="Tile_Loaded"
                         MouseLeftButtonUp="Tile_Click">
@@ -529,7 +529,7 @@
             <Border
                 Width="380"
                 HorizontalAlignment="Right"
-                Background="#1c1c22"
+                Background="#151D2A"
                 BorderBrush="#22FFFFFF"
                 BorderThickness="1,0,0,0">
                 <Grid Margin="20" DataContext="{Binding SelectedTile}">
@@ -554,7 +554,7 @@
                             Height="170"
                             Background="#11FFFFFF"
                             ClipToBounds="True"
-                            CornerRadius="10">
+                            CornerRadius="3">
                             <Image Source="{Binding Cover}" Stretch="UniformToFill" />
                         </Border>
                         <TextBlock
@@ -685,8 +685,8 @@
                                         <Border
                                             Margin="0,0,6,6"
                                             Padding="7,2"
-                                            Background="#273548"
-                                            CornerRadius="4">
+                                            Background="#26364A"
+                                            CornerRadius="2">
                                             <TextBlock
                                                 FontSize="10.5"
                                                 FontWeight="SemiBold"
