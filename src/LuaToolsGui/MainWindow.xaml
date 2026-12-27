@@ -23,7 +23,7 @@
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
-    <Grid Background="#10141D">
+    <Grid Background="{StaticResource PixelBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -35,7 +35,7 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <Grid Grid.Row="1" Background="#10141D">
+        <Grid Grid.Row="1" Background="{StaticResource PixelBackgroundBrush}">
             <!-- App content (nav rail + toasts). Blurred while the first-run welcome overlay is open. -->
             <Grid x:Name="AppContent">
                 <Grid.Style>
@@ -58,9 +58,9 @@
                 IsPaneToggleVisible="False"
                 OpenPaneLength="190"
                 PaneDisplayMode="Left"
-                Background="#151C27"
+                Background="#111925"
                 Foreground="#D7DEE8"
-                BorderBrush="#303B4B">
+                BorderBrush="#26364A">
                 <ui:NavigationView.MenuItems>
                     <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}">
                         <ui:NavigationViewItem.Icon>
