@@ -18,7 +18,7 @@
     ExtendsContentIntoTitleBar="True"
     WindowBackdropType="None"
     WindowCornerPreference="DoNotRound"
-    Background="#10141D"
+    Background="#220F22"
     TextElement.FontFamily="Segoe UI"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
@@ -29,7 +29,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="LuaTools" Background="#10141D" Foreground="#D7DEE8">
+        <ui:TitleBar Grid.Row="0" Title="LuaTools" Background="#32162C" Foreground="#F7DFE9">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/icon.ico" />
             </ui:TitleBar.Icon>
@@ -58,9 +58,9 @@
                 IsPaneToggleVisible="False"
                 OpenPaneLength="190"
                 PaneDisplayMode="Left"
-                Background="Transparent"
-                Foreground="#D7DEE8"
-                BorderBrush="#26364A">
+                Background="#1C0C1E"
+                Foreground="#F7DFE9"
+                BorderBrush="#E5A0B8">
                 <ui:NavigationView.MenuItems>
                     <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}">
                         <ui:NavigationViewItem.Icon>
