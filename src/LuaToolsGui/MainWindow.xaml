@@ -28,7 +28,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="LuaTools">
+        <ui:TitleBar Grid.Row="0" Title="LuaTools" Background="#10141D" Foreground="#D7DEE8">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Source="pack://application:,,,/icon.ico" />
             </ui:TitleBar.Icon>
@@ -57,7 +57,9 @@
                 IsPaneToggleVisible="False"
                 OpenPaneLength="190"
                 PaneDisplayMode="Left"
-                Background="#141A24">
+                Background="#151C27"
+                Foreground="#D7DEE8"
+                BorderBrush="#303B4B">
                 <ui:NavigationView.MenuItems>
                     <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}">
                         <ui:NavigationViewItem.Icon>
