@@ -139,6 +139,16 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     /// <summary>Switch to Mode (used by Home's mode status row).</summary>
     public void NavigateToMode() => RootNavigation.Navigate(typeof(ModeView));
 
+    // Desktop shortcut handlers
+    private void DesktopHome_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        => RootNavigation.Navigate(typeof(HomeView));
+
+    private void DesktopLibrary_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        => RootNavigation.Navigate(typeof(ManageView));
+
+    private void DesktopSettings_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        => RootNavigation.Navigate(typeof(SettingsView));
+
     // "Restart Steam" is an action, not a page: run the command, don't leave it selected.
     private void RestartSteam_Click(object sender, RoutedEventArgs e)
     {
