@@ -54,13 +54,13 @@
                                     Margin="8,1,0,0"
                                     Padding="5,1"
                                     VerticalAlignment="Top"
-                                    Background="#2a2440"
+                                    Background="#273548"
                                     CornerRadius="4"
                                     Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
                                         FontSize="9.5"
                                         FontWeight="SemiBold"
-                                        Foreground="#c4b5fd"
+                                        Foreground="#AFC0D5"
                                         Text="DLC" />
                                 </Border>
                                 <Border
@@ -81,7 +81,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF" />
+                                <Setter TargetName="Bd" Property="Background" Value="#2B3544" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -106,8 +106,8 @@
                     <ControlTemplate TargetType="Button">
                         <Border
                             x:Name="Bd"
-                            Background="#0DFFFFFF"
-                            BorderBrush="#14FFFFFF"
+                            Background="#171E29"
+                            BorderBrush="#2B3544"
                             BorderThickness="1"
                             CornerRadius="8">
                             <StackPanel>
@@ -163,7 +163,7 @@
             <Border
                 Margin="0,6,0,0"
                 Background="#14141c"
-                BorderBrush="#14FFFFFF"
+                BorderBrush="#2B3544"
                 BorderThickness="1"
                 CornerRadius="10"
                 Visibility="{Binding IsResultsOpen, Converter={StaticResource BoolToVis}}">
@@ -274,7 +274,7 @@
             <!-- Game info card -->
             <Border
                 Margin="0,14,0,0"
-                Background="#0DFFFFFF"
+                Background="#171E29"
                 BorderBrush="#12FFFFFF"
                 BorderThickness="1"
                 CornerRadius="8"
@@ -303,7 +303,7 @@
                                 <TextBlock
                                     FontSize="10.5"
                                     FontWeight="SemiBold"
-                                    Foreground="#a78bfa"
+                                    Foreground="#91A9C7"
                                     Text="DLC" />
                             </Border>
                         </StackPanel>
@@ -550,7 +550,7 @@
                                         Grid.Column="4"
                                         VerticalAlignment="Center"
                                         FontSize="11.5"
-                                        Foreground="#a78bfa"
+                                        Foreground="#91A9C7"
                                         Text="{x:Static res:Strings.Add_NeedsHubcapKey}"
                                         ToolTip="{x:Static res:Strings.Add_NeedsHubcapKey_Tip}"
                                         Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}" />
@@ -613,7 +613,7 @@
                                 HorizontalAlignment="Center"
                                 FontSize="20"
                                 FontWeight="Bold"
-                                Foreground="#a78bfa"
+                                Foreground="#91A9C7"
                                 Text="{Binding DlcInfo.DepotCount}" />
                             <TextBlock
                                 FontSize="11"
@@ -771,7 +771,7 @@
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             Background="#1c1c22"
-            BorderBrush="#33FFFFFF"
+            BorderBrush="#46566B"
             BorderThickness="1"
             CornerRadius="12">
             <Grid Margin="20">
