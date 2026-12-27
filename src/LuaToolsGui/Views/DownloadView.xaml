@@ -40,13 +40,13 @@
                                 <StackPanel>
                                     <TextBlock
                                         FontSize="12.5"
-                                        Foreground="#30243F"
+                                        Foreground="{DynamicResource PixelTextBrush}"
                                         Text="{Binding Title}"
                                         TextTrimming="CharacterEllipsis" />
                                     <TextBlock
                                         Margin="0,1,0,0"
                                         FontSize="10.5"
-                                        Foreground="#756985"
+                                        Foreground="{DynamicResource PixelMutedTextBrush}"
                                         Text="{Binding Meta}" />
                                 </StackPanel>
                                 <Border
@@ -54,7 +54,7 @@
                                     Margin="8,1,0,0"
                                     Padding="5,1"
                                     VerticalAlignment="Top"
-                                    Background="#B8A8CA"
+                                    Background="{DynamicResource PixelBorderBrush}"
                                     CornerRadius="2"
                                     Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
@@ -81,7 +81,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#C7B7D9" />
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PixelSurfaceHoverBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -106,8 +106,8 @@
                     <ControlTemplate TargetType="Button">
                         <Border
                             x:Name="Bd"
-                            Background="#F0E9F8"
-                            BorderBrush="#C7B7D9"
+                            Background="{DynamicResource PixelSurfaceBrush}"
+                            BorderBrush="{DynamicResource PixelSurfaceHoverBrush}"
                             BorderThickness="1"
                             CornerRadius="3">
                             <StackPanel>
@@ -121,7 +121,7 @@
                                     Height="34"
                                     Margin="8,6,8,8"
                                     FontSize="12"
-                                    Foreground="#30243F"
+                                    Foreground="{DynamicResource PixelTextBrush}"
                                     Text="{Binding Name}"
                                     TextTrimming="CharacterEllipsis"
                                     TextWrapping="Wrap" />
@@ -150,7 +150,7 @@
             <TextBlock
                 Margin="0,4,0,16"
                 FontSize="13"
-                Foreground="#756985"
+                Foreground="{DynamicResource PixelMutedTextBrush}"
                 Text="{x:Static res:Strings.Add_Subtitle}" />
 
             <!-- Search -->
@@ -162,8 +162,8 @@
             <!-- Autocomplete results -->
             <Border
                 Margin="0,6,0,0"
-                Background="#F7F2FC"
-                BorderBrush="#C7B7D9"
+                Background="{DynamicResource PixelInputBrush}"
+                BorderBrush="{DynamicResource PixelSurfaceHoverBrush}"
                 BorderThickness="1"
                 CornerRadius="3"
                 Visibility="{Binding IsResultsOpen, Converter={StaticResource BoolToVis}}">
@@ -203,7 +203,7 @@
                                         Grid.Column="2"
                                         VerticalAlignment="Center"
                                         FontSize="11.5"
-                                        Foreground="#756985"
+                                        Foreground="{DynamicResource PixelMutedTextBrush}"
                                         Text="{Binding AppId}" />
                                 </Grid>
                             </Button>
@@ -223,7 +223,7 @@
                     <TextBlock
                         FontSize="13"
                         FontWeight="SemiBold"
-                        Foreground="#30243F"
+                        Foreground="{DynamicResource PixelTextBrush}"
                         Text="{x:Static res:Strings.Add_Featured_TopSellers}" />
                     <ScrollViewer
                         Margin="0,8,0,0"
@@ -249,7 +249,7 @@
                     <TextBlock
                         FontSize="13"
                         FontWeight="SemiBold"
-                        Foreground="#30243F"
+                        Foreground="{DynamicResource PixelTextBrush}"
                         Text="{x:Static res:Strings.Add_Featured_NewReleases}" />
                     <ScrollViewer
                         Margin="0,8,0,0"
@@ -274,7 +274,7 @@
             <!-- Game info card -->
             <Border
                 Margin="0,14,0,0"
-                Background="#F0E9F8"
+                Background="{DynamicResource PixelSurfaceBrush}"
                 BorderBrush="#806B8C"
                 BorderThickness="1"
                 CornerRadius="3"
@@ -310,7 +310,7 @@
                         <TextBlock
                             Margin="0,3,0,0"
                             FontSize="11.5"
-                            Foreground="#756985">
+                            Foreground="{DynamicResource PixelMutedTextBrush}">
                             <Run Text="{Binding Details.AppId, Mode=OneWay}" />
                             <Run Text=" · " />
                             <Run Text="{Binding GenresText, Mode=OneWay}" />
@@ -339,7 +339,7 @@
                         Text="{x:Static res:Strings.Add_FastFetch}" />
                     <TextBlock
                         FontSize="11"
-                        Foreground="#756985"
+                        Foreground="{DynamicResource PixelMutedTextBrush}"
                         Text="{x:Static res:Strings.Add_FastFetch_Hint}" />
                 </StackPanel>
                 <ui:ToggleSwitch
@@ -617,7 +617,7 @@
                                 Text="{Binding DlcInfo.DepotCount}" />
                             <TextBlock
                                 FontSize="11"
-                                Foreground="#756985"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Add_Depots}" />
                         </StackPanel>
                     </Border>
@@ -637,7 +637,7 @@
                                 Text="{Binding DlcInfo.HaveCount}" />
                             <TextBlock
                                 FontSize="11"
-                                Foreground="#756985"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Add_Available}" />
                         </StackPanel>
                     </Border>
@@ -657,7 +657,7 @@
                                 Text="{Binding DlcInfo.MissingCount}" />
                             <TextBlock
                                 FontSize="11"
-                                Foreground="#756985"
+                                Foreground="{DynamicResource PixelMutedTextBrush}"
                                 Text="{x:Static res:Strings.Add_Missing}" />
                         </StackPanel>
                     </Border>
@@ -709,7 +709,7 @@
                                         Grid.Column="1"
                                         Margin="0,0,10,0"
                                         FontSize="11"
-                                        Foreground="#756985"
+                                        Foreground="{DynamicResource PixelMutedTextBrush}"
                                         Text="{Binding Meta}" />
                                     <TextBlock
                                         Grid.Column="2"
@@ -743,7 +743,7 @@
                     Margin="0,8,0,0"
                     HorizontalAlignment="Center"
                     FontSize="11.5"
-                    Foreground="#756985"
+                    Foreground="{DynamicResource PixelMutedTextBrush}"
                     Text="{x:Static res:Strings.Add_DlcHint}"
                     TextAlignment="Center"
                     TextWrapping="Wrap" />
@@ -754,7 +754,7 @@
                 Margin="0,24,0,0"
                 FontSize="13"
                 FontWeight="SemiBold"
-                Foreground="#30243F"
+                Foreground="{DynamicResource PixelTextBrush}"
                 Text="{x:Static res:Strings.Add_AlreadyHaveFiles}" />
             <views:DropZone Margin="0,8,0,0" DataContext="{Binding Drop}" />
         </StackPanel>
@@ -770,8 +770,8 @@
             Margin="24"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#F0E9F8"
-            BorderBrush="#B8A8CA"
+            Background="{DynamicResource PixelSurfaceBrush}"
+            BorderBrush="{DynamicResource PixelBorderBrush}"
             BorderThickness="1"
             CornerRadius="12">
             <Grid Margin="20">
@@ -791,7 +791,7 @@
                     Grid.Row="1"
                     Margin="0,4,0,0"
                     FontSize="12"
-                    Foreground="#756985"
+                    Foreground="{DynamicResource PixelMutedTextBrush}"
                     Text="{x:Static res:Strings.Confirm_ReviewChanges}" />
 
                 <ScrollViewer
@@ -803,7 +803,7 @@
                         <!-- No changes note -->
                         <TextBlock
                             FontSize="12.5"
-                            Foreground="#756985"
+                            Foreground="{DynamicResource PixelMutedTextBrush}"
                             Text="{Binding ConfirmNoChanges}"
                             TextWrapping="Wrap"
                             Visibility="{Binding ConfirmNoChanges, Converter={StaticResource NullToCollapsed}}" />
