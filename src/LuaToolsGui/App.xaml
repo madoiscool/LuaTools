@@ -20,7 +20,7 @@
                                 <RectangleGeometry Rect="0,0,12,12" />
                             </GeometryDrawing.Geometry>
                         </GeometryDrawing>
-                        <GeometryDrawing Brush="#E5A0B8">
+                        <GeometryDrawing Brush="#32162C">
                             <GeometryDrawing.Geometry>
                                 <EllipseGeometry Center="2,2" RadiusX="0.65" RadiusY="0.65" />
                             </GeometryDrawing.Geometry>
@@ -54,7 +54,7 @@
                 <Setter Property="BorderThickness" Value="2" />
                 <Setter Property="Padding" Value="10" />
             </Style>
-            <Style TargetType="{x:Type local:InverseBoolToVisibilityConverter}" x:Key="InverseBoolToVis" />
+            <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
             <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
             <local:StatusToBrushConverter x:Key="StatusToBrush" />
             <local:ImagePathToSourceConverter x:Key="ImagePathToSource" />
