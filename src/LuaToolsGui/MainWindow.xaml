@@ -45,7 +45,9 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="●  ONLINE" Foreground="#79B89A" FontSize="10" Margin="0,0,18,0" />
-                    <TextBlock Text="LuaPixel environment" Foreground="#AEB6BF" FontSize="10" />
+                    <Border Background="#292D32" BorderBrush="#737D87" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,2,0">
+                        <TextBlock Text="PIXEL THEME  •  TEST 01" Foreground="#ECEFF1" FontSize="9" FontWeight="Bold" />
+                    </Border>
                 </StackPanel>
             </Grid>
         </Border>
