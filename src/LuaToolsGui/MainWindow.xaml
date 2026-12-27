@@ -17,7 +17,7 @@
     d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
     ExtendsContentIntoTitleBar="True"
     WindowBackdropType="None"
-    WindowCornerPreference="Square"
+    WindowCornerPreference="DoNotRound"
     Background="#10141D"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
