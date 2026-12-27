@@ -94,7 +94,7 @@
                         Background="#1Aeab308"
                         BorderBrush="#33eab308"
                         BorderThickness="1"
-                        CornerRadius="8"
+                        CornerRadius="3"
                         Visibility="{Binding ShowBotLinkBanner, Converter={StaticResource BoolToVis}}">
                         <StackPanel>
                             <Grid>
@@ -157,7 +157,7 @@
                             Background="#1A3b82f6"
                             BorderBrush="#333b82f6"
                             BorderThickness="1"
-                            CornerRadius="8"
+                            CornerRadius="3"
                             Visibility="{Binding LoginRequiredMessage, Converter={StaticResource NullToCollapsed}}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -265,7 +265,7 @@
                                 Icon="{ui:SymbolIcon Dismiss24}" />
                         </Grid>
                         <!-- Usage progress card -->
-                        <Border Margin="0,0,0,10" Padding="12" Background="#08FFFFFF" BorderBrush="#12FFFFFF" BorderThickness="1" CornerRadius="6"
+                        <Border Margin="0,0,0,10" Padding="12" Background="#08FFFFFF" BorderBrush="#12FFFFFF" BorderThickness="1" CornerRadius="2"
                                 Visibility="{Binding ShowHubcapStats, Converter={StaticResource BoolToVis}}">
                             <StackPanel>
                                 <!-- Real ProgressBar (Fluent-styled, same as PluginView/ModeView/FixesView).
