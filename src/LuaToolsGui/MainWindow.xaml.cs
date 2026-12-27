@@ -20,6 +20,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     {
         _settings = settings;
         _services = services;
+        SettingsView.ApplySavedTheme();
         InitializeComponent();
         DataContext = viewModel;
 
