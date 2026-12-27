@@ -64,7 +64,7 @@
             <ToggleButton
                 Margin="0,0,8,6"
                 Cursor="Hand"
-                Foreground="#C49AAD"
+                Foreground="#AEB6BF"
                 IsChecked="{Binding MyGamesOnly}"
                 ToolTip="{Binding MyGamesHint}">
                 <ToggleButton.Template>
@@ -80,14 +80,14 @@
                                 x:Name="PillText"
                                 FontSize="11.5"
                                 FontWeight="SemiBold"
-                                Foreground="#C49AAD"
+                                Foreground="#AEB6BF"
                                 Text="{x:Static res:Strings.Fixes_MyGames}" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <!-- Active: filled accent, exactly like a selected tag pill. -->
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Pill" Property="Background" Value="#C49AAD" />
-                                <Setter TargetName="Pill" Property="BorderBrush" Value="#C49AAD" />
+                                <Setter TargetName="Pill" Property="Background" Value="#AEB6BF" />
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="#AEB6BF" />
                                 <Setter TargetName="PillText" Property="Foreground" Value="#ffffff" />
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -123,14 +123,14 @@
                                             x:Name="PillText"
                                             FontSize="11.5"
                                             FontWeight="SemiBold"
-                                            Foreground="#C49AAD"
+                                            Foreground="#AEB6BF"
                                             Text="{Binding Name}" />
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <!-- Active: filled accent. -->
                                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                            <Setter TargetName="Pill" Property="Background" Value="#C49AAD" />
-                                            <Setter TargetName="Pill" Property="BorderBrush" Value="#C49AAD" />
+                                            <Setter TargetName="Pill" Property="Background" Value="#AEB6BF" />
+                                            <Setter TargetName="Pill" Property="BorderBrush" Value="#AEB6BF" />
                                             <Setter TargetName="PillText" Property="Foreground" Value="#ffffff" />
                                         </DataTrigger>
                                         <Trigger Property="IsMouseOver" Value="True">
@@ -193,8 +193,8 @@
                         Padding="0"
                         HorizontalContentAlignment="Stretch"
                         VerticalContentAlignment="Stretch"
-                        Background="#32162C"
-                        BorderBrush="#452041"
+                        Background="#292D32"
+                        BorderBrush="#3B4148"
                         BorderThickness="1"
                         Command="{Binding DataContext.OpenGameCommand, ElementName=Root}"
                         CommandParameter="{Binding}"
@@ -224,7 +224,7 @@
                                     BorderThickness="{TemplateBinding BorderThickness}"
                                     CornerRadius="3">
                                     <StackPanel>
-                                        <Border Height="116" Background="#301A33" ClipToBounds="True" CornerRadius="10,10,0,0">
+                                        <Border Height="116" Background="#292D32" ClipToBounds="True" CornerRadius="10,10,0,0">
                                             <Image Source="{Binding Cover, Converter={StaticResource ImagePathToSource}}" Stretch="UniformToFill" />
                                         </Border>
                                         <StackPanel Margin="12,8,12,10">
@@ -368,7 +368,7 @@
             <Border
                 Width="420"
                 HorizontalAlignment="Right"
-                Background="#32162C"
+                Background="#292D32"
                 BorderBrush="#22FFFFFF"
                 BorderThickness="1,0,0,0">
                 <Grid>
@@ -388,7 +388,7 @@
 
                     <!-- Game header -->
                     <StackPanel Grid.Row="1" Margin="0,4,0,0">
-                        <Border Height="150" Background="#301A33" ClipToBounds="True" CornerRadius="3">
+                        <Border Height="150" Background="#292D32" ClipToBounds="True" CornerRadius="3">
                             <Image Source="{Binding Cover, Converter={StaticResource ImagePathToSource}}" Stretch="UniformToFill" />
                         </Border>
                         <TextBlock Margin="0,10,0,0" FontSize="16" FontWeight="Bold" Text="{Binding Name}" TextWrapping="Wrap" />
@@ -434,12 +434,12 @@
                                                         BorderBrush="#40a78bfa"
                                                         BorderThickness="1"
                                                         CornerRadius="2">
-                                                        <TextBlock x:Name="PillText" FontSize="11" FontWeight="SemiBold" Foreground="#C49AAD" Text="{Binding Name}" />
+                                                        <TextBlock x:Name="PillText" FontSize="11" FontWeight="SemiBold" Foreground="#AEB6BF" Text="{Binding Name}" />
                                                     </Border>
                                                     <ControlTemplate.Triggers>
                                                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                            <Setter TargetName="Pill" Property="Background" Value="#C49AAD" />
-                                                            <Setter TargetName="Pill" Property="BorderBrush" Value="#C49AAD" />
+                                                            <Setter TargetName="Pill" Property="Background" Value="#AEB6BF" />
+                                                            <Setter TargetName="Pill" Property="BorderBrush" Value="#AEB6BF" />
                                                             <Setter TargetName="PillText" Property="Foreground" Value="#ffffff" />
                                                         </DataTrigger>
                                                         <Trigger Property="IsMouseOver" Value="True">
@@ -459,8 +459,8 @@
                                         <Border
                                             Margin="0,0,0,10"
                                             Padding="14,12"
-                                            Background="#32162C"
-                                            BorderBrush="#452041"
+                                            Background="#292D32"
+                                            BorderBrush="#3B4148"
                                             BorderThickness="1"
                                             CornerRadius="3">
                                             <StackPanel>
@@ -475,8 +475,8 @@
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Border Margin="0,0,5,5" Padding="6,1" Background="#E5A0B8" CornerRadius="2">
-                                                                <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="#C49AAD" Text="{Binding Name}" />
+                                                            <Border Margin="0,0,5,5" Padding="6,1" Background="#737D87" CornerRadius="2">
+                                                                <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="#AEB6BF" Text="{Binding Name}" />
                                                             </Border>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
@@ -519,12 +519,12 @@
                                                             <Setter Property="Margin" Value="0,6,0,2" />
                                                         </Style>
                                                         <Style x:Key="{x:Static markdig:Styles.HyperlinkStyleKey}" TargetType="{x:Type Hyperlink}">
-                                                            <Setter Property="Foreground" Value="#C49AAD" />
+                                                            <Setter Property="Foreground" Value="#AEB6BF" />
                                                             <Setter Property="TextDecorations" Value="{x:Null}" />
                                                         </Style>
                                                         <Style x:Key="{x:Static markdig:Styles.CodeStyleKey}" TargetType="{x:Type Run}">
                                                             <Setter Property="FontFamily" Value="Consolas" />
-                                                            <Setter Property="Foreground" Value="#C49AAD" />
+                                                            <Setter Property="Foreground" Value="#AEB6BF" />
                                                         </Style>
                                                     </markdig:MarkdownViewer.Resources>
                                                 </markdig:MarkdownViewer>
@@ -596,8 +596,8 @@
                             Padding="20"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            Background="#32162C"
-                            BorderBrush="#E5A0B8"
+                            Background="#292D32"
+                            BorderBrush="#737D87"
                             BorderThickness="1"
                             CornerRadius="12">
                             <StackPanel>
