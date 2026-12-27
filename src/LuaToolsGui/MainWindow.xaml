@@ -41,6 +41,7 @@
    </Canvas>
    <views:OnboardingView DataContext="{Binding Onboarding}" Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}"/>
   </Grid>
+  <ui:SnackbarPresenter x:Name="RootSnackbar" Grid.Column="1" Margin="0,0,20,54" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
   <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#C7B2E5" BorderBrush="#78678F" BorderThickness="0,1,0,0"><Grid Margin="7,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button Content="START" Click="DesktopHome_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="#E9E0F5" Foreground="#30243F" BorderBrush="#78678F" FontSize="10"/><Button Grid.Column="1" Content="STORE" Click="DesktopStore_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="#E9E0F5" Foreground="#30243F" BorderBrush="#78678F" FontSize="10"/><Button Grid.Column="2" Content="LIBRARY" Click="DesktopLibrary_Click" Padding="12,3" VerticalAlignment="Center" Background="#E9E0F5" Foreground="#30243F" BorderBrush="#78678F" FontSize="10"/><TextBlock Grid.Column="4" Text="LUA DESKTOP  •  DAY 01" Foreground="#30243F" FontSize="9" VerticalAlignment="Center" Margin="0,0,8,0"/></Grid></Border>
  </Grid>
 </ui:FluentWindow>
