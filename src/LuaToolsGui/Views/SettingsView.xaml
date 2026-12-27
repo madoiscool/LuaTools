@@ -48,7 +48,7 @@
                     <TextBlock FontSize="13" FontWeight="SemiBold" Text="Color theme" />
                     <TextBlock Margin="0,4,0,10" FontSize="12" Foreground="{DynamicResource PixelMutedTextBrush}"
                                Text="Changes the desktop, taskbar, window frames and supported page surfaces. Your choice is saved." />
-                    <ComboBox x:Name="ThemePicker" SelectedIndex="0" SelectionChanged="ThemePicker_SelectionChanged"
+                    <ComboBox x:Name="ThemePicker" SelectionChanged="ThemePicker_SelectionChanged"
                               Padding="8" MinWidth="220" HorizontalAlignment="Left">
                         <ComboBoxItem Content="LuaPixel Lavender" Tag="Lavender" />
                         <ComboBoxItem Content="Black / Charcoal" Tag="Charcoal" />
