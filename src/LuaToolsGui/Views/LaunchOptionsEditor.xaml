@@ -85,10 +85,10 @@
             <!-- Entry list + list actions -->
             <Border
                 Padding="8"
-                Background="#0DFFFFFF"
-                BorderBrush="#1FFFFFFF"
+                Background="#171E29"
+                BorderBrush="#303B4B"
                 BorderThickness="1"
-                CornerRadius="8">
+                CornerRadius="3">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
