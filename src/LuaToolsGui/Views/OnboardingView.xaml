@@ -29,8 +29,8 @@
             Padding="30,32"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#32162C"
-            BorderBrush="#E5A0B8"
+            Background="#292D32"
+            BorderBrush="#737D87"
             BorderThickness="1"
             CornerRadius="14">
             <StackPanel>
@@ -88,7 +88,7 @@
                     Text="{x:Static res:Strings.Onboarding_SignedIn}"
                     Visibility="{Binding IsSignedIn, Converter={StaticResource BoolToVis}}" />
 
-                <Border Height="1" Margin="0,24,0,0" Background="#452041" />
+                <Border Height="1" Margin="0,24,0,0" Background="#3B4148" />
 
                 <!-- Apply recommended settings -->
                 <Grid Margin="0,24,0,0">
@@ -98,7 +98,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,28,0" VerticalAlignment="Center">
                         <TextBlock FontSize="14" FontWeight="SemiBold" Text="{x:Static res:Strings.Onboarding_Recommended_Title}" />
-                        <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="#8A5A74" Text="{x:Static res:Strings.Onboarding_Recommended_Detail}" TextWrapping="Wrap" />
+                        <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="#8E979F" Text="{x:Static res:Strings.Onboarding_Recommended_Detail}" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal">
                         <ui:Button Command="{Binding SetApplyRecommendedCommand}" Content="{x:Static res:Strings.Onboarding_Yes}">
@@ -136,7 +136,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,28,0" VerticalAlignment="Center">
                         <TextBlock FontSize="14" FontWeight="SemiBold" Text="{x:Static res:Strings.Onboarding_Plugin_Title}" />
-                        <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="#8A5A74" Text="{x:Static res:Strings.Onboarding_Plugin_Detail}" TextWrapping="Wrap" />
+                        <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="#8E979F" Text="{x:Static res:Strings.Onboarding_Plugin_Detail}" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal">
                         <ui:Button Command="{Binding SetInstallPluginCommand}" Content="{x:Static res:Strings.Onboarding_Yes}">
