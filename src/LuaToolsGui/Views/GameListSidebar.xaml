@@ -47,8 +47,8 @@
 
     <Border
         Padding="10"
-        Background="#171E29"
-        BorderBrush="#303B4B"
+        Background="#151D2A"
+        BorderBrush="#33445B"
         BorderThickness="1"
         CornerRadius="3">
         <Grid>
