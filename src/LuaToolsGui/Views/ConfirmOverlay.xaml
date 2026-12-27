@@ -52,8 +52,8 @@
                                     Margin="8,1,0,0"
                                     Padding="5,1"
                                     VerticalAlignment="Top"
-                                    Background="#273548"
-                                    CornerRadius="4"
+                                    Background="#26364A"
+                                    CornerRadius="2"
                                     Visibility="{Binding IsDlc, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
                                         FontSize="9.5"
@@ -67,7 +67,7 @@
                                     Padding="5,1"
                                     VerticalAlignment="Top"
                                     Background="#3a3320"
-                                    CornerRadius="4"
+                                    CornerRadius="2"
                                     Visibility="{Binding IsShared, Converter={StaticResource BoolToVis}}">
                                     <TextBlock
                                         FontSize="9.5"
@@ -79,7 +79,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#2B3544" />
+                                <Setter TargetName="Bd" Property="Background" Value="#29394E" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -100,7 +100,7 @@
             Padding="18"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Background="#1c1c22"
+            Background="#151D2A"
             BorderBrush="#46566B"
             BorderThickness="1"
             CornerRadius="12">
