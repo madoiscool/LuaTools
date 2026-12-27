@@ -39,10 +39,10 @@
                         <Border
                             Margin="0,0,0,10"
                             Padding="12,10"
-                            Background="#0DFFFFFF"
-                            BorderBrush="#1FFFFFFF"
+                            Background="#171E29"
+                            BorderBrush="#303B4B"
                             BorderThickness="1"
-                            CornerRadius="8">
+                            CornerRadius="3">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
