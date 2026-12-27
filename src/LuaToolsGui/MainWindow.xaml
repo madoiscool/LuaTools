@@ -22,7 +22,7 @@
         <!-- Desktop launcher rail -->
         <Border Grid.Row="0" Background="#191A1D" BorderBrush="#45474B" BorderThickness="0,0,1,0">
             <StackPanel Margin="7,14,7,8">
-                <Button Click="DesktopStore_Click" ToolTip="Store" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" Margin="0,0,0,14" Padding="4">
+                <Button Click="DesktopStore_Click" ToolTip="Store" Margin="0,0,0,14" Padding="4">
                     <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="StoreMicrosoft24" FontSize="21"/><TextBlock Text="STORE" FontSize="9" Margin="0,4,0,0"/></StackPanel>
                 </Button>
                 <Button Click="DesktopLibrary_Click" ToolTip="Library" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
@@ -38,7 +38,7 @@
                     <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Cloud24" FontSize="21"/><TextBlock Text="CLOUD" FontSize="9" Margin="0,4,0,0"/></StackPanel>
                 </Button>
                 <Button Click="DesktopFixes_Click" ToolTip="Fixes" Margin="0,0,0,12" Padding="4" Background="Transparent" BorderThickness="0" Foreground="#E4E4E4">
-                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="WrenchScrewdriver24" FontSize="21"/><TextBlock Text="FIXES" FontSize="9" Margin="0,4,0,0"/></StackPanel>
+                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Wrench24" FontSize="21"/><TextBlock Text="FIXES" FontSize="9" Margin="0,4,0,0"/></StackPanel>
                 </Button>
             </StackPanel>
         </Border>
