@@ -24,7 +24,7 @@
                 <Border
                     Width="46"
                     Height="22"
-                    Background="#11FFFFFF"
+                    Background="#1B2431"
                     ClipToBounds="True"
                     CornerRadius="3">
                     <Image Source="{Binding Cover}" Stretch="UniformToFill" />
@@ -47,10 +47,10 @@
 
     <Border
         Padding="10"
-        Background="#0DFFFFFF"
-        BorderBrush="#1FFFFFFF"
+        Background="#171E29"
+        BorderBrush="#303B4B"
         BorderThickness="1"
-        CornerRadius="8">
+        CornerRadius="3">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
