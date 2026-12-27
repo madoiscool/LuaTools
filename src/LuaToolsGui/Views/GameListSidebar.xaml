@@ -24,7 +24,7 @@
                 <Border
                     Width="46"
                     Height="22"
-                    Background="#301A33"
+                    Background="#292D32"
                     ClipToBounds="True"
                     CornerRadius="3">
                     <Image Source="{Binding Cover}" Stretch="UniformToFill" />
@@ -36,7 +36,7 @@
                         TextTrimming="CharacterEllipsis" />
                     <TextBlock
                         FontSize="10"
-                        Foreground="#F38BA8"
+                        Foreground="#B8C0C8"
                         Text="{Binding VariantBadge}"
                         TextTrimming="CharacterEllipsis"
                         Visibility="{Binding VariantBadge, Converter={StaticResource NullToCollapsed}}" />
@@ -47,8 +47,8 @@
 
     <Border
         Padding="10"
-        Background="#32162C"
-        BorderBrush="#452041"
+        Background="#292D32"
+        BorderBrush="#3B4148"
         BorderThickness="1"
         CornerRadius="3">
         <Grid>
