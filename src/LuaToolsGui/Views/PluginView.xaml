@@ -31,8 +31,8 @@
                 <Border
                     Margin="0,18,0,0"
                     Padding="18"
-                    Background="#32162C"
-                    BorderBrush="#452041"
+                    Background="#292D32"
+                    BorderBrush="#3B4148"
                     BorderThickness="1"
                     CornerRadius="3">
                     <StackPanel>
@@ -40,7 +40,7 @@
                         <StackPanel Orientation="Horizontal">
                             <ui:SymbolIcon
                                 VerticalAlignment="Center"
-                                Foreground="#F38BA8"
+                                Foreground="#B8C0C8"
                                 Symbol="PuzzlePiece24" />
                             <TextBlock
                                 Margin="10,0,0,0"
@@ -52,13 +52,13 @@
                                 Margin="10,0,0,0"
                                 Padding="7,2"
                                 VerticalAlignment="Center"
-                                Background="#E5A0B8"
+                                Background="#737D87"
                                 CornerRadius="2"
                                 Visibility="{Binding IsInstalled, Converter={StaticResource BoolToVis}}">
                                 <TextBlock
                                     FontSize="10.5"
                                     FontWeight="SemiBold"
-                                    Foreground="#C49AAD"
+                                    Foreground="#AEB6BF"
                                     Text="{x:Static res:Strings.Plugin_Status_Installed}" />
                             </Border>
                             <Border
@@ -90,13 +90,13 @@
                             </Grid.RowDefinitions>
 
                             <!-- Version -->
-                            <ui:SymbolIcon Grid.Row="0" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" FontSize="16" Foreground="#8A5A74" Symbol="Tag24" />
-                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#8A5A74" Text="{x:Static res:Strings.Plugin_Row_InstalledVersion}" />
+                            <ui:SymbolIcon Grid.Row="0" Grid.Column="0" Margin="0,4" VerticalAlignment="Center" FontSize="16" Foreground="#8E979F" Symbol="Tag24" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#8E979F" Text="{x:Static res:Strings.Plugin_Row_InstalledVersion}" />
                             <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,4" VerticalAlignment="Center" Orientation="Horizontal">
                                 <TextBlock FontSize="12.5" FontWeight="SemiBold" Foreground="#e5e7eb" Text="{Binding InstalledVersion}" />
                                 <!-- Update available: arrow to the newer tag, amber. -->
                                 <StackPanel Orientation="Horizontal" Visibility="{Binding UpdateAvailable, Converter={StaticResource BoolToVis}}">
-                                    <TextBlock Margin="7,0,7,0" FontSize="12.5" Foreground="#8A5A74" Text="→" />
+                                    <TextBlock Margin="7,0,7,0" FontSize="12.5" Foreground="#8E979F" Text="→" />
                                     <TextBlock FontSize="12.5" FontWeight="SemiBold" Foreground="#fbbf24" Text="{Binding LatestVersion}" />
                                 </StackPanel>
                                 <!-- Up to date pill, green. -->
@@ -109,18 +109,18 @@
                             <!-- Frontend -->
                             <Grid Grid.Row="1" Grid.Column="0" Margin="0,4" VerticalAlignment="Center">
                                 <ui:SymbolIcon FontSize="16" Foreground="#4ade80" Symbol="CheckmarkCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource BoolToVis}}" />
-                                <ui:SymbolIcon FontSize="16" Foreground="#8A5A74" Symbol="DismissCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource InverseBoolToVis}}" />
+                                <ui:SymbolIcon FontSize="16" Foreground="#8E979F" Symbol="DismissCircle24" Visibility="{Binding FrontendInstalled, Converter={StaticResource InverseBoolToVis}}" />
                             </Grid>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#8A5A74" Text="{x:Static res:Strings.Plugin_Row_Frontend}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#8E979F" Text="{x:Static res:Strings.Plugin_Row_Frontend}" />
                             <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#e5e7eb" Text="{Binding FrontendStatus}" />
 
                             <!-- Loader (winmm.dll) -->
                             <Grid Grid.Row="2" Grid.Column="0" Margin="0,4" VerticalAlignment="Center">
                                 <ui:SymbolIcon FontSize="16" Foreground="#4ade80" Symbol="CheckmarkCircle24" Visibility="{Binding DllOk, Converter={StaticResource BoolToVis}}" />
                                 <ui:SymbolIcon FontSize="16" Foreground="#fbbf24" Symbol="Warning24" Visibility="{Binding DllOutOfDate, Converter={StaticResource BoolToVis}}" />
-                                <ui:SymbolIcon FontSize="16" Foreground="#8A5A74" Symbol="DismissCircle24" Visibility="{Binding DllNotInstalled, Converter={StaticResource BoolToVis}}" />
+                                <ui:SymbolIcon FontSize="16" Foreground="#8E979F" Symbol="DismissCircle24" Visibility="{Binding DllNotInstalled, Converter={StaticResource BoolToVis}}" />
                             </Grid>
-                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#8A5A74" Text="{x:Static res:Strings.Plugin_Row_Loader}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#8E979F" Text="{x:Static res:Strings.Plugin_Row_Loader}" />
                             <TextBlock Grid.Row="2" Grid.Column="2" Margin="0,4" VerticalAlignment="Center" FontSize="12.5" Foreground="#e5e7eb" Text="{Binding DllStatus}" />
                         </Grid>
 
@@ -209,8 +209,8 @@
                         <Style x:Key="FeatureRow" TargetType="Border">
                             <Setter Property="Margin" Value="0,0,0,8" />
                             <Setter Property="Padding" Value="14,12" />
-                            <Setter Property="Background" Value="#32162C" />
-                            <Setter Property="BorderBrush" Value="#452041" />
+                            <Setter Property="Background" Value="#292D32" />
+                            <Setter Property="BorderBrush" Value="#3B4148" />
                             <Setter Property="BorderThickness" Value="1" />
                             <Setter Property="CornerRadius" Value="10" />
                         </Style>
@@ -219,7 +219,7 @@
                     <Border Style="{StaticResource FeatureRow}">
                         <StackPanel Orientation="Horizontal">
                             <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="3">
-                                <ui:SymbolIcon FontSize="18" Foreground="#C49AAD" Symbol="AddCircle24" />
+                                <ui:SymbolIcon FontSize="18" Foreground="#AEB6BF" Symbol="AddCircle24" />
                             </Border>
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#c9ced6" Text="{x:Static res:Strings.Plugin_Feature_StoreButton}" TextWrapping="Wrap" />
                         </StackPanel>
@@ -228,7 +228,7 @@
                     <Border Style="{StaticResource FeatureRow}">
                         <StackPanel Orientation="Horizontal">
                             <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="3">
-                                <ui:SymbolIcon FontSize="18" Foreground="#C49AAD" Symbol="ArrowSync24" />
+                                <ui:SymbolIcon FontSize="18" Foreground="#AEB6BF" Symbol="ArrowSync24" />
                             </Border>
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#c9ced6" Text="{x:Static res:Strings.Plugin_Feature_AutoUpdate}" TextWrapping="Wrap" />
                         </StackPanel>
@@ -237,7 +237,7 @@
                     <Border Style="{StaticResource FeatureRow}">
                         <StackPanel Orientation="Horizontal">
                             <Border Width="34" Height="34" VerticalAlignment="Center" Background="#1aa78bfa" CornerRadius="3">
-                                <ui:SymbolIcon FontSize="18" Foreground="#C49AAD" Symbol="PuzzlePiece24" />
+                                <ui:SymbolIcon FontSize="18" Foreground="#AEB6BF" Symbol="PuzzlePiece24" />
                             </Border>
                             <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#c9ced6" Text="{x:Static res:Strings.Plugin_Feature_Millennium}" TextWrapping="Wrap" />
                         </StackPanel>
