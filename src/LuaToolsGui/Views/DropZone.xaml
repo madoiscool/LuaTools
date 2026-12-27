@@ -24,13 +24,13 @@
             SnapsToDevicePixels="True">
             <Border.Style>
                 <Style TargetType="Border">
-                    <Setter Property="Background" Value="#2A1228" />
-                    <Setter Property="BorderBrush" Value="#452041" />
+                    <Setter Property="Background" Value="#202328" />
+                    <Setter Property="BorderBrush" Value="#3B4148" />
                     <Setter Property="BorderThickness" Value="1.4" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsDragOver}" Value="True">
-                            <Setter Property="Background" Value="#E5A0B8" />
-                            <Setter Property="BorderBrush" Value="#C49AAD" />
+                            <Setter Property="Background" Value="#737D87" />
+                            <Setter Property="BorderBrush" Value="#AEB6BF" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -43,7 +43,7 @@
                 <ui:SymbolIcon
                     VerticalAlignment="Center"
                     FontSize="22"
-                    Foreground="#C49AAD"
+                    Foreground="#AEB6BF"
                     Symbol="ArrowDownload24" />
                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
                     <TextBlock
