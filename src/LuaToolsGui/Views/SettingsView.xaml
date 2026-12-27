@@ -45,16 +45,30 @@
             <TextBlock Style="{StaticResource SectionHeader}" Text="DESKTOP APPEARANCE" />
             <Border Style="{StaticResource SettingsCard}">
                 <StackPanel Margin="14,12">
-                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="Color theme" />
-                    <TextBlock Margin="0,4,0,10" FontSize="12" Foreground="{DynamicResource PixelMutedTextBrush}"
-                               Text="Changes the desktop, taskbar, window frames and supported page surfaces. Your choice is saved." />
-                    <ComboBox x:Name="ThemePicker" SelectionChanged="ThemePicker_SelectionChanged"
-                              Padding="8" MinWidth="220" HorizontalAlignment="Left">
-                        <ComboBoxItem Content="LuaPixel Lavender" Tag="Lavender" />
-                        <ComboBoxItem Content="Black / Charcoal" Tag="Charcoal" />
-                        <ComboBoxItem Content="Midnight Blue" Tag="Midnight" />
-                        <ComboBoxItem Content="Mint" Tag="Mint" />
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="Theme mode" />
+                    <ComboBox x:Name="ThemeModePicker" SelectionChanged="ThemePicker_SelectionChanged"
+                              Padding="8" MinWidth="180" HorizontalAlignment="Left" Margin="0,6,0,12">
+                        <ComboBoxItem Content="Dark" Tag="Dark" />
+                        <ComboBoxItem Content="Light" Tag="Light" />
                     </ComboBox>
+                    <TextBlock FontSize="13" FontWeight="SemiBold" Text="Color flavor" />
+                    <ComboBox x:Name="ThemeFlavorPicker" SelectionChanged="ThemePicker_SelectionChanged"
+                              Padding="8" MinWidth="180" HorizontalAlignment="Left" Margin="0,6,0,12">
+                        <ComboBoxItem Content="Pink" Tag="Pink" />
+                        <ComboBoxItem Content="Mauve / Lavender" Tag="Mauve" />
+                        <ComboBoxItem Content="Red" Tag="Red" />
+                        <ComboBoxItem Content="Peach" Tag="Peach" />
+                        <ComboBoxItem Content="Yellow" Tag="Yellow" />
+                        <ComboBoxItem Content="Green" Tag="Green" />
+                        <ComboBoxItem Content="Teal" Tag="Teal" />
+                        <ComboBoxItem Content="Blue" Tag="Blue" />
+                        <ComboBoxItem Content="Charcoal (Black)" Tag="Charcoal" />
+                    </ComboBox>
+                    <CheckBox x:Name="GrayscalePicker" Content="Greyscale filter"
+                              Checked="ThemePicker_SelectionChanged" Unchecked="ThemePicker_SelectionChanged"
+                              Margin="0,2,0,0" />
+                    <TextBlock Margin="0,8,0,0" FontSize="12" Foreground="{DynamicResource PixelMutedTextBrush}"
+                               Text="Based on LuaPixel's original dark/light modes, eight accent flavors and greyscale filter. Your choice is saved." />
                 </StackPanel>
             </Border>
 
