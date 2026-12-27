@@ -193,8 +193,8 @@
                         Padding="0"
                         HorizontalContentAlignment="Stretch"
                         VerticalContentAlignment="Stretch"
-                        Background="#171E29"
-                        BorderBrush="#2B3544"
+                        Background="#151D2A"
+                        BorderBrush="#29394E"
                         BorderThickness="1"
                         Command="{Binding DataContext.OpenGameCommand, ElementName=Root}"
                         CommandParameter="{Binding}"
@@ -368,7 +368,7 @@
             <Border
                 Width="420"
                 HorizontalAlignment="Right"
-                Background="#1c1c22"
+                Background="#151D2A"
                 BorderBrush="#22FFFFFF"
                 BorderThickness="1,0,0,0">
                 <Grid>
@@ -459,8 +459,8 @@
                                         <Border
                                             Margin="0,0,0,10"
                                             Padding="14,12"
-                                            Background="#171E29"
-                                            BorderBrush="#303B4B"
+                                            Background="#151D2A"
+                                            BorderBrush="#33445B"
                                             BorderThickness="1"
                                             CornerRadius="3">
                                             <StackPanel>
@@ -475,7 +475,7 @@
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate>
-                                                            <Border Margin="0,0,5,5" Padding="6,1" Background="#273548" CornerRadius="4">
+                                                            <Border Margin="0,0,5,5" Padding="6,1" Background="#26364A" CornerRadius="2">
                                                                 <TextBlock FontSize="10" FontWeight="SemiBold" Foreground="#AFC0D5" Text="{Binding Name}" />
                                                             </Border>
                                                         </DataTemplate>
@@ -596,7 +596,7 @@
                             Padding="20"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            Background="#1c1c22"
+                            Background="#151D2A"
                             BorderBrush="#46566B"
                             BorderThickness="1"
                             CornerRadius="12">
