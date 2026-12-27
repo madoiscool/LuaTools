@@ -14,8 +14,8 @@
     Height="780"
     MinWidth="820"
     MinHeight="620"
+    WindowState="Maximized"
     d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
-    ExtendsContentIntoTitleBar="True"
     WindowBackdropType="None"
     WindowCornerPreference="DoNotRound"
     Background="#17191C"
@@ -23,108 +23,45 @@
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
-    <!-- LuaPixel-inspired desktop shell: desktop, floating app window and dock. -->
-    <Grid Background="{StaticResource PixelBackgroundBrush}">
+    <!-- Full-window LuaPixel desktop shell: no floating app card or nested desktop frame. -->
+    <Grid Background="#17191C">
         <Grid.RowDefinitions>
-            <RowDefinition Height="34" />
+            <RowDefinition Height="42" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="48" />
+            <RowDefinition Height="34" />
         </Grid.RowDefinitions>
 
-        <!-- Desktop top panel -->
-        <Border Grid.Row="0" Background="#100709" BorderBrush="#3B4148" BorderThickness="0,0,0,1">
-            <Grid Margin="14,0">
+        <!-- Persistent OS-style top panel -->
+        <Border Grid.Row="0" Background="#111315" BorderBrush="#343A40" BorderThickness="0,0,0,1">
+            <Grid Margin="18,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="◆" Foreground="#B8C0C8" FontSize="13" Margin="0,0,9,0" />
-                    <TextBlock Text="LUA DESKTOP" Foreground="#F8E6E6" FontSize="11" FontWeight="Bold" />
-                    <TextBlock Text="  /  Workspace" Foreground="#AEB6BF" FontSize="11" Margin="12,0,0,0" />
+                    <TextBlock Text="◆" Foreground="#C5CCD3" FontSize="14" Margin="0,0,10,0" />
+                    <TextBlock Text="LUA DESKTOP" Foreground="#ECEFF1" FontSize="11" FontWeight="Bold" />
+                    <TextBlock Text="  /  LuaTools Workspace" Foreground="#929BA5" FontSize="11" Margin="14,0,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="●  ONLINE" Foreground="#79B89A" FontSize="10" Margin="0,0,18,0" />
-                    <Border Background="#292D32" BorderBrush="#737D87" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,2,0">
-                        <TextBlock Text="PIXEL THEME  •  TEST 01" Foreground="#ECEFF1" FontSize="9" FontWeight="Bold" />
-                    </Border>
+                    <Ellipse Width="7" Height="7" Fill="#79B89A" Margin="0,0,7,0" />
+                    <TextBlock Text="READY" Foreground="#AEB6BF" FontSize="10" FontWeight="SemiBold" />
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Desktop workspace -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="82" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <!-- Desktop shortcuts -->
-            <StackPanel Grid.Column="0" Margin="10,18,6,12">
-                <Border Background="#292D32" BorderBrush="#737D87" BorderThickness="1" CornerRadius="5" Padding="9" Margin="0,0,0,12" Cursor="Hand" MouseLeftButtonUp="DesktopHome_Click">
-                    <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="▣" FontSize="24" Foreground="#B8C0C8" HorizontalAlignment="Center" />
-                        <TextBlock Text="Home" FontSize="10" Foreground="#F8E6E6" HorizontalAlignment="Center" Margin="0,5,0,0" />
-                    </StackPanel>
-                </Border>
-                <Border Background="#202328" BorderBrush="#3B4148" BorderThickness="1" CornerRadius="5" Padding="9" Margin="0,0,0,12" Cursor="Hand" MouseLeftButtonUp="DesktopLibrary_Click">
-                    <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="▤" FontSize="24" Foreground="#AEB6BF" HorizontalAlignment="Center" />
-                        <TextBlock Text="Library" FontSize="10" Foreground="#F8E6E6" HorizontalAlignment="Center" Margin="0,5,0,0" />
-                    </StackPanel>
-                </Border>
-                <Border Background="#202328" BorderBrush="#3B4148" BorderThickness="1" CornerRadius="5" Padding="9" Cursor="Hand" MouseLeftButtonUp="DesktopSettings_Click">
-                    <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="⚙" FontSize="23" Foreground="#AEB6BF" HorizontalAlignment="Center" />
-                        <TextBlock Text="Settings" FontSize="10" Foreground="#F8E6E6" HorizontalAlignment="Center" Margin="0,5,0,0" />
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-
-            <!-- Main LuaTools window floats above the desktop -->
-            <Border Grid.Column="1"
-                    Margin="12,18,24,18"
-                    Background="#1B1E22"
-                    BorderBrush="#737D87"
-                    BorderThickness="1"
-                    CornerRadius="7">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="38" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-
-                    <ui:TitleBar Grid.Row="0" Title="LuaTools" Background="#292D32" Foreground="#F8E6E6">
-                        <ui:TitleBar.Icon>
-                            <ui:ImageIcon Source="pack://application:,,,/icon.ico" />
-                        </ui:TitleBar.Icon>
-                    </ui:TitleBar>
-
-                    <Grid Grid.Row="1" Background="{StaticResource PixelBackgroundBrush}">
-                        <!-- App content (nav rail + toasts). Blurred while first-run welcome is open. -->
-                        <Grid x:Name="AppContent">
-                            <Grid.Style>
-                                <Style TargetType="Grid">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Onboarding.IsOpen}" Value="True">
-                                            <Setter Property="Effect">
-                                                <Setter.Value>
-                                                    <BlurEffect KernelType="Gaussian" Radius="28" RenderingBias="Performance" />
-                                                </Setter.Value>
-                                            </Setter>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Grid.Style>
-
-                            <ui:NavigationView
+        <!-- The application now occupies the whole workspace. Navigation and pages are no longer
+             trapped inside a small floating window in the middle of a fake desktop. -->
+        <Grid Grid.Row="1" Background="#17191C">
+            <Grid x:Name="AppContent">
+                                            <ui:NavigationView
                                 x:Name="RootNavigation"
                                 IsBackButtonVisible="Collapsed"
                                 IsPaneToggleVisible="False"
                                 OpenPaneLength="174"
                                 PaneDisplayMode="Left"
-                                Background="#15171A"
-                                Foreground="#F8E6E6"
+                                Background="#17191C"
+                                Foreground="#ECEFF1"
                                 BorderBrush="#3B4148">
                                 <ui:NavigationView.MenuItems>
                                     <ui:NavigationViewItem Content="{x:Static res:Strings.Nav_Home}" TargetPageType="{x:Type views:HomeView}">
@@ -186,31 +123,28 @@
                                     </StackPanel>
                                 </ui:NavigationView.PaneFooter>
                             </ui:NavigationView>
-
-                            <ui:SnackbarPresenter x:Name="RootSnackbar" Margin="0,0,24,18"
-                                                  HorizontalAlignment="Right" VerticalAlignment="Bottom" />
-                        </Grid>
-
-                        <!-- First-run welcome overlay -->
-                        <views:OnboardingView DataContext="{Binding Onboarding}"
+                <ui:SnackbarPresenter x:Name="RootSnackbar" Margin="0,0,24,18"
+                                      HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+            </Grid>
+            <views:OnboardingView DataContext="{Binding Onboarding}"
                                               Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
-                    </Grid>
-                </Grid>
-            </Border>
         </Grid>
 
-        <!-- OS-style bottom dock -->
-        <Border Grid.Row="2" Background="#100709" BorderBrush="#3B4148" BorderThickness="0,1,0,0">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Border Background="#292D32" BorderBrush="#B8C0C8" BorderThickness="1" CornerRadius="5" Padding="12,5" Margin="4,0">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="◆" Foreground="#B8C0C8" FontSize="14" Margin="0,0,8,0" />
-                        <TextBlock Text="LuaTools" Foreground="#F8E6E6" FontSize="11" FontWeight="SemiBold" />
-                    </StackPanel>
-                </Border>
-                <TextBlock Text="  •  " Foreground="#59616A" VerticalAlignment="Center" />
-                <TextBlock Text="PIXEL DESKTOP" Foreground="#8E979F" FontSize="9" VerticalAlignment="Center" />
-            </StackPanel>
+        <!-- Minimal persistent status dock -->
+        <Border Grid.Row="2" Background="#111315" BorderBrush="#343A40" BorderThickness="0,1,0,0">
+            <Grid Margin="18,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="◆" Foreground="#C5CCD3" FontSize="11" Margin="0,0,8,0" />
+                    <TextBlock Text="LuaTools" Foreground="#ECEFF1" FontSize="10" FontWeight="SemiBold" />
+                    <TextBlock Text="  •  PIXEL DESKTOP" Foreground="#7F8993" FontSize="9" Margin="10,0,0,0" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="WORKSPACE" Foreground="#7F8993"
+                           FontSize="9" VerticalAlignment="Center" />
+            </Grid>
         </Border>
     </Grid>
 </ui:FluentWindow>
