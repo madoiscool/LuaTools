@@ -19,6 +19,7 @@
     WindowBackdropType="None"
     WindowCornerPreference="DoNotRound"
     Background="#10141D"
+    TextElement.FontFamily="Segoe UI"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
