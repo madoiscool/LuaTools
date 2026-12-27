@@ -168,7 +168,7 @@
                                     <ui:SymbolIcon
                                         Margin="0,0,8,0"
                                         FontSize="16"
-                                        Foreground="#91AFCF"
+                                        Foreground="#C49AAD"
                                         Symbol="Info24" />
                                     <TextBlock
                                         VerticalAlignment="Center"
@@ -331,7 +331,7 @@
                             FontSize="12"
                             Foreground="#6b7280">
                             <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                            <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="#91A9C7">hubcapmanifest.com</Hyperlink>
+                            <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="#C49AAD">hubcapmanifest.com</Hyperlink>
                         </TextBlock>
                     </StackPanel>
                 </StackPanel>
