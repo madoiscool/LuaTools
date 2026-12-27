@@ -21,13 +21,13 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="B" Padding="16,14" Background="#32162C" BorderBrush="#452041" BorderThickness="1" CornerRadius="3">
+                        <Border x:Name="B" Padding="16,14" Background="#292D32" BorderBrush="#3B4148" BorderThickness="1" CornerRadius="3">
                             <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="#301A33" />
-                                <Setter TargetName="B" Property="BorderBrush" Value="#E5A0B8" />
+                                <Setter TargetName="B" Property="Background" Value="#292D32" />
+                                <Setter TargetName="B" Property="BorderBrush" Value="#737D87" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -46,7 +46,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="#452041" />
+                                <Setter TargetName="B" Property="Background" Value="#3B4148" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -73,7 +73,7 @@
                         <TextBlock
                             FontSize="28"
                             FontWeight="Bold"
-                            Foreground="#C49AAD"
+                            Foreground="#AEB6BF"
                             Text="{Binding GameCount}" />
                         <TextBlock
                             Margin="0,2,0,0"
@@ -112,8 +112,8 @@
             <Border
                 Margin="0,12,0,0"
                 Padding="10,8"
-                Background="#32162C"
-                BorderBrush="#452041"
+                Background="#292D32"
+                BorderBrush="#3B4148"
                 BorderThickness="1"
                 CornerRadius="3">
                 <StackPanel>
@@ -151,7 +151,7 @@
                         </Grid>
                     </Button>
 
-                    <Separator Margin="0,10" Background="#452041" />
+                    <Separator Margin="0,10" Background="#3B4148" />
 
                     <!-- Account → Settings -->
                     <Button Command="{Binding OpenSettingsCommand}" Style="{StaticResource StatusRowButton}">
@@ -164,7 +164,7 @@
                                 Margin="0,1,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="16"
-                                Foreground="#C49AAD"
+                                Foreground="#AEB6BF"
                                 Symbol="Person24" />
                             <TextBlock
                                 Grid.Column="1"
@@ -176,7 +176,7 @@
                         </Grid>
                     </Button>
 
-                    <Separator Margin="0,10" Background="#452041" />
+                    <Separator Margin="0,10" Background="#3B4148" />
 
                     <!-- Active mode → Mode -->
                     <Button Command="{Binding OpenModeCommand}" Style="{StaticResource StatusRowButton}">
@@ -189,7 +189,7 @@
                                 Margin="0,1,0,0"
                                 VerticalAlignment="Center"
                                 FontSize="16"
-                                Foreground="#C49AAD"
+                                Foreground="#AEB6BF"
                                 Symbol="Options24" />
                             <TextBlock
                                 Grid.Column="1"
@@ -233,8 +233,8 @@
                                         <Border
                                             x:Name="Card"
                                             Width="170"
-                                            Background="#32162C"
-                                            BorderBrush="#452041"
+                                            Background="#292D32"
+                                            BorderBrush="#3B4148"
                                             BorderThickness="1"
                                             CornerRadius="3">
                                             <StackPanel>
@@ -255,8 +255,8 @@
                                         </Border>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Card" Property="Background" Value="#301A33" />
-                                                <Setter TargetName="Card" Property="BorderBrush" Value="#E5A0B8" />
+                                                <Setter TargetName="Card" Property="Background" Value="#292D32" />
+                                                <Setter TargetName="Card" Property="BorderBrush" Value="#737D87" />
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
