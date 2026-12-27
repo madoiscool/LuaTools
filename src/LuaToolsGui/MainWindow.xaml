@@ -85,8 +85,7 @@
                     Background="#220F22"
                     BorderBrush="#E5A0B8"
                     BorderThickness="1"
-                    CornerRadius="7"
-                    Effect="{DynamicResource {x:Static SystemParameters.DropShadowKey}}">
+                    CornerRadius="7">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="38" />
